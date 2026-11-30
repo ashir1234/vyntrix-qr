@@ -27,6 +27,8 @@ export type QrPlatform = {
   faqs: { q: string; a: string }[];
   /** Link to a deeper /guides article when one exists. */
   relatedGuideSlug?: string;
+  /** Redirect target when this platform page redirects to a blog post. */
+  redirectsToBlog?: string;
 };
 
 export const qrPlatforms: QrPlatform[] = [
@@ -617,6 +619,7 @@ export const qrPlatforms: QrPlatform[] = [
         a: "Yes. Any Maps URL that opens the right pin will work in a QR code.",
       },
     ],
+    redirectsToBlog: "how-to-make-qr-code-for-google-maps-location",
   },
   {
     slug: "paypal",
@@ -641,6 +644,7 @@ export const qrPlatforms: QrPlatform[] = [
         a: "PayPal also generates native codes. A URL QR to paypal.me works universally with any camera.",
       },
     ],
+    redirectsToBlog: "how-to-make-paypal-qr-code",
   },
   {
     slug: "venmo",

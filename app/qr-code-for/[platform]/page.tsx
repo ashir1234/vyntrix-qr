@@ -5,10 +5,10 @@ import { getQrPlatform, qrPlatforms } from "@/lib/qr-platforms";
 
 type Props = { params: Promise<{ platform: string }> };
 
-/** Platforms without a deeper /guides article stay as indexable use-case pages. */
+/** Platforms without a deeper article stay as indexable use-case pages. */
 export function generateStaticParams() {
   return qrPlatforms
-    .filter((p) => !p.relatedGuideSlug)
+    .filter((p) => !p.relatedGuideSlug && !p.redirectsToBlog)
     .map((p) => ({ platform: p.slug }));
 }
 
@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { platform: slug } = await params;
   const platform = getQrPlatform(slug);
   if (!platform) return {};
-  if (platform.relatedGuideSlug) {
+  if (platform.relatedGuideSlug || platform.redirectsToBlog) {
     return {};
   }
 
@@ -41,9 +41,12 @@ export default async function QrCodeForPlatformPage({ params }: Props) {
   const platform = getQrPlatform(slug);
   if (!platform) notFound();
 
-  // Belt-and-suspenders with next.config redirects for platforms that have guides.
+  // Belt-and-suspenders with next.config redirects for platforms that redirect.
   if (platform.relatedGuideSlug) {
     permanentRedirect(`/guides/${platform.relatedGuideSlug}`);
+  }
+  if (platform.redirectsToBlog) {
+    permanentRedirect(`/blog/${platform.redirectsToBlog}`);
   }
 
   return <PlatformGuideContent platform={platform} />;

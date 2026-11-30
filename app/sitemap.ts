@@ -123,7 +123,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${siteConfig.url}/blog/how-to-make-paypal-qr-code`,
-      lastModified: new Date("2026-11-26"),
+      lastModified: new Date("2026-11-30"),
       changeFrequency: "monthly",
       priority: 0.75,
     },
@@ -141,7 +141,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${siteConfig.url}/blog/how-to-make-qr-code-for-google-maps-location`,
-      lastModified: new Date("2026-11-20"),
+      lastModified: new Date("2026-11-30"),
       changeFrequency: "monthly",
       priority: 0.75,
     },
@@ -178,9 +178,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ),
   ];
 
-  // Only index platform URLs that do not redirect to a deeper /guides article.
+  // Only index platform URLs that do not redirect to a deeper article.
   const platformRoutes: MetadataRoute.Sitemap = qrPlatforms
-    .filter((p) => !p.relatedGuideSlug)
+    .filter((p) => !p.relatedGuideSlug && !p.redirectsToBlog)
     .map((p) => ({
       url: `${siteConfig.url}/qr-code-for/${p.slug}`,
       lastModified: STATIC_LAST_MODIFIED,
