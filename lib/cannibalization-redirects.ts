@@ -47,6 +47,22 @@ export const platformGuideRedirects: { source: string; destination: string }[] =
     { source: "/qr-code-for/wifi-guest", destination: "/guides/wifi-qr-code" },
   ];
 
+/**
+ * Platform pages that redirect to blog posts (not guides).
+ * These have deeper how-to content in the blog rather than a /guides article.
+ */
+export const platformBlogRedirects: { source: string; destination: string }[] =
+  [
+    {
+      source: "/qr-code-for/paypal",
+      destination: "/blog/how-to-make-paypal-qr-code",
+    },
+    {
+      source: "/qr-code-for/google-maps",
+      destination: "/blog/how-to-make-qr-code-for-google-maps-location",
+    },
+  ];
+
 /** Blog posts that targeted the same primary query as an existing guide. */
 export const blogGuideRedirects: { source: string; destination: string }[] = [
   {
@@ -111,11 +127,21 @@ export const blogGuideRedirects: { source: string; destination: string }[] = [
   },
 ];
 
-export const cannibalizationRedirects = [
+const allRedirects = [
   ...platformGuideRedirects,
+  ...platformBlogRedirects,
   ...blogGuideRedirects,
-].map((r) => ({
-  source: r.source,
-  destination: r.destination,
-  permanent: true as const, // 308 in Next.js App Router redirects
-}));
+];
+
+export const cannibalizationRedirects = allRedirects.flatMap((r) => [
+  {
+    source: r.source,
+    destination: r.destination,
+    permanent: true as const, // 308 in Next.js App Router redirects
+  },
+  {
+    source: `${r.source}/`,
+    destination: r.destination,
+    permanent: true as const,
+  },
+]);
