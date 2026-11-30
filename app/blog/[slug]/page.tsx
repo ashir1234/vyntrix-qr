@@ -6,6 +6,7 @@ import { Nav } from "@/components/site/Nav";
 import { Footer } from "@/components/site/Footer";
 import {
   ErrorCorrectionLogosPost,
+  FestivalQrCodePost,
   FinishTheQrWorkflowPost,
   Gs1Sunrise2027Post,
   PrintQrChecklistPost,
@@ -35,6 +36,7 @@ import {
 type Props = { params: Promise<{ slug: string }> };
 
 const BODY: Record<string, () => ReactNode> = {
+  "festival-qr-code": () => <FestivalQrCodePost />,
   "static-qr-privacy-in-the-browser": () => <StaticQrPrivacyPost />,
   "print-qr-codes-that-scan": () => <PrintQrChecklistPost />,
   "static-vs-dynamic-qr-cost": () => <StaticVsDynamicCostPost />,

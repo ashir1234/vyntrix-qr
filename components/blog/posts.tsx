@@ -6057,3 +6057,599 @@ export function EmailQrCodeGuidePost() {
     </article>
   );
 }
+
+export function FestivalQrCodePost() {
+  return (
+    <article className="space-y-6 text-[var(--muted)] leading-relaxed">
+      <p>
+        A{" "}
+        <strong className="text-[var(--foreground)]">festival QR code</strong>{" "}
+        is a printed code that attendees scan for real-time information - live
+        set times, stage maps, vendor lists, lost and found, safety info, and
+        more. Unlike ticket QR codes (which are unique per attendee for check-in),
+        festival info codes are{" "}
+        <strong className="text-[var(--foreground)]">shared</strong>: the same
+        code on every wristband, poster, cup, and signage, linking to one
+        landing page that you update as schedules change.
+      </p>
+      <p>
+        This guide covers how to plan and create QR codes for music festivals,
+        food festivals, and arts events - from wristband printing tips to
+        designing for weak cell signal - plus step-by-step instructions in{" "}
+        <Link href="/studio" className="text-[var(--brand-2)] underline">
+          {siteConfig.name} Studio
+        </Link>
+        . For ticket scanning and check-in, see the separate{" "}
+        <Link
+          href="/guides/qr-code-for-event-tickets"
+          className="text-[var(--brand-2)] underline"
+        >
+          QR Codes for Event Tickets
+        </Link>{" "}
+        guide.
+      </p>
+
+      <h2 className="text-2xl font-semibold text-[var(--foreground)]">
+        What festival QR codes are for (non-ticket use cases)
+      </h2>
+      <p>
+        Ticket check-in codes are handled by your ticketing platform (Eventbrite,
+        Dice, Universe, etc.) - each is unique and scans once. The{" "}
+        <strong className="text-[var(--foreground)]">
+          shared festival info codes
+        </strong>{" "}
+        we cover here link to resources anyone can access:
+      </p>
+      <ul className="list-disc space-y-2 pl-5">
+        <li>
+          <strong className="text-[var(--foreground)]">
+            Live lineup / set times:
+          </strong>{" "}
+          Link to a schedule page that updates as bands swap slots. A{" "}
+          <strong className="text-[var(--foreground)]">
+            festival lineup QR code
+          </strong>{" "}
+          on the main poster keeps attendees in sync.
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">
+            Stage / site map:
+          </strong>{" "}
+          A{" "}
+          <strong className="text-[var(--foreground)]">
+            festival map QR code
+          </strong>{" "}
+          on wristbands or signage opens a lightweight map image or interactive
+          page showing stages, toilets, first aid, water stations.
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">
+            Vendor and food list:
+          </strong>{" "}
+          A{" "}
+          <strong className="text-[var(--foreground)]">
+            vendor list QR code
+          </strong>{" "}
+          near the food court links to menus, allergen info, and locations.
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">
+            Lost and found / safety:
+          </strong>{" "}
+          A{" "}
+          <strong className="text-[var(--foreground)]">
+            lost and found QR code
+          </strong>{" "}
+          on wristbands can open a reporting form or the safety/medical tent
+          location.
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">Guest WiFi:</strong> If
+          the venue provides WiFi, a code that auto-connects devices. See{" "}
+          <Link
+            href="/guides/wifi-qr-code"
+            className="text-[var(--brand-2)] underline"
+          >
+            WiFi QR code guide
+          </Link>{" "}
+          for the setup.
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">
+            Sponsor / merch pages:
+          </strong>{" "}
+          Branded signage with QR codes linking to sponsor activations or the
+          merch store for pre-orders.
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">Feedback survey:</strong>{" "}
+          Codes on exit signage linking to a post-event survey or Net Promoter
+          Score form.
+        </li>
+      </ul>
+      <p>
+        One{" "}
+        <Link
+          href="/guides/dynamic-qr-code"
+          className="text-[var(--brand-2)] underline"
+        >
+          dynamic QR code
+        </Link>{" "}
+        can power all of these if you link it to a landing page you control - or
+        use multiple codes, one per use case, depending on your signage design.
+      </p>
+
+      <h2 className="text-2xl font-semibold text-[var(--foreground)]">
+        Why dynamic codes matter for festivals
+      </h2>
+      <p>
+        Festival logistics shift constantly: headliners move, vendors drop out,
+        weather forces stage changes. A{" "}
+        <strong className="text-[var(--foreground)]">
+          dynamic QR code for events
+        </strong>{" "}
+        encodes a short link that redirects to your landing page. You can{" "}
+        <strong className="text-[var(--foreground)]">
+          change the destination URL after wristbands are printed
+        </strong>
+        . No reprinting. No wasted inventory.
+      </p>
+      <p>
+        Contrast this with static codes, which bake the final URL into the
+        pattern. If your schedule page URL changes, every printed code is dead.
+        Dynamic codes cost more (see{" "}
+        <Link
+          href="/blog/static-vs-dynamic-qr-cost"
+          className="text-[var(--brand-2)] underline"
+        >
+          When Free QR Codes Become Expensive
+        </Link>
+        ), but for multi-day festivals with high reprint risk, they pay for
+        themselves.
+      </p>
+
+      <h2 className="text-2xl font-semibold text-[var(--foreground)]">
+        Shared codes vs per-attendee ticket codes
+      </h2>
+      <p>
+        Your ticketing platform generates{" "}
+        <strong className="text-[var(--foreground)]">unique ticket codes</strong>{" "}
+        per order - one scan per entry, with fraud detection and attendee
+        tracking. Those codes belong to the ticketing system; do not try to
+        replicate them.
+      </p>
+      <p>
+        The codes in this guide are{" "}
+        <strong className="text-[var(--foreground)]">shared</strong>: everyone
+        scans the same code and lands on the same page. Use them for
+        information, not access control. If you need a combined flow (ticket
+        check-in + festival info), link the festival info page from the
+        confirmation screen after valid ticket scan - keep the systems separate.
+      </p>
+
+      <h2 className="text-2xl font-semibold text-[var(--foreground)]">
+        Step-by-step: Create a festival QR code in {siteConfig.name} Studio
+      </h2>
+      <p>
+        Here is how to create a{" "}
+        <strong className="text-[var(--foreground)]">
+          QR code for festival schedule
+        </strong>
+        , map, vendor list, or any shared info page:
+      </p>
+      <ol className="list-decimal space-y-2 pl-5">
+        <li>
+          <strong className="text-[var(--foreground)]">
+            Open {siteConfig.name} Studio.
+          </strong>{" "}
+          Go to{" "}
+          <Link href="/studio" className="text-[var(--brand-2)] underline">
+            {siteConfig.name} Studio
+          </Link>
+          .
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">
+            Choose the URL content type.
+          </strong>{" "}
+          In the content-type row at the top of the left panel, click{" "}
+          <strong className="text-[var(--foreground)]">URL</strong> (the link
+          icon with the hint &quot;Link to any website&quot;).
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">
+            Paste your landing page URL.
+          </strong>{" "}
+          In the{" "}
+          <strong className="text-[var(--foreground)]">content</strong> tab,
+          enter the full URL to your festival info page (e.g.{" "}
+          <code className="text-[var(--foreground)] bg-[var(--surface)] px-1 rounded">
+            https://yourfestival.com/info
+          </code>
+          ). Use HTTPS.
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">
+            (Recommended) Enable Dynamic QR.
+          </strong>{" "}
+          Below the URL field, toggle{" "}
+          <strong className="text-[var(--foreground)]">Dynamic QR</strong> on.
+          Click{" "}
+          <strong className="text-[var(--foreground)]">
+            Create dynamic link
+          </strong>
+          . This generates a short link (e.g.{" "}
+          <code className="text-[var(--foreground)] bg-[var(--surface)] px-1 rounded">
+            vyntrixqr.app/r/abcd
+          </code>
+          ) that redirects to your URL. You can change the destination later
+          without reprinting.
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">
+            Customize colors and add your logo.
+          </strong>{" "}
+          Switch to the{" "}
+          <strong className="text-[var(--foreground)]">design</strong> tab.
+          Adjust{" "}
+          <strong className="text-[var(--foreground)]">Foreground</strong> and{" "}
+          <strong className="text-[var(--foreground)]">Background</strong>{" "}
+          colors to match your festival branding. For wristbands and outdoor
+          signage, keep high contrast - dark modules on a light background. Use{" "}
+          <strong className="text-[var(--foreground)]">Upload logo</strong> to
+          add your festival logo to the center. Bump{" "}
+          <strong className="text-[var(--foreground)]">Error correction</strong>{" "}
+          to <strong className="text-[var(--foreground)]">H</strong> (highest)
+          when adding a logo.
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">
+            Set the quiet-zone margin.
+          </strong>{" "}
+          Use the{" "}
+          <strong className="text-[var(--foreground)]">
+            Quiet-zone margin
+          </strong>{" "}
+          slider to add at least 4 modules of empty space around the code. This
+          is critical for wristbands where the code may be close to the edge.
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">
+            Test before downloading.
+          </strong>{" "}
+          Click the{" "}
+          <strong className="text-[var(--foreground)]">Test scan</strong> button
+          in the preview area. Scan with your phone&apos;s camera and confirm
+          the page loads. Test on both iPhone and Android. If you are printing
+          on wristbands, test a printed proof in outdoor lighting before the
+          full run.
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">Download.</strong> Click{" "}
+          <strong className="text-[var(--foreground)]">SVG</strong> for print
+          (scales to any size without quality loss) or{" "}
+          <strong className="text-[var(--foreground)]">PNG</strong> for digital
+          signage. For large-format printing, SVG is strongly recommended.
+        </li>
+      </ol>
+
+      <h2 className="text-2xl font-semibold text-[var(--foreground)]">
+        Printing QR codes on wristbands
+      </h2>
+      <p>
+        A{" "}
+        <strong className="text-[var(--foreground)]">
+          festival wristband QR code
+        </strong>{" "}
+        faces unique challenges: curved surface, small print area, outdoor wear
+        and tear, and varied scanning angles. Follow these rules:
+      </p>
+      <ul className="list-disc space-y-2 pl-5">
+        <li>
+          <strong className="text-[var(--foreground)]">
+            Print on the flat area.
+          </strong>{" "}
+          Fabric wristbands have a flat section before the clasp. Place the code
+          there, away from the sliding adjuster or metal crimp.
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">
+            Go larger than you think.
+          </strong>{" "}
+          Minimum 1.5 cm (0.6 in) width on a wristband. Bigger is better for
+          outdoor scanning at arm&apos;s length.
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">High contrast.</strong>{" "}
+          Black code on white background, or dark on very light. Avoid matching
+          colors to your festival palette if it sacrifices contrast.
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">
+            Weatherproof printing.
+          </strong>{" "}
+          Dye-sublimation on polyester survives sweat, rain, and sunscreen.
+          Screen printing can smudge. Test a sample wristband through a full day
+          of wear (or soak it) before approving the print run.
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">Label clearly.</strong>{" "}
+          Add text near the code: &quot;Scan for set times&quot; or &quot;Scan
+          for map&quot;. Attendees do not scan unlabeled codes.
+        </li>
+      </ul>
+      <p>
+        For general print guidance, see{" "}
+        <Link
+          href="/blog/print-qr-codes-that-scan"
+          className="text-[var(--brand-2)] underline"
+        >
+          Print QR Codes That Actually Scan
+        </Link>
+        .
+      </p>
+
+      <h2 className="text-2xl font-semibold text-[var(--foreground)]">
+        Event signage QR code sizing
+      </h2>
+      <p>
+        For{" "}
+        <strong className="text-[var(--foreground)]">
+          event signage QR codes
+        </strong>{" "}
+        on posters, banners, and stage backdrops, use the 10:1 rule: code width
+        should be at least 1/10 of the expected scanning distance.
+      </p>
+      <ul className="list-disc space-y-2 pl-5">
+        <li>
+          <strong className="text-[var(--foreground)]">
+            Table tent or small poster (30 cm / 1 ft):
+          </strong>{" "}
+          Minimum 3 cm code.
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">
+            A-frame or fence banner (2 m / 6 ft):
+          </strong>{" "}
+          Minimum 20 cm code.
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">
+            Stage backdrop (10 m / 30 ft):
+          </strong>{" "}
+          At least 1 meter. Codes this large are rarely practical; use a
+          shortened URL and large text instead.
+        </li>
+      </ul>
+      <p>
+        Full guidance in{" "}
+        <Link
+          href="/guides/qr-code-size-for-print"
+          className="text-[var(--brand-2)] underline"
+        >
+          QR Code Size for Print
+        </Link>
+        .
+      </p>
+
+      <h2 className="text-2xl font-semibold text-[var(--foreground)]">
+        Designing for weak cell signal
+      </h2>
+      <p>
+        Large festivals often have overloaded cell networks - thousands of
+        phones competing for bandwidth. If your landing page is a heavy React
+        app with hero videos, attendees will give up after 10 seconds of
+        loading. Design for bad signal:
+      </p>
+      <ul className="list-disc space-y-2 pl-5">
+        <li>
+          <strong className="text-[var(--foreground)]">Light pages.</strong>{" "}
+          Plain HTML, minimal images, no autoplay video. Aim for under 500 KB
+          total page weight.
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">
+            Printed fallback for essentials.
+          </strong>{" "}
+          Print the stage map and emergency numbers on the wristband or in the
+          program booklet. QR codes are a convenience, not the only source of
+          truth.
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">
+            Pre-event push.
+          </strong>{" "}
+          Email attendees the schedule link before the festival and encourage
+          them to save it offline or screenshot it.
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">
+            On-site WiFi (if available).
+          </strong>{" "}
+          If the venue has guest WiFi, link to the WiFi connection page so
+          attendees can get off cellular. See{" "}
+          <Link
+            href="/guides/wifi-qr-code"
+            className="text-[var(--brand-2)] underline"
+          >
+            WiFi QR code
+          </Link>
+          .
+        </li>
+      </ul>
+
+      <h2 className="text-2xl font-semibold text-[var(--foreground)]">
+        Protecting festival codes from tampering
+      </h2>
+      <p>
+        Large events are targets for{" "}
+        <strong className="text-[var(--foreground)]">quishing</strong> (QR
+        phishing) - bad actors stick fraudulent codes over legitimate ones to
+        redirect attendees to phishing or payment scam pages. Mitigate this:
+      </p>
+      <ul className="list-disc space-y-2 pl-5">
+        <li>
+          <strong className="text-[var(--foreground)]">
+            Print directly on materials.
+          </strong>{" "}
+          Codes printed on wristbands, posters, and cups are harder to tamper
+          with than sticker overlays.
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">
+            Inspect signage daily.
+          </strong>{" "}
+          Staff should check high-traffic code locations for sticker overlays.
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">
+            Use your own domain.
+          </strong>{" "}
+          Link to{" "}
+          <code className="text-[var(--foreground)] bg-[var(--surface)] px-1 rounded">
+            yourfestival.com/info
+          </code>{" "}
+          rather than a third-party URL shortener. Attendees can verify the
+          domain before entering personal info.
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">
+            Educate attendees.
+          </strong>{" "}
+          Add a note to wristbands or signage: &quot;Only scan official festival
+          QR codes. All links should go to [yourdomain].&quot;
+        </li>
+      </ul>
+      <p>
+        For more on this threat, see{" "}
+        <Link
+          href="/blog/quishing-fake-qr-code-scams"
+          className="text-[var(--brand-2)] underline"
+        >
+          Quishing: How to Spot a Fake QR Code
+        </Link>
+        .
+      </p>
+
+      <h2 className="text-2xl font-semibold text-[var(--foreground)]">
+        Testing festival QR codes
+      </h2>
+      <ul className="list-disc space-y-2 pl-5">
+        <li>
+          <strong className="text-[var(--foreground)]">
+            Test on iPhone and Android.
+          </strong>{" "}
+          Use the native camera app on both platforms. Avoid assuming everyone
+          has the same phone.
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">
+            Test in venue lighting.
+          </strong>{" "}
+          Outdoor festivals have harsh sunlight, shade, and stage lighting.
+          Print a proof and scan it in conditions similar to the event.
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">
+            Test after wear.
+          </strong>{" "}
+          Scan a wristband after simulating a day of wear: sweat, rubbing,
+          sunscreen. If it fails, adjust the print method or code size.
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">
+            Test the redirect.
+          </strong>{" "}
+          If using a dynamic code, verify the destination updates correctly
+          before printing. Change the destination once in the manage panel and
+          confirm the short link now points to the new page.
+        </li>
+      </ul>
+
+      <h2 className="text-2xl font-semibold text-[var(--foreground)]">
+        FAQ
+      </h2>
+
+      <h3 className="text-xl font-semibold text-[var(--foreground)] mt-4">
+        Can I change a festival QR code after printing?
+      </h3>
+      <p>
+        Yes, if you use a{" "}
+        <strong className="text-[var(--foreground)]">dynamic QR code</strong>.
+        The printed pattern encodes a short link, and you control where that
+        link points. Update the destination in your {siteConfig.name} account
+        (or whichever dynamic code service you use) and all printed codes
+        instantly redirect to the new page. Static codes cannot change.
+      </p>
+
+      <h3 className="text-xl font-semibold text-[var(--foreground)] mt-4">
+        Should the wristband QR code be the ticket?
+      </h3>
+      <p>
+        No. Keep ticket check-in codes separate from festival info codes. Ticket
+        codes are unique per attendee, managed by your ticketing platform, and
+        scan once at entry. The info codes on wristbands are shared and scan
+        unlimited times. Mixing them risks security issues and confuses
+        attendees. For ticket check-in, see{" "}
+        <Link
+          href="/guides/qr-code-for-event-tickets"
+          className="text-[var(--brand-2)] underline"
+        >
+          QR Codes for Event Tickets
+        </Link>
+        .
+      </p>
+
+      <h3 className="text-xl font-semibold text-[var(--foreground)] mt-4">
+        What size should a QR code be on a wristband or poster?
+      </h3>
+      <p>
+        On wristbands, aim for at least 1.5 cm (0.6 in) width on the flat
+        section. On posters and signage, use the 10:1 rule - code width should
+        be at least 1/10 of the viewing distance. A poster scanned from 2 meters
+        needs at least a 20 cm code.
+      </p>
+
+      <h3 className="text-xl font-semibold text-[var(--foreground)] mt-4">
+        What if there is no signal at the festival?
+      </h3>
+      <p>
+        Design your landing pages to be lightweight (under 500 KB) so they load
+        on weak connections. Print essential info (stage map, emergency numbers)
+        directly on wristbands or in a program booklet as a fallback. Encourage
+        attendees to save the schedule link before arriving while they have
+        reliable WiFi.
+      </p>
+
+      <h3 className="text-xl font-semibold text-[var(--foreground)] mt-4">
+        Do attendees need an app to scan?
+      </h3>
+      <p>
+        No. Both iPhone (iOS 11+) and Android phones scan QR codes natively via
+        the camera app. No dedicated QR reader app is needed. Point the camera
+        at the code and tap the link that appears.
+      </p>
+
+      <h2 className="text-2xl font-semibold text-[var(--foreground)]">
+        Create your festival QR code now
+      </h2>
+      <p>
+        Ready to add{" "}
+        <strong className="text-[var(--foreground)]">
+          QR codes for music festivals
+        </strong>
+        , food festivals, or arts events? Open{" "}
+        <Link href="/studio" className="text-[var(--brand-2)] underline">
+          {siteConfig.name} Studio
+        </Link>
+        , choose{" "}
+        <strong className="text-[var(--foreground)]">URL</strong>, paste your
+        landing page link, enable{" "}
+        <strong className="text-[var(--foreground)]">Dynamic QR</strong> if you
+        need editability, style it with your festival branding, test-scan on
+        iPhone and Android, and download a print-ready SVG for wristbands,
+        posters, and signage - free for static codes, or sign in for dynamic.
+      </p>
+    </article>
+  );
+}

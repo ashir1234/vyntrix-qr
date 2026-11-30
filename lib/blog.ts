@@ -17,6 +17,29 @@ export type BlogPost = {
 /** Original editorial posts - keep these substantial and unique. */
 export const blogPosts: BlogPost[] = [
   {
+    slug: "festival-qr-code",
+    title: "Festival QR Codes: Set Times, Maps & Wristbands (How-To)",
+    description:
+      "How to use QR codes at music festivals, food festivals, and arts events - for lineup schedules, stage maps, vendor lists, lost and found, and more. Create one shared dynamic code for wristbands and posters that you can update after print.",
+    date: "2026-11-30",
+    readingMinutes: 9,
+    topic: "Events",
+    relatedGuideSlug: "qr-code-for-event-tickets",
+    keywords: [
+      "festival qr code",
+      "qr codes for music festivals",
+      "festival wristband qr code",
+      "festival lineup qr code",
+      "set times qr code",
+      "festival map qr code",
+      "qr code for festival schedule",
+      "dynamic qr code for events",
+      "event signage qr code",
+      "vendor list qr code",
+      "weatherproof qr code printing",
+    ],
+  },
+  {
     slug: "static-qr-privacy-in-the-browser",
     title: "How Static QR Generation Stays Private in Your Browser",
     description:
