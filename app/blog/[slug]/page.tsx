@@ -23,6 +23,7 @@ import {
   WazeLocationQrCodeGuidePost,
   PayPalQrCodeGuidePost,
   EmailQrCodeGuidePost,
+  SmsQrCodeGuidePost,
 } from "@/components/blog/posts";
 import { blogPosts, getBlogPost } from "@/lib/blog";
 import { siteConfig } from "@/lib/site";
@@ -60,6 +61,7 @@ const BODY: Record<string, () => ReactNode> = {
   ),
   "how-to-make-paypal-qr-code": () => <PayPalQrCodeGuidePost />,
   "how-to-make-email-qr-code": () => <EmailQrCodeGuidePost />,
+  "how-to-make-sms-qr-code": () => <SmsQrCodeGuidePost />,
 };
 
 export function generateStaticParams() {

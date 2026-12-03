@@ -38,7 +38,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${siteConfig.url}/blog`,
-      lastModified: new Date("2026-11-30"), // Festival QR code how-to
+      lastModified: new Date("2026-12-03"), // SMS QR code how-to
       changeFrequency: "weekly",
       priority: 0.85,
     },
@@ -95,7 +95,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   // Kept blog posts only (competing how-tos redirect to guides and are omitted).
-  // Includes: how-to-make-qr-code-for-waze-location, which-agency-issues-upc-codes-and-branded-qr-codes,
+  // Includes: how-to-make-sms-qr-code, how-to-make-qr-code-for-waze-location,
+  // which-agency-issues-upc-codes-and-branded-qr-codes,
   // how-to-make-qr-code-for-google-maps-location, how-to-create-qr-code-for-website,
   // quishing-fake-qr-code-scams, gs1-sunrise-2027-qr-codes-packaging,
   // qr-codes-with-logo-more-scans, qr-code-met-logo-maken, qr-code-logo-design-best-practices,
@@ -109,6 +110,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   const explicitKeptBlogPosts: MetadataRoute.Sitemap = [
+    {
+      url: `${siteConfig.url}/blog/how-to-make-sms-qr-code`,
+      lastModified: new Date("2026-12-03"),
+      changeFrequency: "monthly",
+      priority: 0.75,
+    },
     {
       url: `${siteConfig.url}/blog/festival-qr-code`,
       lastModified: new Date("2026-11-30"),

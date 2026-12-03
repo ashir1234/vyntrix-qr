@@ -363,6 +363,30 @@ export const blogPosts: BlogPost[] = [
       "static vs dynamic email QR code",
     ],
   },
+  {
+    slug: "how-to-make-sms-qr-code",
+    title: "How to Make an SMS QR Code (Free, Step-by-Step)",
+    description:
+      "How to make a QR code that sends a text: create a free SMS QR code (SMSTO format) with a pre-filled text message in Vyntrix QR Studio. Covers text to join, support, feedback, iPhone and Android scanning, and static vs dynamic SMS QR codes.",
+    date: "2026-12-03",
+    readingMinutes: 9,
+    topic: "How-to",
+    relatedGuideSlug: "vcard-qr-code",
+    keywords: [
+      "sms qr code",
+      "sms qr code generator",
+      "text message qr code",
+      "how to make a qr code that sends a text",
+      "qr code to send a text message",
+      "pre-filled text message qr code",
+      "SMSTO qr code format",
+      "free sms qr code generator",
+      "scan qr code to text",
+      "text to join qr code",
+      "sms qr code on iphone",
+      "static vs dynamic sms qr code",
+    ],
+  },
 ];
 
 export function getBlogPost(slug: string) {

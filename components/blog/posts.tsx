@@ -6058,6 +6058,489 @@ export function EmailQrCodeGuidePost() {
   );
 }
 
+export function SmsQrCodeGuidePost() {
+  return (
+    <article className="space-y-6 text-[var(--muted)] leading-relaxed">
+      <p>
+        An{" "}
+        <strong className="text-[var(--foreground)]">SMS QR code</strong> (also
+        called a{" "}
+        <strong className="text-[var(--foreground)]">
+          text message QR code
+        </strong>
+        ) lets someone{" "}
+        <strong className="text-[var(--foreground)]">
+          scan QR code to text
+        </strong>{" "}
+        a phone number with a message already filled in. It is one of the
+        fastest ways to run a{" "}
+        <strong className="text-[var(--foreground)]">
+          text to join QR code
+        </strong>{" "}
+        campaign, route support requests, or collect short feedback without
+        asking people to type your number.
+      </p>
+      <p>
+        This guide explains the{" "}
+        <strong className="text-[var(--foreground)]">
+          SMSTO qr code format
+        </strong>
+        , walks through creating a free SMS QR code in {siteConfig.name} Studio
+        with the real labels from the app, and covers iPhone and Android
+        scanning, static vs dynamic choices, use cases, and testing tips.
+      </p>
+
+      <h2 className="text-2xl font-semibold text-[var(--foreground)]">
+        What an SMS QR code encodes (SMSTO format)
+      </h2>
+      <p>
+        Behind the scenes, a{" "}
+        <strong className="text-[var(--foreground)]">
+          qr code to send a text message
+        </strong>{" "}
+        encodes an SMSTO URI. In {siteConfig.name} Studio, the SMS content type
+        builds this payload:
+      </p>
+      <p>
+        <code className="text-[var(--foreground)] bg-[var(--surface)] px-1 rounded break-all">
+          SMSTO:number:message
+        </code>
+      </p>
+      <ul className="list-disc space-y-2 pl-5">
+        <li>
+          <strong className="text-[var(--foreground)]">number:</strong> The
+          destination phone number (ideally with country code, e.g.{" "}
+          <code className="text-[var(--foreground)] bg-[var(--surface)] px-1 rounded">
+            +15550100
+          </code>
+          ).
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">message:</strong> The
+          optional pre-filled text the recipient will see in their Messages
+          app (e.g.{" "}
+          <code className="text-[var(--foreground)] bg-[var(--surface)] px-1 rounded">
+            JOIN VIP
+          </code>{" "}
+          or{" "}
+          <code className="text-[var(--foreground)] bg-[var(--surface)] px-1 rounded">
+            Need help with order #
+          </code>
+          ).
+        </li>
+      </ul>
+      <p>
+        Example payload:{" "}
+        <code className="text-[var(--foreground)] bg-[var(--surface)] px-1 rounded break-all">
+          SMSTO:+15550100:JOIN EVENTS
+        </code>
+        . When someone scans the code, their phone opens a draft SMS to that
+        number with the message already typed. They review, edit if needed, and
+        tap Send. The scan alone does not send the text.
+      </p>
+      <p>
+        Prefer a short message. Longer bodies create a denser QR pattern that
+        is harder to scan at small print sizes. If you need a richer contact
+        handoff (name, email, website, and phone together), a{" "}
+        <Link
+          href="/guides/vcard-qr-code"
+          className="text-[var(--brand-2)] underline"
+        >
+          vCard QR code
+        </Link>{" "}
+        may fit better than SMS alone.
+      </p>
+
+      <h2 className="text-2xl font-semibold text-[var(--foreground)]">
+        How to make a QR code that sends a text in {siteConfig.name} Studio
+      </h2>
+      <ol className="list-decimal space-y-2 pl-5">
+        <li>
+          <strong className="text-[var(--foreground)]">
+            Open {siteConfig.name} Studio.
+          </strong>{" "}
+          Go to{" "}
+          <Link href="/studio" className="text-[var(--brand-2)] underline">
+            {siteConfig.name} Studio
+          </Link>
+          .
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">
+            Choose the SMS content type.
+          </strong>{" "}
+          In the content-type row at the top of the left panel, click{" "}
+          <strong className="text-[var(--foreground)]">SMS</strong> (the chat
+          bubble icon with the hint &quot;Pre-filled text message&quot;).
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">
+            Fill in the SMS fields.
+          </strong>{" "}
+          Stay on the{" "}
+          <strong className="text-[var(--foreground)]">content</strong> tab and
+          enter:
+          <ul className="list-disc space-y-1 pl-5 mt-2">
+            <li>
+              <strong className="text-[var(--foreground)]">
+                Phone number
+              </strong>
+              : the destination number people should text (include the country
+              code when the code will be scanned outside one local region).
+            </li>
+            <li>
+              <strong className="text-[var(--foreground)]">Message</strong>: the
+              optional pre-filled body (keyword, short prompt, or starter
+              sentence).
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">
+            Customize colors and add a logo.
+          </strong>{" "}
+          Switch to the{" "}
+          <strong className="text-[var(--foreground)]">design</strong> tab.
+          Adjust{" "}
+          <strong className="text-[var(--foreground)]">Foreground</strong> and{" "}
+          <strong className="text-[var(--foreground)]">Background</strong>{" "}
+          colors to match your brand. Keep dark modules on a light background
+          for reliable scanning. Use{" "}
+          <strong className="text-[var(--foreground)]">Upload logo</strong> to
+          place a logo in the center. Logos use error-correction capacity, so
+          bump{" "}
+          <strong className="text-[var(--foreground)]">Error correction</strong>{" "}
+          to <strong className="text-[var(--foreground)]">H</strong> (highest)
+          when you add one.
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">
+            Adjust the quiet zone.
+          </strong>{" "}
+          Use the{" "}
+          <strong className="text-[var(--foreground)]">
+            Quiet-zone margin
+          </strong>{" "}
+          slider to add empty margin around the code. Crowded edges are a common
+          cause of failed scans on posters and packaging.
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">
+            Test before downloading.
+          </strong>{" "}
+          Use the{" "}
+          <strong className="text-[var(--foreground)]">Test scan</strong> button
+          in the preview area, then scan with your phone camera. Confirm the
+          Messages draft opens with the correct number and body. Test on both
+          iPhone and Android when you can, because messaging apps can handle
+          SMSTO slightly differently.
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">Download.</strong> Click{" "}
+          <strong className="text-[var(--foreground)]">SVG</strong> for print
+          (scales cleanly) or{" "}
+          <strong className="text-[var(--foreground)]">PNG</strong> for digital
+          use. Static one-off downloads run in your browser with no watermark on
+          the free path.
+        </li>
+      </ol>
+      <p>
+        That is the full{" "}
+        <strong className="text-[var(--foreground)]">
+          free sms qr code generator
+        </strong>{" "}
+        path: pick SMS, fill in Phone number and Message, style, test, download.
+      </p>
+
+      <h2 className="text-2xl font-semibold text-[var(--foreground)]">
+        SMS QR code on iPhone and Android
+      </h2>
+      <p>
+        Modern phone cameras recognize SMSTO payloads without a separate QR
+        reader app.
+      </p>
+      <ul className="list-disc space-y-2 pl-5">
+        <li>
+          <strong className="text-[var(--foreground)]">
+            SMS QR code on iPhone:
+          </strong>{" "}
+          Open Camera, point at the code, tap the banner, and iOS opens
+          Messages with the number and draft text filled in. The user still
+          taps Send.
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">Android:</strong> The
+          built-in Camera (or Google Lens on some devices) opens the default
+          SMS or Messages app with the same draft. Behavior can vary slightly by
+          manufacturer and default messaging app.
+        </li>
+      </ul>
+      <p>
+        Always send a real test text from both platforms before you print. Check
+        that the country code is correct, the keyword is intact, and nothing
+        important got truncated.
+      </p>
+      <p>
+        Treat public SMS codes like any other public contact surface. Do not put
+        private staff numbers on posters people can photograph. For payment or
+        login codes, also read{" "}
+        <Link
+          href="/blog/quishing-fake-qr-code-scams"
+          className="text-[var(--brand-2)] underline"
+        >
+          Quishing Season: How to Spot a Fake QR Code
+        </Link>{" "}
+        so you know how overlays and sticker swaps work.
+      </p>
+
+      <h2 className="text-2xl font-semibold text-[var(--foreground)]">
+        Static vs dynamic SMS QR code
+      </h2>
+      <p>
+        The SMS content type in Studio creates a{" "}
+        <strong className="text-[var(--foreground)]">static</strong> code: the
+        SMSTO payload is baked into the QR pattern itself. Studio&apos;s
+        Dynamic QR controls are available for URL and WiFi content types, not
+        for SMS.
+      </p>
+      <ul className="list-disc space-y-2 pl-5">
+        <li>
+          <strong className="text-[var(--foreground)]">
+            Static SMS is enough
+          </strong>{" "}
+          when the phone number and message will not change, and you do not need
+          scan analytics. Text-to-join keywords, fixed support lines, and
+          product feedback prompts usually fit here.
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">
+            Prefer a dynamic URL QR
+          </strong>{" "}
+          when you may change the destination after print, or you want scan
+          counts. Encode a short link that lands on a page with your current
+          texting instructions or a web form. Updating the link does not require
+          reprinting. See{" "}
+          <Link
+            href="/blog/static-vs-dynamic-qr-cost"
+            className="text-[var(--brand-2)] underline"
+          >
+            When Free QR Codes Become Expensive
+          </Link>{" "}
+          for the trade-offs.
+        </li>
+      </ul>
+      <p>
+        For most{" "}
+        <strong className="text-[var(--foreground)]">
+          pre-filled text message qr code
+        </strong>{" "}
+        use cases, a static SMSTO code is simpler and free.
+      </p>
+
+      <h2 className="text-2xl font-semibold text-[var(--foreground)]">
+        Where SMS QR codes help
+      </h2>
+      <ul className="list-disc space-y-2 pl-5">
+        <li>
+          <strong className="text-[var(--foreground)]">Text to join:</strong>{" "}
+          Posters, table tents, and packaging that open a draft with a keyword
+          such as JOIN or VIP. People scan, send, and opt in without typing your
+          short code by hand.
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">Support:</strong> Stick a
+          support SMS QR on manuals, receipts, or kiosks so customers start a
+          help thread with the product name already in the message.
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">Feedback:</strong> Collect
+          short comments via text from events, storefronts, or pop-ups when
+          email feels heavy.
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">
+            Appointment and reminders:
+          </strong>{" "}
+          Let clients text a clinic, salon, or desk number with a pre-filled
+          &quot;Confirm&quot; or &quot;Reschedule&quot; prompt.
+        </li>
+      </ul>
+      <p>
+        If the goal is &quot;email us instead,&quot; the sibling workflow is{" "}
+        <Link
+          href="/blog/how-to-make-email-qr-code"
+          className="text-[var(--brand-2)] underline"
+        >
+          How to Make an Email QR Code
+        </Link>
+        , which uses a mailto draft instead of SMSTO.
+      </p>
+
+      <h2 className="text-2xl font-semibold text-[var(--foreground)]">
+        Testing tips before you print
+      </h2>
+      <ul className="list-disc space-y-2 pl-5">
+        <li>
+          Scan on a real iPhone and a real Android phone, not only the Studio{" "}
+          <strong className="text-[var(--foreground)]">Test scan</strong>{" "}
+          animation.
+        </li>
+        <li>
+          Confirm the draft shows the exact number and keyword you expect, then
+          send one test message to a number you control.
+        </li>
+        <li>
+          Print a proof at final size. Use the ~10:1 rule: code width about 1/10
+          of the viewing distance. Protect the quiet zone from borders and busy
+          backgrounds.
+        </li>
+        <li>
+          Keep the Message field short. Long marketing copy belongs on a landing
+          page, not inside the SMSTO body.
+        </li>
+        <li>
+          For outdoor or low-contrast print, prefer high contrast and SVG export
+          so edges stay sharp when scaled.
+        </li>
+      </ul>
+
+      <h2 className="text-2xl font-semibold text-[var(--foreground)]">
+        FAQ
+      </h2>
+
+      <h3 className="text-xl font-semibold text-[var(--foreground)] mt-4">
+        How do I make a QR code that sends a text?
+      </h3>
+      <p>
+        Open{" "}
+        <Link href="/studio" className="text-[var(--brand-2)] underline">
+          {siteConfig.name} Studio
+        </Link>
+        , select the{" "}
+        <strong className="text-[var(--foreground)]">SMS</strong> content type
+        (hint: &quot;Pre-filled text message&quot;), fill in{" "}
+        <strong className="text-[var(--foreground)]">Phone number</strong> and{" "}
+        <strong className="text-[var(--foreground)]">Message</strong>, customize
+        the design, test-scan, and download PNG or SVG. The code encodes{" "}
+        <code className="text-[var(--foreground)] bg-[var(--surface)] px-1 rounded">
+          SMSTO:number:message
+        </code>
+        .
+      </p>
+
+      <h3 className="text-xl font-semibold text-[var(--foreground)] mt-4">
+        Does an SMS QR code work on iPhone?
+      </h3>
+      <p>
+        Yes. An{" "}
+        <strong className="text-[var(--foreground)]">
+          sms qr code on iphone
+        </strong>{" "}
+        opens Messages with the number and draft text filled in. The user still
+        taps Send. Test on your own device before a large print run.
+      </p>
+
+      <h3 className="text-xl font-semibold text-[var(--foreground)] mt-4">
+        What is the SMSTO QR code format?
+      </h3>
+      <p>
+        The{" "}
+        <strong className="text-[var(--foreground)]">
+          SMSTO qr code format
+        </strong>{" "}
+        is{" "}
+        <code className="text-[var(--foreground)] bg-[var(--surface)] px-1 rounded">
+          SMSTO:number:message
+        </code>
+        . {siteConfig.name} Studio builds that string automatically from the
+        Phone number and Message fields so you do not hand-edit the URI.
+      </p>
+
+      <h3 className="text-xl font-semibold text-[var(--foreground)] mt-4">
+        Is a free SMS QR code generator enough for business use?
+      </h3>
+      <p>
+        For fixed numbers and keywords, yes. {siteConfig.name} static SMS
+        downloads are free with no watermark. If you need editability or scan
+        analytics after print, use a dynamic URL QR that points to a page with
+        your current texting instructions.
+      </p>
+
+      <h3 className="text-xl font-semibold text-[var(--foreground)] mt-4">
+        Can I use an SMS QR for text to join?
+      </h3>
+      <p>
+        Yes. A{" "}
+        <strong className="text-[var(--foreground)]">
+          text to join qr code
+        </strong>{" "}
+        is a common SMS QR use case: set the short code or long number as Phone
+        number, put the keyword in Message, then print the code on posters,
+        flyers, or packaging.
+      </p>
+
+      <h2 className="text-2xl font-semibold text-[var(--foreground)]">
+        Create your free SMS QR code now
+      </h2>
+      <p>
+        Ready to create a{" "}
+        <strong className="text-[var(--foreground)]">
+          qr code to send a text message
+        </strong>
+        ?{" "}
+        <Link href="/studio" className="text-[var(--brand-2)] underline">
+          Open {siteConfig.name} Studio
+        </Link>
+        , choose{" "}
+        <strong className="text-[var(--foreground)]">SMS</strong>, fill in{" "}
+        <strong className="text-[var(--foreground)]">Phone number</strong> and{" "}
+        <strong className="text-[var(--foreground)]">Message</strong>, style the
+        code with your brand colors and logo, test-scan on iPhone and Android,
+        and download a print-ready SVG or PNG. Free, no signup required for
+        static codes.
+      </p>
+
+      <h2 className="text-2xl font-semibold text-[var(--foreground)]">
+        Related posts
+      </h2>
+      <ul className="list-disc space-y-2 pl-5">
+        <li>
+          <Link
+            href="/blog/how-to-make-email-qr-code"
+            className="text-[var(--brand-2)] underline"
+          >
+            How to Make an Email QR Code
+          </Link>
+        </li>
+        <li>
+          <Link
+            href="/blog/quishing-fake-qr-code-scams"
+            className="text-[var(--brand-2)] underline"
+          >
+            Quishing Season: How to Spot a Fake QR Code
+          </Link>
+        </li>
+        <li>
+          <Link
+            href="/guides/vcard-qr-code"
+            className="text-[var(--brand-2)] underline"
+          >
+            How to Make a vCard QR Code
+          </Link>
+        </li>
+        <li>
+          <Link
+            href="/blog/print-qr-codes-that-scan"
+            className="text-[var(--brand-2)] underline"
+          >
+            Print QR Codes That Actually Scan
+          </Link>
+        </li>
+      </ul>
+    </article>
+  );
+}
+
 export function FestivalQrCodePost() {
   return (
     <article className="space-y-6 text-[var(--muted)] leading-relaxed">
