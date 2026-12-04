@@ -38,7 +38,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${siteConfig.url}/blog`,
-      lastModified: new Date("2026-12-03"), // SMS QR code how-to
+      lastModified: new Date("2026-12-04"), // phone number QR code how-to
       changeFrequency: "weekly",
       priority: 0.85,
     },
@@ -95,7 +95,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   // Kept blog posts only (competing how-tos redirect to guides and are omitted).
-  // Includes: how-to-make-sms-qr-code, how-to-make-qr-code-for-waze-location,
+  // Includes: how-to-make-phone-number-qr-code, how-to-make-sms-qr-code,
+  // how-to-make-qr-code-for-waze-location,
   // which-agency-issues-upc-codes-and-branded-qr-codes,
   // how-to-make-qr-code-for-google-maps-location, how-to-create-qr-code-for-website,
   // quishing-fake-qr-code-scams, gs1-sunrise-2027-qr-codes-packaging,
@@ -110,6 +111,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   const explicitKeptBlogPosts: MetadataRoute.Sitemap = [
+    {
+      url: `${siteConfig.url}/blog/how-to-make-phone-number-qr-code`,
+      lastModified: new Date("2026-12-04"),
+      changeFrequency: "monthly",
+      priority: 0.75,
+    },
     {
       url: `${siteConfig.url}/blog/how-to-make-sms-qr-code`,
       lastModified: new Date("2026-12-03"),

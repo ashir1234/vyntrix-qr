@@ -387,6 +387,31 @@ export const blogPosts: BlogPost[] = [
       "static vs dynamic sms qr code",
     ],
   },
+  {
+    slug: "how-to-make-phone-number-qr-code",
+    title: "How to Make a Phone Number QR Code (Free, Step-by-Step)",
+    description:
+      "How to make a phone number QR code that dials when scanned: create a free call QR code (tel: format) in Vyntrix QR Studio. Covers international phone number format, click to call use cases, phone vs SMS vs vCard, and static vs dynamic phone QR codes.",
+    date: "2026-12-04",
+    readingMinutes: 9,
+    topic: "How-to",
+    relatedGuideSlug: "vcard-qr-code",
+    keywords: [
+      "phone number qr code",
+      "qr code for phone number",
+      "call qr code",
+      "qr code to call a phone number",
+      "how to make a qr code for a phone number",
+      "tel qr code",
+      "click to call qr code",
+      "scan qr code to call",
+      "free phone qr code generator",
+      "qr code for business phone number",
+      "international phone number format for qr code",
+      "phone qr code vs vcard qr code",
+      "static vs dynamic phone qr code",
+    ],
+  },
 ];
 
 export function getBlogPost(slug: string) {

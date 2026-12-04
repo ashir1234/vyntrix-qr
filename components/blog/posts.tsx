@@ -6541,6 +6541,623 @@ export function SmsQrCodeGuidePost() {
   );
 }
 
+export function PhoneNumberQrCodeGuidePost() {
+  return (
+    <article className="space-y-6 text-[var(--muted)] leading-relaxed">
+      <p>
+        A{" "}
+        <strong className="text-[var(--foreground)]">
+          phone number QR code
+        </strong>{" "}
+        (also called a{" "}
+        <strong className="text-[var(--foreground)]">call QR code</strong> or{" "}
+        <strong className="text-[var(--foreground)]">
+          click to call QR code
+        </strong>
+        ) lets someone{" "}
+        <strong className="text-[var(--foreground)]">
+          scan QR code to call
+        </strong>{" "}
+        without typing digits. The phone camera reads a{" "}
+        <code className="text-[var(--foreground)] bg-[var(--surface)] px-1 rounded">
+          tel:
+        </code>{" "}
+        URI and opens the dialer with your number ready. It is one of the
+        simplest ways to put a{" "}
+        <strong className="text-[var(--foreground)]">
+          qr code for business phone number
+        </strong>{" "}
+        on storefront signs, flyers, vehicle wraps, support posters, or real
+        estate yard signs.
+      </p>
+      <p>
+        This guide explains what a{" "}
+        <strong className="text-[var(--foreground)]">tel qr code</strong>{" "}
+        encodes, walks through{" "}
+        <strong className="text-[var(--foreground)]">
+          how to make a qr code for a phone number
+        </strong>{" "}
+        in {siteConfig.name} Studio with the real labels from the app, and
+        covers international formatting, phone vs SMS vs vCard, static vs
+        dynamic choices, print tips, and FAQs.
+      </p>
+
+      <h2 className="text-2xl font-semibold text-[var(--foreground)]">
+        What a phone number QR code encodes (tel: format)
+      </h2>
+      <p>
+        Behind the scenes, a{" "}
+        <strong className="text-[var(--foreground)]">
+          qr code for phone number
+        </strong>{" "}
+        is a{" "}
+        <strong className="text-[var(--foreground)]">tel qr code</strong>: the
+        Phone content type in {siteConfig.name} Studio encodes this payload:
+      </p>
+      <p>
+        <code className="text-[var(--foreground)] bg-[var(--surface)] px-1 rounded break-all">
+          tel:+15550100100
+        </code>
+      </p>
+      <ul className="list-disc space-y-2 pl-5">
+        <li>
+          <strong className="text-[var(--foreground)]">tel:</strong> The URI
+          scheme that tells the device to open the Phone dialer (not Messages
+          or Mail).
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">number:</strong> The
+          digits from the{" "}
+          <strong className="text-[var(--foreground)]">Phone number</strong>{" "}
+          field. Prefer the full{" "}
+          <strong className="text-[var(--foreground)]">
+            international phone number format for qr code
+          </strong>{" "}
+          use: a leading{" "}
+          <code className="text-[var(--foreground)] bg-[var(--surface)] px-1 rounded">
+            +
+          </code>
+          , country code, then the national number (for example{" "}
+          <code className="text-[var(--foreground)] bg-[var(--surface)] px-1 rounded">
+            +1 555 010 0100
+          </code>
+          , matching the Studio placeholder).
+        </li>
+      </ul>
+      <p>
+        When someone scans the code, iPhone and Android open a dial prompt for
+        that number. The scan alone does not place the call. The user still
+        confirms before the phone rings. That one tap confirm step is what makes
+        a{" "}
+        <strong className="text-[var(--foreground)]">
+          qr code to call a phone number
+        </strong>{" "}
+        feel instant on posters and packaging.
+      </p>
+
+      <h2 className="text-2xl font-semibold text-[var(--foreground)]">
+        How to make a phone number QR code in {siteConfig.name} Studio
+      </h2>
+      <ol className="list-decimal space-y-2 pl-5">
+        <li>
+          <strong className="text-[var(--foreground)]">
+            Open {siteConfig.name} Studio.
+          </strong>{" "}
+          Go to{" "}
+          <Link href="/studio" className="text-[var(--brand-2)] underline">
+            {siteConfig.name} Studio
+          </Link>
+          .
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">
+            Choose the Phone content type.
+          </strong>{" "}
+          In the content-type row at the top of the left panel, click{" "}
+          <strong className="text-[var(--foreground)]">Phone</strong> (the
+          telephone icon with the hint &quot;Dial a number&quot;).
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">
+            Enter the Phone number.
+          </strong>{" "}
+          Stay on the{" "}
+          <strong className="text-[var(--foreground)]">content</strong> tab.
+          In the{" "}
+          <strong className="text-[var(--foreground)]">Phone number</strong>{" "}
+          field, type the full international number with{" "}
+          <code className="text-[var(--foreground)] bg-[var(--surface)] px-1 rounded">
+            +
+          </code>{" "}
+          and country code. The Studio placeholder shows the pattern{" "}
+          <code className="text-[var(--foreground)] bg-[var(--surface)] px-1 rounded">
+            +1 555 010 0100
+          </code>
+          . Spaces are fine for readability. The encoded value becomes{" "}
+          <code className="text-[var(--foreground)] bg-[var(--surface)] px-1 rounded">
+            tel:&lt;your number&gt;
+          </code>
+          .
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">
+            Customize colors and add a logo.
+          </strong>{" "}
+          Switch to the{" "}
+          <strong className="text-[var(--foreground)]">design</strong> tab.
+          Adjust{" "}
+          <strong className="text-[var(--foreground)]">Foreground</strong> and{" "}
+          <strong className="text-[var(--foreground)]">Background</strong>{" "}
+          colors to match your brand. Keep dark modules on a light background
+          for reliable scanning. Use{" "}
+          <strong className="text-[var(--foreground)]">Upload logo</strong> to
+          place a logo in the center. Logos use error-correction capacity, so
+          bump{" "}
+          <strong className="text-[var(--foreground)]">Error correction</strong>{" "}
+          to <strong className="text-[var(--foreground)]">H</strong> (highest)
+          when you add one.
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">
+            Adjust the quiet zone.
+          </strong>{" "}
+          Use the{" "}
+          <strong className="text-[var(--foreground)]">
+            Quiet-zone margin
+          </strong>{" "}
+          slider to add empty margin around the code. Crowded edges are a
+          common cause of failed scans on storefront glass and vehicle vinyl.
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">
+            Test before downloading.
+          </strong>{" "}
+          Use the{" "}
+          <strong className="text-[var(--foreground)]">Test scan</strong> button
+          in the preview area, then scan with your phone camera. Confirm the
+          dialer opens with the exact number you entered. Test on both iPhone
+          and Android when you can.
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">Download.</strong> Click{" "}
+          <strong className="text-[var(--foreground)]">SVG</strong> for print
+          (scales cleanly) or{" "}
+          <strong className="text-[var(--foreground)]">PNG</strong> for digital
+          use. Static one-off downloads run in your browser with no watermark on
+          the free path.
+        </li>
+      </ol>
+      <p>
+        That is the full{" "}
+        <strong className="text-[var(--foreground)]">
+          free phone qr code generator
+        </strong>{" "}
+        path: pick Phone, fill in Phone number, style, test, download.
+      </p>
+
+      <h2 className="text-2xl font-semibold text-[var(--foreground)]">
+        Phone QR codes on iPhone and Android
+      </h2>
+      <p>
+        Modern phone cameras recognize{" "}
+        <code className="text-[var(--foreground)] bg-[var(--surface)] px-1 rounded">
+          tel:
+        </code>{" "}
+        payloads without a separate QR reader app.
+      </p>
+      <ul className="list-disc space-y-2 pl-5">
+        <li>
+          <strong className="text-[var(--foreground)]">iPhone:</strong> Open
+          Camera, point at the code, tap the banner, and iOS shows a dial
+          prompt for that number. The user confirms before the call starts.
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">Android:</strong> The
+          built-in Camera (or Google Lens on some devices) opens the Phone app
+          with the same number ready. Manufacturer skins can vary slightly, so
+          always verify on a device your customers actually use.
+        </li>
+      </ul>
+      <p>
+        Always place one real test call (or at least open the dialer and check
+        every digit) before you print. Confirm the country code is correct and
+        that local vs international dialing works the way you expect.
+      </p>
+
+      <h2 className="text-2xl font-semibold text-[var(--foreground)]">
+        International phone number format for QR codes
+      </h2>
+      <p>
+        Use the E.164 style{" "}
+        <strong className="text-[var(--foreground)]">
+          international phone number format for qr code
+        </strong>{" "}
+        payloads whenever the print may leave one city or country:
+      </p>
+      <ul className="list-disc space-y-2 pl-5">
+        <li>
+          Start with{" "}
+          <code className="text-[var(--foreground)] bg-[var(--surface)] px-1 rounded">
+            +
+          </code>{" "}
+          and the country code (for example{" "}
+          <code className="text-[var(--foreground)] bg-[var(--surface)] px-1 rounded">
+            +1
+          </code>{" "}
+          for the US and Canada,{" "}
+          <code className="text-[var(--foreground)] bg-[var(--surface)] px-1 rounded">
+            +44
+          </code>{" "}
+          for the UK).
+        </li>
+        <li>
+          Omit trunk prefixes such as a leading 0 that only work inside one
+          national network.
+        </li>
+        <li>
+          Spaces between digit groups are fine for humans reading the form.
+          The important part is the{" "}
+          <code className="text-[var(--foreground)] bg-[var(--surface)] px-1 rounded">
+            +
+          </code>{" "}
+          country code and the correct digits.
+        </li>
+        <li>
+          Avoid extension shortcuts or pause characters unless you have tested
+          them on both iPhone and Android for your exact dialer.
+        </li>
+      </ul>
+      <p>
+        A local-only number may work for a neighborhood flyer. A{" "}
+        <strong className="text-[var(--foreground)]">
+          qr code for business phone number
+        </strong>{" "}
+        on packaging, vehicles, or website footers should almost always include
+        the country code so travelers and roaming devices can still dial.
+      </p>
+
+      <h2 className="text-2xl font-semibold text-[var(--foreground)]">
+        Phone QR vs SMS QR vs vCard QR
+      </h2>
+      <p>
+        These three content types look similar in Studio but solve different
+        jobs. Pick the one that matches the action you want after the scan.
+      </p>
+      <ul className="list-disc space-y-2 pl-5">
+        <li>
+          <strong className="text-[var(--foreground)]">
+            Phone (this guide):
+          </strong>{" "}
+          Encodes{" "}
+          <code className="text-[var(--foreground)] bg-[var(--surface)] px-1 rounded">
+            tel:
+          </code>
+          . Best when the next step is a live call (reception desk, sales line,
+          emergency contact on equipment, after-hours support).
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">SMS:</strong> Encodes{" "}
+          <code className="text-[var(--foreground)] bg-[var(--surface)] px-1 rounded">
+            SMSTO:number:message
+          </code>
+          . Best when you want a pre-filled text (keywords, short feedback,
+          text-to-join). See{" "}
+          <Link
+            href="/blog/how-to-make-sms-qr-code"
+            className="text-[var(--brand-2)] underline"
+          >
+            How to Make an SMS QR Code
+          </Link>
+          .
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">
+            phone qr code vs vcard qr code:
+          </strong>{" "}
+          A vCard saves name, organization, phone, email, and URL in one scan.
+          Use vCard on business cards and networking materials when saving the
+          full contact matters more than dialing immediately. Full walkthrough:{" "}
+          <Link
+            href="/guides/vcard-qr-code"
+            className="text-[var(--brand-2)] underline"
+          >
+            How to Create a vCard / Contact QR Code
+          </Link>
+          . For card layout tips, also see{" "}
+          <Link
+            href="/guides/qr-code-for-business-card"
+            className="text-[var(--brand-2)] underline"
+          >
+            How to Add a QR Code to Your Business Card
+          </Link>
+          .
+        </li>
+      </ul>
+      <p>
+        If the goal is &quot;email us instead,&quot; the sibling workflow is{" "}
+        <Link
+          href="/blog/how-to-make-email-qr-code"
+          className="text-[var(--brand-2)] underline"
+        >
+          How to Make an Email QR Code
+        </Link>
+        , which opens a mailto draft rather than the dialer.
+      </p>
+
+      <h2 className="text-2xl font-semibold text-[var(--foreground)]">
+        Static vs dynamic phone QR code
+      </h2>
+      <p>
+        The Phone content type in Studio creates a{" "}
+        <strong className="text-[var(--foreground)]">static</strong> code: the{" "}
+        <code className="text-[var(--foreground)] bg-[var(--surface)] px-1 rounded">
+          tel:
+        </code>{" "}
+        payload is baked into the QR pattern itself. Studio&apos;s Dynamic QR
+        controls are available for URL and WiFi content types, not for Phone.
+      </p>
+      <ul className="list-disc space-y-2 pl-5">
+        <li>
+          <strong className="text-[var(--foreground)]">
+            Static phone is enough
+          </strong>{" "}
+          when the number will not change and you do not need scan analytics.
+          Fixed storefront lines, vehicle &quot;call us&quot; codes, and
+          equipment support labels usually fit here.
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">
+            Prefer a dynamic URL QR
+          </strong>{" "}
+          when the dial destination may change after print, or you want scan
+          counts. Encode a short link that lands on a page with the current
+          click-to-call button or contact options. Updating the link does not
+          require reprinting. See{" "}
+          <Link
+            href="/blog/static-vs-dynamic-qr-cost"
+            className="text-[var(--brand-2)] underline"
+          >
+            When Free QR Codes Become Expensive
+          </Link>{" "}
+          for the trade-offs.
+        </li>
+      </ul>
+      <p>
+        For most{" "}
+        <strong className="text-[var(--foreground)]">
+          static vs dynamic phone qr code
+        </strong>{" "}
+        decisions on a single fixed line, a static tel code is simpler and free.
+      </p>
+
+      <h2 className="text-2xl font-semibold text-[var(--foreground)]">
+        Where phone number QR codes help
+      </h2>
+      <ul className="list-disc space-y-2 pl-5">
+        <li>
+          <strong className="text-[var(--foreground)]">Business cards:</strong>{" "}
+          A compact{" "}
+          <strong className="text-[var(--foreground)]">call QR code</strong>{" "}
+          next to your printed number for people who want to dial now (pair
+          with a vCard when you also want them to save the contact).
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">
+            Storefront signs and window cling:
+          </strong>{" "}
+          Let walk-by traffic{" "}
+          <strong className="text-[var(--foreground)]">
+            scan qr code to call
+          </strong>{" "}
+          your front desk without hunting for the number on a crowded facade.
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">Flyers and posters:</strong>{" "}
+          Event or promo print that routes straight to a booking or sales line.
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">Vehicle signage:</strong>{" "}
+          Door magnets and wraps where drivers cannot safely type a long
+          number at a stoplight.
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">Support lines:</strong>{" "}
+          Manuals, kiosks, and product packaging that open a help desk number
+          on demand.
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">
+            Real estate signs:
+          </strong>{" "}
+          Yard boards and open-house flyers that dial the listing agent or
+          office line in one scan.
+        </li>
+      </ul>
+
+      <h2 className="text-2xl font-semibold text-[var(--foreground)]">
+        Testing and print tips
+      </h2>
+      <ul className="list-disc space-y-2 pl-5">
+        <li>
+          Scan on a real iPhone and a real Android phone, not only the Studio{" "}
+          <strong className="text-[var(--foreground)]">Test scan</strong>{" "}
+          animation.
+        </li>
+        <li>
+          Confirm the dialer shows the exact international number, then place
+          one short test call to a line you control.
+        </li>
+        <li>
+          Print a proof at final size. Use the ~10:1 rule: code width about
+          1/10 of the viewing distance. Protect the quiet zone from borders and
+          busy backgrounds. Full checklist:{" "}
+          <Link
+            href="/blog/print-qr-codes-that-scan"
+            className="text-[var(--brand-2)] underline"
+          >
+            Print QR Codes That Actually Scan
+          </Link>
+          .
+        </li>
+        <li>
+          Prefer SVG for large outdoor prints so edges stay sharp when scaled.
+          PNG is fine for digital ads and email.
+        </li>
+        <li>
+          Keep contrast high on vehicle wraps and glass. Light modules on light
+          backgrounds fail more often outdoors than dense dialer payloads do.
+        </li>
+      </ul>
+
+      <h2 className="text-2xl font-semibold text-[var(--foreground)]">
+        FAQ
+      </h2>
+
+      <h3 className="text-xl font-semibold text-[var(--foreground)] mt-4">
+        How do I make a QR code for a phone number?
+      </h3>
+      <p>
+        Open{" "}
+        <Link href="/studio" className="text-[var(--brand-2)] underline">
+          {siteConfig.name} Studio
+        </Link>
+        , select the{" "}
+        <strong className="text-[var(--foreground)]">Phone</strong> content
+        type (hint: &quot;Dial a number&quot;), fill in{" "}
+        <strong className="text-[var(--foreground)]">Phone number</strong> with
+        a full international number, customize the design, test-scan, and
+        download PNG or SVG. The code encodes{" "}
+        <code className="text-[var(--foreground)] bg-[var(--surface)] px-1 rounded">
+          tel:&lt;number&gt;
+        </code>
+        .
+      </p>
+
+      <h3 className="text-xl font-semibold text-[var(--foreground)] mt-4">
+        Does a phone number QR code work on iPhone and Android?
+      </h3>
+      <p>
+        Yes. Both platforms recognize{" "}
+        <code className="text-[var(--foreground)] bg-[var(--surface)] px-1 rounded">
+          tel:
+        </code>{" "}
+        from the camera app and open a dial prompt. The user still confirms
+        before the call starts. Test on your own devices before a large print
+        run.
+      </p>
+
+      <h3 className="text-xl font-semibold text-[var(--foreground)] mt-4">
+        What is the best international format for a call QR code?
+      </h3>
+      <p>
+        Use{" "}
+        <code className="text-[var(--foreground)] bg-[var(--surface)] px-1 rounded">
+          +
+        </code>
+        , country code, then the national number (E.164 style). That{" "}
+        <strong className="text-[var(--foreground)]">
+          international phone number format for qr code
+        </strong>{" "}
+        payloads is what the Phone number field expects when your print may be
+        scanned outside one local area.
+      </p>
+
+      <h3 className="text-xl font-semibold text-[var(--foreground)] mt-4">
+        Is a free phone QR code generator enough for business use?
+      </h3>
+      <p>
+        For a fixed{" "}
+        <strong className="text-[var(--foreground)]">
+          qr code for business phone number
+        </strong>
+        , yes. {siteConfig.name} static Phone downloads are free with no
+        watermark. If you need editability or scan analytics after print, use a
+        dynamic URL QR that points to a page with your current click-to-call
+        options.
+      </p>
+
+      <h3 className="text-xl font-semibold text-[var(--foreground)] mt-4">
+        Should I use a phone QR or a vCard QR on my business card?
+      </h3>
+      <p>
+        Use Phone when the primary action is dialing. Use vCard when you want
+        people to save the full contact. Many teams print both, or put a vCard
+        on the card and a Phone code on storefront signage. That is the core of{" "}
+        <strong className="text-[var(--foreground)]">
+          phone qr code vs vcard qr code
+        </strong>{" "}
+        in practice.
+      </p>
+
+      <h2 className="text-2xl font-semibold text-[var(--foreground)]">
+        Create your free phone number QR code now
+      </h2>
+      <p>
+        Ready to create a{" "}
+        <strong className="text-[var(--foreground)]">
+          qr code to call a phone number
+        </strong>
+        ?{" "}
+        <Link href="/studio" className="text-[var(--brand-2)] underline">
+          Open {siteConfig.name} Studio
+        </Link>
+        , choose{" "}
+        <strong className="text-[var(--foreground)]">Phone</strong>, fill in{" "}
+        <strong className="text-[var(--foreground)]">Phone number</strong> with
+        the full international format, style the code with your brand colors
+        and logo, test-scan on iPhone and Android, and download a print-ready
+        SVG or PNG. Free, no signup required for static codes.
+      </p>
+
+      <h2 className="text-2xl font-semibold text-[var(--foreground)]">
+        Related posts
+      </h2>
+      <ul className="list-disc space-y-2 pl-5">
+        <li>
+          <Link
+            href="/guides/vcard-qr-code"
+            className="text-[var(--brand-2)] underline"
+          >
+            How to Create a vCard / Contact QR Code
+          </Link>
+        </li>
+        <li>
+          <Link
+            href="/blog/how-to-make-sms-qr-code"
+            className="text-[var(--brand-2)] underline"
+          >
+            How to Make an SMS QR Code
+          </Link>
+        </li>
+        <li>
+          <Link
+            href="/blog/how-to-make-email-qr-code"
+            className="text-[var(--brand-2)] underline"
+          >
+            How to Make an Email QR Code
+          </Link>
+        </li>
+        <li>
+          <Link
+            href="/guides/qr-code-for-business-card"
+            className="text-[var(--brand-2)] underline"
+          >
+            How to Add a QR Code to Your Business Card
+          </Link>
+        </li>
+        <li>
+          <Link
+            href="/blog/print-qr-codes-that-scan"
+            className="text-[var(--brand-2)] underline"
+          >
+            Print QR Codes That Actually Scan
+          </Link>
+        </li>
+      </ul>
+    </article>
+  );
+}
+
 export function FestivalQrCodePost() {
   return (
     <article className="space-y-6 text-[var(--muted)] leading-relaxed">
