@@ -7158,6 +7158,560 @@ export function PhoneNumberQrCodeGuidePost() {
   );
 }
 
+export function ZoomMeetingQrCodeGuidePost() {
+  return (
+    <article className="space-y-6 text-[var(--muted)] leading-relaxed">
+      <p>
+        A{" "}
+        <strong className="text-[var(--foreground)]">zoom qr code</strong>{" "}
+        (also called a{" "}
+        <strong className="text-[var(--foreground)]">
+          qr code for zoom meeting
+        </strong>{" "}
+        or{" "}
+        <strong className="text-[var(--foreground)]">
+          zoom meeting link qr code
+        </strong>
+        ) lets people{" "}
+        <strong className="text-[var(--foreground)]">
+          scan qr code to join zoom meeting
+        </strong>{" "}
+        without typing a long meeting ID. Encode your Zoom invite join link,
+        print or project the code, and attendees open the meeting from their
+        phone camera. It works for classrooms, hybrid events, webinars, and any{" "}
+        <strong className="text-[var(--foreground)]">
+          qr code for virtual event or online class
+        </strong>
+        .
+      </p>
+      <p>
+        This guide covers{" "}
+        <strong className="text-[var(--foreground)]">
+          how to make a qr code for a zoom meeting
+        </strong>{" "}
+        in {siteConfig.name} Studio with the real labels from the app: copy the
+        Zoom invite link (meeting ID and passcode when embedded), paste it as a
+        URL, choose static or{" "}
+        <strong className="text-[var(--foreground)]">
+          dynamic qr code for zoom link
+        </strong>
+        , test the scan, and download print-ready SVG or PNG.
+      </p>
+
+      <h2 className="text-2xl font-semibold text-[var(--foreground)]">
+        What a Zoom meeting QR code encodes
+      </h2>
+      <p>
+        Studio does not have a separate Zoom content type. A Zoom join QR is a
+        normal URL QR that encodes your meeting join link, for example:
+      </p>
+      <p>
+        <code className="text-[var(--foreground)] bg-[var(--surface)] px-1 rounded break-all">
+          https://zoom.us/j/1234567890?pwd=AbCdEf
+        </code>
+      </p>
+      <ul className="list-disc space-y-2 pl-5">
+        <li>
+          <strong className="text-[var(--foreground)]">
+            Meeting path:
+          </strong>{" "}
+          The{" "}
+          <code className="text-[var(--foreground)] bg-[var(--surface)] px-1 rounded">
+            /j/
+          </code>{" "}
+          path plus the numeric meeting ID is the core join destination Zoom
+          uses for most meetings.
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">
+            zoom meeting id and passcode:
+          </strong>{" "}
+          Prefer the full invite join link Zoom generates. When the link
+          includes a{" "}
+          <code className="text-[var(--foreground)] bg-[var(--surface)] px-1 rounded">
+            pwd=
+          </code>{" "}
+          query parameter, the passcode travels with the URL so scanners are
+          not asked to type it separately. If your invite only shows a meeting
+          ID and a separate passcode (no embedded{" "}
+          <code className="text-[var(--foreground)] bg-[var(--surface)] px-1 rounded">
+            pwd=
+          </code>
+          ), attendees may still need that passcode after the scan.
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">
+            Host domain variants:
+          </strong>{" "}
+          Some organizations use a custom Zoom subdomain or{" "}
+          <code className="text-[var(--foreground)] bg-[var(--surface)] px-1 rounded">
+            zoom.us
+          </code>{" "}
+          /{" "}
+          <code className="text-[var(--foreground)] bg-[var(--surface)] px-1 rounded">
+            zoom.com
+          </code>{" "}
+          style hosts. Use the exact join URL from your invite, not a
+          hand-typed guess.
+        </li>
+      </ul>
+      <p>
+        When someone scans, the phone opens that https link. Zoom&apos;s app or
+        browser join flow takes over from there. Keep claims about Zoom&apos;s
+        own menus generic: the invite copy button location can vary by desktop
+        client, web portal, and mobile app version.
+      </p>
+
+      <h2 className="text-2xl font-semibold text-[var(--foreground)]">
+        Copy your Zoom invite join link
+      </h2>
+      <p>
+        Before you open Studio, get a clean{" "}
+        <strong className="text-[var(--foreground)]">
+          zoom invite qr code
+        </strong>{" "}
+        destination from Zoom itself:
+      </p>
+      <ol className="list-decimal space-y-2 pl-5">
+        <li>
+          Open the meeting in the Zoom client or Zoom web portal (or open the
+          calendar invite Zoom sent).
+        </li>
+        <li>
+          Find the invite or join information for that meeting, then copy the
+          join URL. It usually looks like{" "}
+          <code className="text-[var(--foreground)] bg-[var(--surface)] px-1 rounded break-all">
+            https://zoom.us/j/…
+          </code>{" "}
+          and may already include the passcode query.
+        </li>
+        <li>
+          Paste the link into a private browser window once. Confirm it opens
+          the expected meeting (or the waiting / join screen), not an expired
+          registration page or the wrong room.
+        </li>
+      </ol>
+      <p>
+        For a{" "}
+        <strong className="text-[var(--foreground)]">
+          zoom webinar qr code
+        </strong>{" "}
+        or{" "}
+        <strong className="text-[var(--foreground)]">
+          zoom registration link qr code
+        </strong>
+        , copy the webinar join or registration URL Zoom provides for that
+        event instead of a standard{" "}
+        <code className="text-[var(--foreground)] bg-[var(--surface)] px-1 rounded">
+          /j/
+        </code>{" "}
+        meeting link. Registration links are useful when you need names and
+        emails before entry; join links are better when everyone already has
+        access.
+      </p>
+
+      <h2 className="text-2xl font-semibold text-[var(--foreground)]">
+        How to make a Zoom meeting QR code in {siteConfig.name} Studio
+      </h2>
+      <ol className="list-decimal space-y-2 pl-5">
+        <li>
+          <strong className="text-[var(--foreground)]">
+            Open {siteConfig.name} Studio.
+          </strong>{" "}
+          Go to{" "}
+          <Link href="/studio" className="text-[var(--brand-2)] underline">
+            {siteConfig.name} Studio
+          </Link>
+          .
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">
+            Choose the URL content type.
+          </strong>{" "}
+          In the content-type row at the top of the left panel, click{" "}
+          <strong className="text-[var(--foreground)]">URL</strong> (the link
+          icon with the hint &quot;Link to any website&quot;).
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">
+            Paste the Zoom join link.
+          </strong>{" "}
+          Stay on the{" "}
+          <strong className="text-[var(--foreground)]">content</strong> tab.
+          Paste the full https join (or registration) URL into the{" "}
+          <strong className="text-[var(--foreground)]">Website URL</strong>{" "}
+          field. The placeholder shows{" "}
+          <code className="text-[var(--foreground)] bg-[var(--surface)] px-1 rounded">
+            https://example.com
+          </code>
+          . Your Zoom link replaces that.
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">
+            Optional: turn on Dynamic QR.
+          </strong>{" "}
+          Still on the content tab, under{" "}
+          <strong className="text-[var(--foreground)]">Dynamic QR</strong>,
+          enable{" "}
+          <strong className="text-[var(--foreground)]">
+            Enable dynamic QR
+          </strong>
+          , then click{" "}
+          <strong className="text-[var(--foreground)]">
+            Create dynamic link
+          </strong>
+          . Studio generates a short link that redirects to your Zoom URL. You
+          can change the destination later without reprinting. Skip this for a
+          one-off static code.
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">
+            Customize colors and add a logo.
+          </strong>{" "}
+          Switch to the{" "}
+          <strong className="text-[var(--foreground)]">design</strong> tab.
+          Adjust{" "}
+          <strong className="text-[var(--foreground)]">Foreground</strong> and{" "}
+          <strong className="text-[var(--foreground)]">Background</strong>{" "}
+          colors to match your brand. Keep dark modules on a light background
+          for reliable scanning. Use{" "}
+          <strong className="text-[var(--foreground)]">Upload logo</strong> to
+          place a logo in the center. Logos use error-correction capacity, so
+          bump{" "}
+          <strong className="text-[var(--foreground)]">Error correction</strong>{" "}
+          to <strong className="text-[var(--foreground)]">H</strong> (highest)
+          when you add one.
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">
+            Adjust the quiet zone.
+          </strong>{" "}
+          Use the{" "}
+          <strong className="text-[var(--foreground)]">
+            Quiet-zone margin
+          </strong>{" "}
+          slider to add empty margin around the code. Crowded edges fail more
+          often on slides and poster edges.
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">
+            Test before downloading.
+          </strong>{" "}
+          Use the{" "}
+          <strong className="text-[var(--foreground)]">Test scan</strong> button
+          in the preview area, then scan with your phone camera. Confirm Zoom
+          opens (or prompts to open) the correct meeting. Prefer testing{" "}
+          <strong className="text-[var(--foreground)]">
+            join zoom meeting with qr code on phone
+          </strong>{" "}
+          on both iPhone and Android when you can.
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">Download.</strong> Click{" "}
+          <strong className="text-[var(--foreground)]">SVG</strong> for print
+          (scales cleanly) or{" "}
+          <strong className="text-[var(--foreground)]">PNG</strong> for slides,
+          email, and digital handouts. Static one-off downloads run in your
+          browser with no watermark on the free path.
+        </li>
+      </ol>
+      <p>
+        That is the full free path for a{" "}
+        <strong className="text-[var(--foreground)]">
+          qr code for zoom meeting
+        </strong>
+        : copy the invite link, paste as Website URL, style, test, download. For
+        a broader website URL walkthrough, see{" "}
+        <Link
+          href="/blog/how-to-create-qr-code-for-website"
+          className="text-[var(--brand-2)] underline"
+        >
+          How to Create a QR Code for a Website URL
+        </Link>
+        .
+      </p>
+
+      <h2 className="text-2xl font-semibold text-[var(--foreground)]">
+        Static vs dynamic for recurring Zoom meetings
+      </h2>
+      <p>
+        URL content in Studio supports both static downloads and Dynamic QR.
+        Choose based on whether the join destination will change after print.
+      </p>
+      <ul className="list-disc space-y-2 pl-5">
+        <li>
+          <strong className="text-[var(--foreground)]">
+            Static Zoom QR:
+          </strong>{" "}
+          The join URL is baked into the QR pattern. Best for a fixed personal
+          meeting room or a single event whose invite link will not change.
+          Free, no account required for a one-off PNG or SVG.
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">
+            recurring zoom meeting qr code:
+          </strong>{" "}
+          Many recurring series keep the same join link. A static code is fine
+          if that link is stable. If hosts rotate rooms, regenerate invites, or
+          swap webinar registration URLs between cohorts, use a{" "}
+          <strong className="text-[var(--foreground)]">
+            dynamic qr code for zoom link
+          </strong>{" "}
+          so you update the short-link destination instead of reprinting
+          posters and badges.
+        </li>
+      </ul>
+      <p>
+        Cost and reprint trade-offs are covered in{" "}
+        <Link
+          href="/blog/static-vs-dynamic-qr-cost"
+          className="text-[var(--brand-2)] underline"
+        >
+          When Free QR Codes Become Expensive
+        </Link>
+        . For how dynamic short links work in product terms, see the{" "}
+        <Link
+          href="/guides/dynamic-qr-code"
+          className="text-[var(--brand-2)] underline"
+        >
+          Dynamic QR Code
+        </Link>{" "}
+        guide.
+      </p>
+
+      <h2 className="text-2xl font-semibold text-[var(--foreground)]">
+        Where Zoom QR codes help
+      </h2>
+      <ul className="list-disc space-y-2 pl-5">
+        <li>
+          <strong className="text-[var(--foreground)]">
+            Classroom and office doors:
+          </strong>{" "}
+          A posted{" "}
+          <strong className="text-[var(--foreground)]">
+            zoom invite qr code
+          </strong>{" "}
+          for hybrid sessions so late arrivals join from the hallway.
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">
+            Slides and digital signage:
+          </strong>{" "}
+          Project the code during the first minutes of a town hall or webinar.
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">
+            Event badges and programs:
+          </strong>{" "}
+          Pair a session QR with ticket or schedule codes. For ticket workflows,
+          see{" "}
+          <Link
+            href="/guides/qr-code-for-event-tickets"
+            className="text-[var(--brand-2)] underline"
+          >
+            How to Create a QR Code for Event Tickets
+          </Link>
+          .
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">
+            Online classes and cohorts:
+          </strong>{" "}
+          Handouts and LMS pages that open the same room every week.
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">
+            Webinar registration:
+          </strong>{" "}
+          A{" "}
+          <strong className="text-[var(--foreground)]">
+            zoom registration link qr code
+          </strong>{" "}
+          on flyers when you need RSVPs before the live session.
+        </li>
+      </ul>
+
+      <h2 className="text-2xl font-semibold text-[var(--foreground)]">
+        Testing and print size tips
+      </h2>
+      <ul className="list-disc space-y-2 pl-5">
+        <li>
+          Scan on a real phone, not only the Studio{" "}
+          <strong className="text-[var(--foreground)]">Test scan</strong>{" "}
+          animation. Confirm the meeting title or join screen matches what you
+          expect.
+        </li>
+        <li>
+          If the invite embeds a passcode, confirm the join flow does not ask
+          for a separate code. If it does, re-copy the full invite URL that
+          includes{" "}
+          <code className="text-[var(--foreground)] bg-[var(--surface)] px-1 rounded">
+            pwd=
+          </code>
+          .
+        </li>
+        <li>
+          Print a proof at final size. Use the ~10:1 rule: code width about
+          1/10 of the viewing distance. Protect the quiet zone from slide
+          backgrounds and poster borders. Full checklist:{" "}
+          <Link
+            href="/blog/print-qr-codes-that-scan"
+            className="text-[var(--brand-2)] underline"
+          >
+            Print QR Codes That Actually Scan
+          </Link>
+          .
+        </li>
+        <li>
+          Prefer SVG for large posters and lobby screens. PNG is fine for
+          slides, email signatures, and chat pins.
+        </li>
+        <li>
+          Keep contrast high on dark slide themes. Invert or place the code on
+          a light panel so modules stay readable from the back row.
+        </li>
+      </ul>
+
+      <h2 className="text-2xl font-semibold text-[var(--foreground)]">
+        FAQ
+      </h2>
+
+      <h3 className="text-xl font-semibold text-[var(--foreground)] mt-4">
+        How do I make a QR code for a Zoom meeting?
+      </h3>
+      <p>
+        Copy the Zoom invite join link, open{" "}
+        <Link href="/studio" className="text-[var(--brand-2)] underline">
+          {siteConfig.name} Studio
+        </Link>
+        , select{" "}
+        <strong className="text-[var(--foreground)]">URL</strong>, paste the
+        link into{" "}
+        <strong className="text-[var(--foreground)]">Website URL</strong>,
+        customize the design, test-scan on your phone, and download PNG or SVG.
+      </p>
+
+      <h3 className="text-xl font-semibold text-[var(--foreground)] mt-4">
+        Does a Zoom QR code include the meeting ID and passcode?
+      </h3>
+      <p>
+        It includes whatever is in the URL you encode. A full invite join link
+        often embeds the meeting ID in the path and the passcode in a{" "}
+        <code className="text-[var(--foreground)] bg-[var(--surface)] px-1 rounded">
+          pwd=
+        </code>{" "}
+        parameter. If your invite lists a separate passcode without embedding
+        it in the link, scanners may still need that passcode after opening
+        Zoom.
+      </p>
+
+      <h3 className="text-xl font-semibold text-[var(--foreground)] mt-4">
+        Can people join a Zoom meeting with a QR code on their phone?
+      </h3>
+      <p>
+        Yes. Modern iPhone and Android cameras open https join links from a QR
+        scan. Zoom then continues in the Zoom app or browser, depending on the
+        device and how Zoom is installed. Always verify{" "}
+        <strong className="text-[var(--foreground)]">
+          join zoom meeting with qr code on phone
+        </strong>{" "}
+        on at least one iOS and one Android device before a live event.
+      </p>
+
+      <h3 className="text-xl font-semibold text-[var(--foreground)] mt-4">
+        Should I use a static or dynamic QR code for a recurring Zoom meeting?
+      </h3>
+      <p>
+        Use static when the recurring series keeps one stable join URL. Use a{" "}
+        <strong className="text-[var(--foreground)]">
+          dynamic qr code for zoom link
+        </strong>{" "}
+        when you expect to rotate rooms, regenerate invites, or point the same
+        printed code at a new webinar registration URL later.
+      </p>
+
+      <h3 className="text-xl font-semibold text-[var(--foreground)] mt-4">
+        Can I make a Zoom webinar or registration QR code?
+      </h3>
+      <p>
+        Yes. Paste the webinar join URL or the registration URL into{" "}
+        <strong className="text-[var(--foreground)]">Website URL</strong> the
+        same way. Choose the registration link when you need RSVPs first, and
+        the join link when attendees already have access.
+      </p>
+
+      <h2 className="text-2xl font-semibold text-[var(--foreground)]">
+        Create your free Zoom meeting QR code now
+      </h2>
+      <p>
+        Ready to create a{" "}
+        <strong className="text-[var(--foreground)]">
+          zoom meeting link qr code
+        </strong>
+        ?{" "}
+        <Link href="/studio" className="text-[var(--brand-2)] underline">
+          Open {siteConfig.name} Studio
+        </Link>
+        , choose{" "}
+        <strong className="text-[var(--foreground)]">URL</strong>, paste your
+        Zoom invite join link into{" "}
+        <strong className="text-[var(--foreground)]">Website URL</strong>,
+        optionally enable{" "}
+        <strong className="text-[var(--foreground)]">Dynamic QR</strong> for
+        editable destinations, style the code, test-scan on your phone, and
+        download a print-ready SVG or PNG. Free for static codes, no signup
+        required.
+      </p>
+
+      <h2 className="text-2xl font-semibold text-[var(--foreground)]">
+        Related posts
+      </h2>
+      <ul className="list-disc space-y-2 pl-5">
+        <li>
+          <Link
+            href="/blog/how-to-create-qr-code-for-website"
+            className="text-[var(--brand-2)] underline"
+          >
+            How to Create a QR Code for a Website URL
+          </Link>
+        </li>
+        <li>
+          <Link
+            href="/blog/print-qr-codes-that-scan"
+            className="text-[var(--brand-2)] underline"
+          >
+            Print QR Codes That Actually Scan
+          </Link>
+        </li>
+        <li>
+          <Link
+            href="/blog/static-vs-dynamic-qr-cost"
+            className="text-[var(--brand-2)] underline"
+          >
+            When Free QR Codes Become Expensive
+          </Link>
+        </li>
+        <li>
+          <Link
+            href="/guides/dynamic-qr-code"
+            className="text-[var(--brand-2)] underline"
+          >
+            Dynamic QR Code
+          </Link>
+        </li>
+        <li>
+          <Link
+            href="/guides/qr-code-for-event-tickets"
+            className="text-[var(--brand-2)] underline"
+          >
+            How to Create a QR Code for Event Tickets
+          </Link>
+        </li>
+      </ul>
+    </article>
+  );
+}
+
 export function FestivalQrCodePost() {
   return (
     <article className="space-y-6 text-[var(--muted)] leading-relaxed">

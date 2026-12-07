@@ -591,6 +591,7 @@ export const qrPlatforms: QrPlatform[] = [
         a: "Only if the join URL embeds it. Otherwise attendees may still need a passcode.",
       },
     ],
+    redirectsToBlog: "how-to-make-zoom-meeting-qr-code",
   },
   {
     slug: "google-maps",

@@ -412,6 +412,31 @@ export const blogPosts: BlogPost[] = [
       "static vs dynamic phone qr code",
     ],
   },
+  {
+    slug: "how-to-make-zoom-meeting-qr-code",
+    title: "How to Make a Zoom Meeting QR Code (Free, Step-by-Step)",
+    description:
+      "How to make a QR code for a Zoom meeting: copy the Zoom invite join link (meeting ID and passcode embedded), then create a free zoom meeting link QR code in Vyntrix QR Studio. Covers webinars, registration links, recurring meetings, static vs dynamic, and scan to join on phone.",
+    date: "2026-12-07",
+    readingMinutes: 9,
+    topic: "How-to",
+    relatedGuideSlug: "qr-code-for-event-tickets",
+    keywords: [
+      "zoom qr code",
+      "qr code for zoom meeting",
+      "how to make a qr code for a zoom meeting",
+      "zoom meeting link qr code",
+      "zoom invite qr code",
+      "scan qr code to join zoom meeting",
+      "join zoom meeting with qr code on phone",
+      "zoom webinar qr code",
+      "zoom registration link qr code",
+      "zoom meeting id and passcode",
+      "recurring zoom meeting qr code",
+      "dynamic qr code for zoom link",
+      "qr code for virtual event or online class",
+    ],
+  },
 ];
 
 export function getBlogPost(slug: string) {
