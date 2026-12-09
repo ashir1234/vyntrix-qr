@@ -437,6 +437,33 @@ export const blogPosts: BlogPost[] = [
       "qr code for virtual event or online class",
     ],
   },
+  {
+    slug: "how-to-make-venmo-qr-code",
+    title: "How to Make a Venmo QR Code (Free, Step-by-Step)",
+    description:
+      "How to make a Venmo QR code: copy your venmo.com/u username link, then create a free Venmo payment link QR code in Vyntrix QR Studio. Covers Venmo QR code for business, print Venmo QR code signs, logos, testing, and Venmo vs PayPal QR codes.",
+    date: "2026-12-09",
+    readingMinutes: 9,
+    topic: "How-to",
+    relatedGuideSlug: "static-vs-dynamic-qr-code",
+    keywords: [
+      "venmo qr code",
+      "how to make a venmo qr code",
+      "venmo qr code generator",
+      "how to get my venmo qr code",
+      "venmo qr code for business",
+      "print venmo qr code",
+      "venmo payment link qr code",
+      "venmo.com/u username link",
+      "scan venmo qr code to pay",
+      "venmo qr code sign",
+      "venmo business profile qr code",
+      "accept venmo payments with a qr code",
+      "venmo qr code not working",
+      "venmo vs paypal qr code",
+      "custom venmo qr code with logo",
+    ],
+  },
 ];
 
 export function getBlogPost(slug: string) {

@@ -670,6 +670,7 @@ export const qrPlatforms: QrPlatform[] = [
         a: "The link opens Venmo when installed, or the web flow otherwise (availability varies by region).",
       },
     ],
+    redirectsToBlog: "how-to-make-venmo-qr-code",
   },
   {
     slug: "real-estate",

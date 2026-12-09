@@ -7712,6 +7712,578 @@ export function ZoomMeetingQrCodeGuidePost() {
   );
 }
 
+export function VenmoQrCodeGuidePost() {
+  return (
+    <article className="space-y-6 text-[var(--muted)] leading-relaxed">
+      <p>
+        A{" "}
+        <strong className="text-[var(--foreground)]">Venmo QR code</strong>{" "}
+        lets people{" "}
+        <strong className="text-[var(--foreground)]">
+          scan Venmo QR code to pay
+        </strong>{" "}
+        without typing your username. Encode your{" "}
+        <strong className="text-[var(--foreground)]">
+          venmo.com/u username link
+        </strong>
+        , print a{" "}
+        <strong className="text-[var(--foreground)]">Venmo QR code sign</strong>
+        , and customers open your profile from their phone camera. It fits tip
+        jars, roommate splits, market stalls, and any{" "}
+        <strong className="text-[var(--foreground)]">
+          Venmo QR code for business
+        </strong>{" "}
+        counter where Venmo is the payment method you already use.
+      </p>
+      <p>
+        This guide covers{" "}
+        <strong className="text-[var(--foreground)]">
+          how to make a Venmo QR code
+        </strong>{" "}
+        in {siteConfig.name} Studio with the real labels from the app: find your
+        Venmo profile link, paste it as a URL, optionally build a{" "}
+        <strong className="text-[var(--foreground)]">
+          custom Venmo QR code with logo
+        </strong>
+        , test the scan, and download print-ready SVG or PNG. Venmo also offers
+        its own in-app QR as a quick alternative. Keep Venmo UI details general
+        because menus change by app version and region.
+      </p>
+
+      <h2 className="text-2xl font-semibold text-[var(--foreground)]">
+        What a Venmo payment link QR code encodes
+      </h2>
+      <p>
+        Studio does not have a separate Venmo content type. A{" "}
+        <strong className="text-[var(--foreground)]">
+          Venmo payment link QR code
+        </strong>{" "}
+        is a normal URL QR that encodes your public Venmo profile link, for
+        example:
+      </p>
+      <p>
+        <code className="text-[var(--foreground)] bg-[var(--surface)] px-1 rounded break-all">
+          https://venmo.com/u/YourName
+        </code>
+      </p>
+      <ul className="list-disc space-y-2 pl-5">
+        <li>
+          <strong className="text-[var(--foreground)]">
+            Profile path:
+          </strong>{" "}
+          The{" "}
+          <code className="text-[var(--foreground)] bg-[var(--surface)] px-1 rounded">
+            /u/
+          </code>{" "}
+          path plus your Venmo username is the profile destination people use to
+          pay you.
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">
+            After the scan:
+          </strong>{" "}
+          The phone opens that https link. Venmo&apos;s app or web flow takes
+          over from there when available. Availability varies by region and
+          account settings.
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">
+            Venmo business profile QR code:
+          </strong>{" "}
+          Use the same profile URL pattern for a business or personal username.
+          Confirm the username on a test payment before you print a stack of
+          signs.
+        </li>
+      </ul>
+
+      <h2 className="text-2xl font-semibold text-[var(--foreground)]">
+        How to get my Venmo QR code link (venmo.com/u)
+      </h2>
+      <p>
+        Before you open Studio, grab a clean{" "}
+        <strong className="text-[var(--foreground)]">
+          venmo.com/u username link
+        </strong>{" "}
+        from Venmo itself:
+      </p>
+      <ol className="list-decimal space-y-2 pl-5">
+        <li>
+          Sign in to Venmo on the web or in the mobile app and open your own
+          profile.
+        </li>
+        <li>
+          Copy your public profile URL. It usually looks like{" "}
+          <code className="text-[var(--foreground)] bg-[var(--surface)] px-1 rounded break-all">
+            https://venmo.com/u/YourName
+          </code>
+          . If you only know the username, build the same URL with that exact
+          handle.
+        </li>
+        <li>
+          Paste the link into a private browser window once. Confirm it opens
+          your Venmo profile (or the expected pay flow), not a wrong username.
+        </li>
+      </ol>
+      <p>
+        <strong className="text-[var(--foreground)]">
+          Venmo&apos;s own in-app QR:
+        </strong>{" "}
+        Venmo also shows a native QR inside the app for receiving. That is a
+        fine choice when you want to display Venmo&apos;s default code on a
+        phone screen. Use {siteConfig.name} when you need a{" "}
+        <strong className="text-[var(--foreground)]">
+          Venmo QR code generator
+        </strong>{" "}
+        with brand colors, a logo, SVG for print, or a reusable{" "}
+        <strong className="text-[var(--foreground)]">print Venmo QR code</strong>{" "}
+        file for signs and stickers.
+      </p>
+
+      <h2 className="text-2xl font-semibold text-[var(--foreground)]">
+        How to make a Venmo QR code in {siteConfig.name} Studio
+      </h2>
+      <ol className="list-decimal space-y-2 pl-5">
+        <li>
+          <strong className="text-[var(--foreground)]">
+            Open {siteConfig.name} Studio.
+          </strong>{" "}
+          Go to{" "}
+          <Link href="/studio" className="text-[var(--brand-2)] underline">
+            {siteConfig.name} Studio
+          </Link>
+          .
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">
+            Choose the URL content type.
+          </strong>{" "}
+          In the content-type row at the top of the left panel, click{" "}
+          <strong className="text-[var(--foreground)]">URL</strong> (the link
+          icon with the hint &quot;Link to any website&quot;).
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">
+            Paste your Venmo profile link.
+          </strong>{" "}
+          Stay on the{" "}
+          <strong className="text-[var(--foreground)]">content</strong> tab.
+          Paste the full{" "}
+          <code className="text-[var(--foreground)] bg-[var(--surface)] px-1 rounded">
+            https://venmo.com/u/…
+          </code>{" "}
+          link into the{" "}
+          <strong className="text-[var(--foreground)]">Website URL</strong>{" "}
+          field. The placeholder shows{" "}
+          <code className="text-[var(--foreground)] bg-[var(--surface)] px-1 rounded">
+            https://example.com
+          </code>
+          . Your Venmo link replaces that.
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">
+            Optional: turn on Dynamic QR.
+          </strong>{" "}
+          Still on the content tab, under{" "}
+          <strong className="text-[var(--foreground)]">Dynamic QR</strong>,
+          enable{" "}
+          <strong className="text-[var(--foreground)]">
+            Enable dynamic QR
+          </strong>
+          , then click{" "}
+          <strong className="text-[var(--foreground)]">
+            Create dynamic link
+          </strong>
+          . Studio generates a short link that redirects to your Venmo URL. You
+          can change the destination later without reprinting. Skip this for a
+          one-off static code.
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">
+            Customize colors and add a logo.
+          </strong>{" "}
+          Switch to the{" "}
+          <strong className="text-[var(--foreground)]">design</strong> tab.
+          Adjust{" "}
+          <strong className="text-[var(--foreground)]">Foreground</strong> and{" "}
+          <strong className="text-[var(--foreground)]">Background</strong>{" "}
+          colors to match your brand. Keep dark modules on a light background
+          for reliable scanning. Use{" "}
+          <strong className="text-[var(--foreground)]">Upload logo</strong> to
+          place a logo in the center for a{" "}
+          <strong className="text-[var(--foreground)]">
+            custom Venmo QR code with logo
+          </strong>
+          . Logos use error-correction capacity, so bump{" "}
+          <strong className="text-[var(--foreground)]">Error correction</strong>{" "}
+          to <strong className="text-[var(--foreground)]">H</strong> (highest)
+          when you add one. See{" "}
+          <Link
+            href="/blog/error-correction-logos-pretty-qr-fail"
+            className="text-[var(--brand-2)] underline"
+          >
+            Error Correction, Logos, and Why Pretty QR Codes Fail
+          </Link>{" "}
+          and the{" "}
+          <Link
+            href="/guides/qr-code-with-logo"
+            className="text-[var(--brand-2)] underline"
+          >
+            QR Code with Logo
+          </Link>{" "}
+          guide for sizing tips.
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">
+            Adjust the quiet zone.
+          </strong>{" "}
+          Use the{" "}
+          <strong className="text-[var(--foreground)]">
+            Quiet-zone margin
+          </strong>{" "}
+          slider to add empty margin around the code. Crowded edges fail more
+          often on stickers and poster borders.
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">
+            Test before downloading.
+          </strong>{" "}
+          Use the{" "}
+          <strong className="text-[var(--foreground)]">Test scan</strong> button
+          in the preview area, then scan with your phone camera. Confirm Venmo
+          opens (or prompts to open) the correct profile. Prefer testing on both
+          iPhone and Android when you can.
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">Download.</strong> Click{" "}
+          <strong className="text-[var(--foreground)]">SVG</strong> for print
+          (scales cleanly) or{" "}
+          <strong className="text-[var(--foreground)]">PNG</strong> for digital
+          use (slides, social, email). Static one-off downloads run in your
+          browser with no watermark on the free path.
+        </li>
+      </ol>
+      <p>
+        That is the full free path for{" "}
+        <strong className="text-[var(--foreground)]">
+          how to make a Venmo QR code
+        </strong>
+        : copy the profile link, paste as Website URL, style, test, download.
+        For a sibling payment walkthrough, see{" "}
+        <Link
+          href="/blog/how-to-make-paypal-qr-code"
+          className="text-[var(--brand-2)] underline"
+        >
+          How to Make a PayPal QR Code for Payments
+        </Link>
+        .
+      </p>
+
+      <h2 className="text-2xl font-semibold text-[var(--foreground)]">
+        Print Venmo QR code signs that actually scan
+      </h2>
+      <ul className="list-disc space-y-2 pl-5">
+        <li>
+          <strong className="text-[var(--foreground)]">Size:</strong> Aim for at
+          least ~2 cm (about 0.8 in) for close scans at a counter. Go larger for
+          a wall{" "}
+          <strong className="text-[var(--foreground)]">Venmo QR code sign</strong>{" "}
+          scanned from farther away. Full sizing guidance lives in{" "}
+          <Link
+            href="/blog/print-qr-codes-that-scan"
+            className="text-[var(--brand-2)] underline"
+          >
+            Print QR Codes That Actually Scan
+          </Link>{" "}
+          and{" "}
+          <Link
+            href="/guides/qr-code-size-for-print"
+            className="text-[var(--brand-2)] underline"
+          >
+            QR Code Size for Print
+          </Link>
+          .
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">Contrast:</strong> Dark
+          modules on a light, solid background. Skip busy photo fills behind
+          the code.
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">Quiet zone:</strong> Leave
+          empty margin around the QR (Studio&apos;s{" "}
+          <strong className="text-[var(--foreground)]">
+            Quiet-zone margin
+          </strong>{" "}
+          slider). Borders and frames should not encroach on edge modules.
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">Label the sign:</strong>{" "}
+          Put your Venmo username next to the code so people know who they are
+          paying before they{" "}
+          <strong className="text-[var(--foreground)]">
+            scan Venmo QR code to pay
+          </strong>
+          .
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">
+            Test on real phones before printing:
+          </strong>{" "}
+          Scan with at least one iPhone and one Android camera app. Confirm the
+          correct Venmo profile loads.
+        </li>
+      </ul>
+
+      <h2 className="text-2xl font-semibold text-[var(--foreground)]">
+        Venmo vs PayPal QR code
+      </h2>
+      <p>
+        Both tools encode a payment profile URL as a static (or dynamic) QR.
+        Choose based on what your customers already use, not on the QR format
+        itself.
+      </p>
+      <ul className="list-disc space-y-2 pl-5">
+        <li>
+          <strong className="text-[var(--foreground)]">
+            Venmo QR code:
+          </strong>{" "}
+          Common for peer payments, tip jars, and US-focused checkout where
+          guests already have Venmo. Profile links look like{" "}
+          <code className="text-[var(--foreground)] bg-[var(--surface)] px-1 rounded">
+            venmo.com/u/…
+          </code>
+          .
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">
+            PayPal QR code:
+          </strong>{" "}
+          Useful when buyers expect PayPal.Me or PayPal Business flows,
+          including fixed-amount links. See the{" "}
+          <Link
+            href="/blog/how-to-make-paypal-qr-code"
+            className="text-[var(--brand-2)] underline"
+          >
+            PayPal QR code guide
+          </Link>{" "}
+          for that path.
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">
+            Practical tip:
+          </strong>{" "}
+          Many small businesses print both and label each clearly. This is a
+          workflow choice only. {siteConfig.parentCompany.name} does not give
+          financial, tax, legal, or payment-compliance advice. Confirm fees,
+          eligibility, and account rules with Venmo, PayPal, or your own advisor.
+        </li>
+      </ul>
+
+      <h2 className="text-2xl font-semibold text-[var(--foreground)]">
+        Where a Venmo QR code for business helps
+      </h2>
+      <ul className="list-disc space-y-2 pl-5">
+        <li>
+          <strong className="text-[var(--foreground)]">
+            Tip jars and counters:
+          </strong>{" "}
+          A printed code so guests can{" "}
+          <strong className="text-[var(--foreground)]">
+            accept Venmo payments with a QR code
+          </strong>{" "}
+          without spelling the username.
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">
+            Market stalls and pop-ups:
+          </strong>{" "}
+          Fast peer payment when card readers are slow or unavailable.
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">
+            Roommate and group costs:
+          </strong>{" "}
+          Share one static code in a chat or on the fridge.
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">
+            Event tables:
+          </strong>{" "}
+          Pair a{" "}
+          <strong className="text-[var(--foreground)]">
+            Venmo business profile QR code
+          </strong>{" "}
+          with your business name on the same sign.
+        </li>
+      </ul>
+
+      <h2 className="text-2xl font-semibold text-[var(--foreground)]">
+        FAQ
+      </h2>
+
+      <h3 className="text-xl font-semibold text-[var(--foreground)] mt-4">
+        How do I make a Venmo QR code for free?
+      </h3>
+      <p>
+        Copy your{" "}
+        <code className="text-[var(--foreground)] bg-[var(--surface)] px-1 rounded">
+          https://venmo.com/u/YourName
+        </code>{" "}
+        link, open{" "}
+        <Link href="/studio" className="text-[var(--brand-2)] underline">
+          {siteConfig.name} Studio
+        </Link>
+        , select{" "}
+        <strong className="text-[var(--foreground)]">URL</strong>, paste it into{" "}
+        <strong className="text-[var(--foreground)]">Website URL</strong>,
+        customize the design, test-scan on your phone, and download PNG or SVG.
+        That is the free{" "}
+        <strong className="text-[var(--foreground)]">
+          Venmo QR code generator
+        </strong>{" "}
+        path for static codes.
+      </p>
+
+      <h3 className="text-xl font-semibold text-[var(--foreground)] mt-4">
+        How to get my Venmo QR code from Venmo itself?
+      </h3>
+      <p>
+        Venmo shows a native receive QR inside the app. Open Venmo, go to your
+        profile or receive area, and display that code when you want Venmo&apos;s
+        default look on a screen. For a branded, print-ready file you control,
+        encode the same profile URL in Studio instead.
+      </p>
+
+      <h3 className="text-xl font-semibold text-[var(--foreground)] mt-4">
+        Why is my Venmo QR code not working?
+      </h3>
+      <p>
+        Common causes of a{" "}
+        <strong className="text-[var(--foreground)]">
+          Venmo QR code not working
+        </strong>
+        : a mistyped username in the URL, a low-contrast design, a logo that is
+        too large (raise{" "}
+        <strong className="text-[var(--foreground)]">Error correction</strong>{" "}
+        to <strong className="text-[var(--foreground)]">H</strong>), a missing
+        quiet zone, or a scan from a phone that cannot open Venmo in that
+        region. Re-copy the profile link, retest with{" "}
+        <strong className="text-[var(--foreground)]">Test scan</strong> and a
+        real camera, then reprint.
+      </p>
+
+      <h3 className="text-xl font-semibold text-[var(--foreground)] mt-4">
+        Can I print a custom Venmo QR code with a logo?
+      </h3>
+      <p>
+        Yes. On the{" "}
+        <strong className="text-[var(--foreground)]">design</strong> tab, use{" "}
+        <strong className="text-[var(--foreground)]">Upload logo</strong>, keep
+        the logo modest, set{" "}
+        <strong className="text-[var(--foreground)]">Error correction</strong>{" "}
+        to <strong className="text-[var(--foreground)]">H</strong>, and download{" "}
+        <strong className="text-[var(--foreground)]">SVG</strong> for print. Test
+        on real phones before ordering stickers.
+      </p>
+
+      <h3 className="text-xl font-semibold text-[var(--foreground)] mt-4">
+        Should I use Venmo or PayPal for a payment QR?
+      </h3>
+      <p>
+        Pick the network your payers already use. The{" "}
+        <strong className="text-[var(--foreground)]">
+          Venmo vs PayPal QR code
+        </strong>{" "}
+        choice is about customer habit and account eligibility, not about how
+        the QR is generated. Studio can encode either profile URL the same way.
+        For fees, payouts, and account rules, check Venmo or PayPal directly.
+      </p>
+
+      <h2 className="text-2xl font-semibold text-[var(--foreground)]">
+        Create your free Venmo QR code now
+      </h2>
+      <p>
+        Ready to{" "}
+        <strong className="text-[var(--foreground)]">
+          accept Venmo payments with a QR code
+        </strong>
+        ? Copy your{" "}
+        <strong className="text-[var(--foreground)]">
+          venmo.com/u username link
+        </strong>
+        , then{" "}
+        <Link href="/studio" className="text-[var(--brand-2)] underline">
+          open {siteConfig.name} Studio
+        </Link>
+        , choose{" "}
+        <strong className="text-[var(--foreground)]">URL</strong>, paste it into{" "}
+        <strong className="text-[var(--foreground)]">Website URL</strong>,
+        optionally enable{" "}
+        <strong className="text-[var(--foreground)]">Dynamic QR</strong> for
+        editable destinations, style the code with your brand colors and logo,
+        test-scan on your phone, and download a print-ready SVG or PNG. Free for
+        static codes, no signup required.
+      </p>
+
+      <h2 className="text-2xl font-semibold text-[var(--foreground)]">
+        Related posts
+      </h2>
+      <ul className="list-disc space-y-2 pl-5">
+        <li>
+          <Link
+            href="/blog/how-to-make-paypal-qr-code"
+            className="text-[var(--brand-2)] underline"
+          >
+            How to Make a PayPal QR Code for Payments
+          </Link>
+        </li>
+        <li>
+          <Link
+            href="/blog/error-correction-logos-pretty-qr-fail"
+            className="text-[var(--brand-2)] underline"
+          >
+            Error Correction, Logos, and Why Pretty QR Codes Fail
+          </Link>
+        </li>
+        <li>
+          <Link
+            href="/blog/print-qr-codes-that-scan"
+            className="text-[var(--brand-2)] underline"
+          >
+            Print QR Codes That Actually Scan
+          </Link>
+        </li>
+        <li>
+          <Link
+            href="/guides/qr-code-with-logo"
+            className="text-[var(--brand-2)] underline"
+          >
+            QR Code with Logo
+          </Link>
+        </li>
+        <li>
+          <Link
+            href="/guides/static-vs-dynamic-qr-code"
+            className="text-[var(--brand-2)] underline"
+          >
+            Static vs Dynamic QR Codes
+          </Link>
+        </li>
+      </ul>
+
+      <p className="mt-8">
+        Questions about payment QR codes in Studio?{" "}
+        <Link href="/contact" className="text-[var(--brand-2)] underline">
+          Contact
+        </Link>{" "}
+        {siteConfig.parentCompany.name} at {siteConfig.emails.hello}.{" "}
+        {siteConfig.parentCompany.name} builds software only and does not
+        provide financial, tax, legal, or insurance advice.
+      </p>
+    </article>
+  );
+}
+
 export function FestivalQrCodePost() {
   return (
     <article className="space-y-6 text-[var(--muted)] leading-relaxed">

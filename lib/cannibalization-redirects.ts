@@ -65,6 +65,10 @@ export const platformBlogRedirects: { source: string; destination: string }[] =
       source: "/qr-code-for/zoom",
       destination: "/blog/how-to-make-zoom-meeting-qr-code",
     },
+    {
+      source: "/qr-code-for/venmo",
+      destination: "/blog/how-to-make-venmo-qr-code",
+    },
   ];
 
 /** Blog posts that targeted the same primary query as an existing guide. */
