@@ -8879,3 +8879,591 @@ export function FestivalQrCodePost() {
     </article>
   );
 }
+
+export function TelegramQrCodeGuidePost() {
+  return (
+    <article className="space-y-6 text-[var(--muted)] leading-relaxed">
+      <p>
+        A{" "}
+        <strong className="text-[var(--foreground)]">telegram QR code</strong>{" "}
+        lets people{" "}
+        <strong className="text-[var(--foreground)]">
+          scan telegram QR code
+        </strong>{" "}
+        links and open a profile, group, channel, or bot without typing a{" "}
+        <strong className="text-[var(--foreground)]">
+          telegram username link
+        </strong>
+        . Encode a{" "}
+        <strong className="text-[var(--foreground)]">t.me link QR code</strong>{" "}
+        once, print it on posters or stickers, and scanners land in Telegram.
+        The same pattern works when you want to{" "}
+        <strong className="text-[var(--foreground)]">
+          share telegram profile with qr code
+        </strong>
+        , grow a community with a{" "}
+        <strong className="text-[var(--foreground)]">
+          telegram group qr code
+        </strong>
+        , or publish a{" "}
+        <strong className="text-[var(--foreground)]">
+          telegram channel qr code
+        </strong>{" "}
+        for announcements.
+      </p>
+      <p>
+        This guide covers{" "}
+        <strong className="text-[var(--foreground)]">
+          how to make a qr code for telegram
+        </strong>{" "}
+        in {siteConfig.name} Studio with the real labels from the app: copy the
+        right t.me URL from Telegram, paste it as a Website URL, optionally add
+        a{" "}
+        <strong className="text-[var(--foreground)]">
+          free qr code with logo
+        </strong>
+        , test the scan, and download print-ready SVG or PNG. Telegram also has
+        its own built-in QR for contacts. Use that on a phone screen. Use Studio
+        when you need brand colors, a logo, or a reusable print file. Keep
+        Telegram UI steps general because menus change by app version and
+        platform. For a similar messaging walkthrough, see the{" "}
+        <Link
+          href="/guides/qr-code-for-whatsapp"
+          className="text-[var(--brand-2)] underline"
+        >
+          WhatsApp QR code guide
+        </Link>
+        .
+      </p>
+
+      <h2 className="text-2xl font-semibold text-[var(--foreground)]">
+        What a Telegram t.me link QR code encodes
+      </h2>
+      <p>
+        Studio does not have a separate Telegram content type. A{" "}
+        <strong className="text-[var(--foreground)]">telegram QR code</strong>{" "}
+        is a normal URL QR that encodes a public or invite{" "}
+        <strong className="text-[var(--foreground)]">
+          telegram username link
+        </strong>
+        , for example:
+      </p>
+      <p>
+        <code className="text-[var(--foreground)] bg-[var(--surface)] px-1 rounded break-all">
+          https://t.me/YourUsername
+        </code>
+      </p>
+      <ul className="list-disc space-y-2 pl-5">
+        <li>
+          <strong className="text-[var(--foreground)]">
+            Profile and public usernames:
+          </strong>{" "}
+          Links like{" "}
+          <code className="text-[var(--foreground)] bg-[var(--surface)] px-1 rounded">
+            https://t.me/username
+          </code>{" "}
+          open a person, public group, public channel, or bot that has a
+          username.
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">
+            Private invite links:
+          </strong>{" "}
+          A{" "}
+          <strong className="text-[var(--foreground)]">
+            telegram invite link qr code
+          </strong>{" "}
+          often looks like{" "}
+          <code className="text-[var(--foreground)] bg-[var(--surface)] px-1 rounded break-all">
+            https://t.me/+InviteHash
+          </code>{" "}
+          (or a similar invite path). These join private groups or channels
+          without a public username.
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">After the scan:</strong>{" "}
+          The phone opens the https link. Telegram&apos;s app or web flow takes
+          over when available. Availability depends on whether Telegram is
+          installed and on account settings.
+        </li>
+      </ul>
+
+      <h2 className="text-2xl font-semibold text-[var(--foreground)]">
+        How to get a t.me link (profile, group, channel, bot)
+      </h2>
+      <p>
+        Before you open Studio, grab the correct destination from Telegram
+        itself. Steps below are the usual paths. Exact menu labels can differ by
+        app version.
+      </p>
+      <ol className="list-decimal space-y-2 pl-5">
+        <li>
+          <strong className="text-[var(--foreground)]">
+            Profile (share telegram profile with qr code):
+          </strong>{" "}
+          Open your profile (or the contact you manage). If you have a username,
+          copy the{" "}
+          <code className="text-[var(--foreground)] bg-[var(--surface)] px-1 rounded">
+            t.me/YourUsername
+          </code>{" "}
+          link from the profile or Share options. People who{" "}
+          <strong className="text-[var(--foreground)]">
+            add contact by qr code on telegram
+          </strong>{" "}
+          via that link land on your chat or profile card.
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">
+            Public group or channel:
+          </strong>{" "}
+          Open the group or channel info. Copy the public link (
+          <code className="text-[var(--foreground)] bg-[var(--surface)] px-1 rounded">
+            t.me/groupname
+          </code>{" "}
+          or{" "}
+          <code className="text-[var(--foreground)] bg-[var(--surface)] px-1 rounded">
+            t.me/channelname
+          </code>
+          ). That is the URL for a{" "}
+          <strong className="text-[var(--foreground)]">
+            telegram group qr code
+          </strong>{" "}
+          or{" "}
+          <strong className="text-[var(--foreground)]">
+            qr code for telegram channel
+          </strong>
+          .
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">
+            Private group invite link:
+          </strong>{" "}
+          In group info, open Invite links (or Manage invite links) and create
+          or copy an invite URL. Encode that invite as your{" "}
+          <strong className="text-[var(--foreground)]">
+            telegram invite link qr code
+          </strong>
+          . Rotate or revoke the invite if it was shared too widely.
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">
+            Bot (telegram bot qr code):
+          </strong>{" "}
+          Open the bot chat or BotFather listing and copy the bot&apos;s{" "}
+          <code className="text-[var(--foreground)] bg-[var(--surface)] px-1 rounded">
+            t.me/YourBot
+          </code>{" "}
+          username link. Scanners open a chat with the bot.
+        </li>
+        <li>
+          Paste the link into a private browser window once. Confirm it opens
+          the expected Telegram destination, not a mistyped username.
+        </li>
+      </ol>
+      <p>
+        <strong className="text-[var(--foreground)]">
+          Telegram&apos;s own built-in QR:
+        </strong>{" "}
+        Telegram can show a native QR for your profile or to{" "}
+        <strong className="text-[var(--foreground)]">
+          add contact by qr code on telegram
+        </strong>{" "}
+        from inside the app (often under settings or the profile QR option).
+        That is ideal when someone is standing next to you with their camera.
+        Use a{" "}
+        <strong className="text-[var(--foreground)]">
+          telegram qr code generator
+        </strong>{" "}
+        in Studio when you need a branded file for print, a logo, custom colors,
+        SVG for large signage, or a dynamic short link you can edit later.
+      </p>
+
+      <h2 className="text-2xl font-semibold text-[var(--foreground)]">
+        How to make a Telegram QR code in {siteConfig.name} Studio
+      </h2>
+      <ol className="list-decimal space-y-2 pl-5">
+        <li>
+          <strong className="text-[var(--foreground)]">
+            Open {siteConfig.name} Studio.
+          </strong>{" "}
+          Go to{" "}
+          <Link href="/studio" className="text-[var(--brand-2)] underline">
+            {siteConfig.name} Studio
+          </Link>
+          .
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">
+            Choose the URL content type.
+          </strong>{" "}
+          In the content-type row at the top of the left panel, click{" "}
+          <strong className="text-[var(--foreground)]">URL</strong> (the link
+          icon with the hint &quot;Link to any website&quot;).
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">
+            Paste your t.me link.
+          </strong>{" "}
+          Stay on the{" "}
+          <strong className="text-[var(--foreground)]">content</strong> tab.
+          Paste the full{" "}
+          <code className="text-[var(--foreground)] bg-[var(--surface)] px-1 rounded">
+            https://t.me/…
+          </code>{" "}
+          profile, group, channel, invite, or bot link into the{" "}
+          <strong className="text-[var(--foreground)]">Website URL</strong>{" "}
+          field. The placeholder shows{" "}
+          <code className="text-[var(--foreground)] bg-[var(--surface)] px-1 rounded">
+            https://example.com
+          </code>
+          . Your Telegram link replaces that.
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">
+            Optional: turn on Dynamic QR.
+          </strong>{" "}
+          Still on the content tab, under{" "}
+          <strong className="text-[var(--foreground)]">Dynamic QR</strong>,
+          enable{" "}
+          <strong className="text-[var(--foreground)]">
+            Enable dynamic QR
+          </strong>
+          , then click{" "}
+          <strong className="text-[var(--foreground)]">
+            Create dynamic link
+          </strong>
+          . Studio generates a short link that redirects to your t.me URL. You
+          can change the destination later without reprinting (useful when a
+          private invite expires). Skip this for a one-off static code.
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">
+            Customize colors and add a logo.
+          </strong>{" "}
+          Switch to the{" "}
+          <strong className="text-[var(--foreground)]">design</strong> tab.
+          Adjust{" "}
+          <strong className="text-[var(--foreground)]">Foreground</strong> and{" "}
+          <strong className="text-[var(--foreground)]">Background</strong>{" "}
+          colors to match your brand. Keep dark modules on a light background
+          for reliable scanning. Use{" "}
+          <strong className="text-[var(--foreground)]">Upload logo</strong> to
+          place a logo in the center for a{" "}
+          <strong className="text-[var(--foreground)]">
+            free qr code with logo
+          </strong>
+          . Logos use error-correction capacity, so bump{" "}
+          <strong className="text-[var(--foreground)]">Error correction</strong>{" "}
+          to <strong className="text-[var(--foreground)]">H</strong> (highest)
+          when you add one. See{" "}
+          <Link
+            href="/blog/error-correction-logos-pretty-qr-fail"
+            className="text-[var(--brand-2)] underline"
+          >
+            Error Correction, Logos, and Why Pretty QR Codes Fail
+          </Link>{" "}
+          and the{" "}
+          <Link
+            href="/guides/qr-code-with-logo"
+            className="text-[var(--brand-2)] underline"
+          >
+            QR Code with Logo
+          </Link>{" "}
+          guide for sizing tips.
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">
+            Adjust the quiet zone.
+          </strong>{" "}
+          Use the{" "}
+          <strong className="text-[var(--foreground)]">
+            Quiet-zone margin
+          </strong>{" "}
+          slider to add empty margin around the code. Crowded edges fail more
+          often on stickers and poster borders.
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">
+            Test before downloading.
+          </strong>{" "}
+          Use the{" "}
+          <strong className="text-[var(--foreground)]">Test scan</strong> button
+          in the preview area, then scan with your phone camera. Confirm
+          Telegram opens (or prompts to open) the correct profile, group,
+          channel, or bot. Prefer testing on both iPhone and Android when you
+          can.
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">Download.</strong> Click{" "}
+          <strong className="text-[var(--foreground)]">SVG</strong> for print
+          (scales cleanly) or{" "}
+          <strong className="text-[var(--foreground)]">PNG</strong> for digital
+          use (slides, social, email). Static one-off downloads run in your
+          browser with no watermark on the free path.
+        </li>
+      </ol>
+      <p>
+        That is the full free path for{" "}
+        <strong className="text-[var(--foreground)]">
+          how to make a qr code for telegram
+        </strong>
+        : copy the t.me link, paste as Website URL, style, test, download.
+      </p>
+
+      <h2 className="text-2xl font-semibold text-[var(--foreground)]">
+        When a custom Studio QR beats Telegram&apos;s built-in code
+      </h2>
+      <ul className="list-disc space-y-2 pl-5">
+        <li>
+          <strong className="text-[var(--foreground)]">Print and signage:</strong>{" "}
+          Posters, booths, stickers, and packaging need a high-resolution SVG or
+          PNG you control. Telegram&apos;s on-screen QR is built for phone-to-phone
+          contact adds, not large format print. See{" "}
+          <Link
+            href="/blog/print-qr-codes-that-scan"
+            className="text-[var(--brand-2)] underline"
+          >
+            Print QR Codes That Actually Scan
+          </Link>{" "}
+          before you order materials.
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">Logo and colors:</strong>{" "}
+          Match your community or brand with Foreground, Background, and Upload
+          logo. A{" "}
+          <strong className="text-[var(--foreground)]">
+            free qr code with logo
+          </strong>{" "}
+          on a channel flyer looks intentional next to your name.
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">
+            Editable destinations:
+          </strong>{" "}
+          Private invite links expire or get revoked. A Dynamic QR lets you
+          point the same printed code at a new invite without reprinting.
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">Trust hygiene:</strong>{" "}
+          Printed codes can be swapped by attackers. Design and place codes so
+          people know they are yours. For scam patterns around fake QR stickers,
+          read{" "}
+          <Link
+            href="/blog/quishing-fake-qr-code-scams"
+            className="text-[var(--brand-2)] underline"
+          >
+            Quishing and Fake QR Code Scams
+          </Link>
+          .
+        </li>
+      </ul>
+
+      <h2 className="text-2xl font-semibold text-[var(--foreground)]">
+        Where a Telegram channel or group QR helps
+      </h2>
+      <ul className="list-disc space-y-2 pl-5">
+        <li>
+          <strong className="text-[var(--foreground)]">Event signage:</strong>{" "}
+          A{" "}
+          <strong className="text-[var(--foreground)]">
+            telegram channel qr code
+          </strong>{" "}
+          on a poster so attendees join updates without searching the username.
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">
+            Local communities:
+          </strong>{" "}
+          A{" "}
+          <strong className="text-[var(--foreground)]">
+            telegram group qr code
+          </strong>{" "}
+          on flyers, café boards, or classroom handouts.
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">Support bots:</strong>{" "}
+          A{" "}
+          <strong className="text-[var(--foreground)]">
+            telegram bot qr code
+          </strong>{" "}
+          on packaging or a help desk card that opens the bot chat.
+        </li>
+        <li>
+          <strong className="text-[var(--foreground)]">Networking:</strong>{" "}
+          Business cards or badges that{" "}
+          <strong className="text-[var(--foreground)]">
+            share telegram profile with qr code
+          </strong>{" "}
+          instead of spelling a long username.
+        </li>
+      </ul>
+
+      <h2 className="text-2xl font-semibold text-[var(--foreground)]">
+        FAQ
+      </h2>
+
+      <h3 className="text-xl font-semibold text-[var(--foreground)] mt-4">
+        How do I make a Telegram QR code for free?
+      </h3>
+      <p>
+        Copy your{" "}
+        <code className="text-[var(--foreground)] bg-[var(--surface)] px-1 rounded">
+          https://t.me/…
+        </code>{" "}
+        link, open{" "}
+        <Link href="/studio" className="text-[var(--brand-2)] underline">
+          {siteConfig.name} Studio
+        </Link>
+        , select{" "}
+        <strong className="text-[var(--foreground)]">URL</strong>, paste it into{" "}
+        <strong className="text-[var(--foreground)]">Website URL</strong>,
+        customize the design, test-scan on your phone, and download PNG or SVG.
+        That is the free{" "}
+        <strong className="text-[var(--foreground)]">
+          telegram qr code generator
+        </strong>{" "}
+        path for static codes.
+      </p>
+
+      <h3 className="text-xl font-semibold text-[var(--foreground)] mt-4">
+        Can I make a QR code for a Telegram channel or private group?
+      </h3>
+      <p>
+        Yes. For a public channel or group, encode the public{" "}
+        <code className="text-[var(--foreground)] bg-[var(--surface)] px-1 rounded">
+          t.me/…
+        </code>{" "}
+        username link. For a private group, encode a{" "}
+        <strong className="text-[var(--foreground)]">
+          telegram invite link qr code
+        </strong>{" "}
+        from Invite links in group info. Prefer Dynamic QR if invites may
+        change.
+      </p>
+
+      <h3 className="text-xl font-semibold text-[var(--foreground)] mt-4">
+        How do I scan a Telegram QR code?
+      </h3>
+      <p>
+        Point the phone camera at the code and open the link that appears, or
+        use Telegram&apos;s in-app QR scanner when you want to{" "}
+        <strong className="text-[var(--foreground)]">
+          add contact by qr code on telegram
+        </strong>
+        . Both paths should reach the same t.me destination when the URL is
+        correct.
+      </p>
+
+      <h3 className="text-xl font-semibold text-[var(--foreground)] mt-4">
+        Can I print a Telegram QR with a logo?
+      </h3>
+      <p>
+        Yes. On the{" "}
+        <strong className="text-[var(--foreground)]">design</strong> tab, use{" "}
+        <strong className="text-[var(--foreground)]">Upload logo</strong>, keep
+        the logo modest, set{" "}
+        <strong className="text-[var(--foreground)]">Error correction</strong>{" "}
+        to <strong className="text-[var(--foreground)]">H</strong>, and download{" "}
+        <strong className="text-[var(--foreground)]">SVG</strong> for print. That
+        is the{" "}
+        <strong className="text-[var(--foreground)]">
+          free qr code with logo
+        </strong>{" "}
+        workflow. Test on real phones before ordering stickers.
+      </p>
+
+      <h3 className="text-xl font-semibold text-[var(--foreground)] mt-4">
+        Should I use Telegram&apos;s built-in QR or Studio?
+      </h3>
+      <p>
+        Use Telegram&apos;s built-in QR for quick, in-person contact adds on a
+        phone screen. Use Studio when you need a{" "}
+        <strong className="text-[var(--foreground)]">
+          t.me link qr code
+        </strong>{" "}
+        with brand colors, a logo, SVG for print, or a dynamic destination you
+        can update later.
+      </p>
+
+      <h2 className="text-2xl font-semibold text-[var(--foreground)]">
+        Create your free Telegram QR code now
+      </h2>
+      <p>
+        Ready to create a{" "}
+        <strong className="text-[var(--foreground)]">
+          telegram QR code
+        </strong>
+        ? Copy your{" "}
+        <strong className="text-[var(--foreground)]">
+          telegram username link
+        </strong>{" "}
+        or invite URL, then{" "}
+        <Link href="/studio" className="text-[var(--brand-2)] underline">
+          open {siteConfig.name} Studio
+        </Link>
+        , choose{" "}
+        <strong className="text-[var(--foreground)]">URL</strong>, paste it into{" "}
+        <strong className="text-[var(--foreground)]">Website URL</strong>,
+        optionally enable{" "}
+        <strong className="text-[var(--foreground)]">Dynamic QR</strong> for
+        editable destinations, style the code with your brand colors and logo,
+        test-scan on your phone, and download a print-ready SVG or PNG. Free for
+        static codes, no signup required.
+      </p>
+
+      <h2 className="text-2xl font-semibold text-[var(--foreground)]">
+        Related posts
+      </h2>
+      <ul className="list-disc space-y-2 pl-5">
+        <li>
+          <Link
+            href="/guides/qr-code-for-whatsapp"
+            className="text-[var(--brand-2)] underline"
+          >
+            QR Code for WhatsApp
+          </Link>
+        </li>
+        <li>
+          <Link
+            href="/blog/error-correction-logos-pretty-qr-fail"
+            className="text-[var(--brand-2)] underline"
+          >
+            Error Correction, Logos, and Why Pretty QR Codes Fail
+          </Link>
+        </li>
+        <li>
+          <Link
+            href="/blog/print-qr-codes-that-scan"
+            className="text-[var(--brand-2)] underline"
+          >
+            Print QR Codes That Actually Scan
+          </Link>
+        </li>
+        <li>
+          <Link
+            href="/guides/qr-code-with-logo"
+            className="text-[var(--brand-2)] underline"
+          >
+            QR Code with Logo
+          </Link>
+        </li>
+        <li>
+          <Link
+            href="/blog/quishing-fake-qr-code-scams"
+            className="text-[var(--brand-2)] underline"
+          >
+            Quishing and Fake QR Code Scams
+          </Link>
+        </li>
+      </ul>
+
+      <p className="mt-8">
+        Questions about Telegram QR codes in Studio?{" "}
+        <Link href="/contact" className="text-[var(--brand-2)] underline">
+          Contact
+        </Link>{" "}
+        {siteConfig.parentCompany.name} at {siteConfig.emails.hello}.
+      </p>
+    </article>
+  );
+}

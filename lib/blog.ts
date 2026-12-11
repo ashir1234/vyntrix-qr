@@ -464,6 +464,32 @@ export const blogPosts: BlogPost[] = [
       "custom venmo qr code with logo",
     ],
   },
+  {
+    slug: "how-to-make-telegram-qr-code",
+    title: "How to Make a Telegram QR Code (Profile, Group, Channel)",
+    description:
+      "How to make a QR code for Telegram: copy a t.me link for a profile, group, channel, or bot, then create a free telegram QR code in Vyntrix QR Studio. Covers invite links, Telegram's own QR, logos, and print.",
+    date: "2026-12-11",
+    readingMinutes: 9,
+    topic: "How-to",
+    relatedGuideSlug: "qr-code-for-whatsapp",
+    keywords: [
+      "telegram qr code",
+      "how to make a qr code for telegram",
+      "telegram qr code generator",
+      "telegram group qr code",
+      "telegram channel qr code",
+      "qr code for telegram channel",
+      "telegram invite link qr code",
+      "t.me link qr code",
+      "share telegram profile with qr code",
+      "telegram username link",
+      "scan telegram qr code",
+      "telegram bot qr code",
+      "add contact by qr code on telegram",
+      "free qr code with logo",
+    ],
+  },
 ];
 
 export function getBlogPost(slug: string) {

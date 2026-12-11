@@ -338,6 +338,7 @@ export const qrPlatforms: QrPlatform[] = [
         a: "Telegram doesn’t show QR-specific joins. Use a dynamic QR to count scans before they open Telegram.",
       },
     ],
+    redirectsToBlog: "how-to-make-telegram-qr-code",
   },
   {
     slug: "reddit",

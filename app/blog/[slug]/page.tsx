@@ -27,6 +27,7 @@ import {
   PhoneNumberQrCodeGuidePost,
   ZoomMeetingQrCodeGuidePost,
   VenmoQrCodeGuidePost,
+  TelegramQrCodeGuidePost,
 } from "@/components/blog/posts";
 import { blogPosts, getBlogPost } from "@/lib/blog";
 import { siteConfig } from "@/lib/site";
@@ -68,6 +69,7 @@ const BODY: Record<string, () => ReactNode> = {
   "how-to-make-phone-number-qr-code": () => <PhoneNumberQrCodeGuidePost />,
   "how-to-make-zoom-meeting-qr-code": () => <ZoomMeetingQrCodeGuidePost />,
   "how-to-make-venmo-qr-code": () => <VenmoQrCodeGuidePost />,
+  "how-to-make-telegram-qr-code": () => <TelegramQrCodeGuidePost />,
 };
 
 export function generateStaticParams() {

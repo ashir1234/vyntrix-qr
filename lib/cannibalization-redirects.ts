@@ -69,6 +69,10 @@ export const platformBlogRedirects: { source: string; destination: string }[] =
       source: "/qr-code-for/venmo",
       destination: "/blog/how-to-make-venmo-qr-code",
     },
+    {
+      source: "/qr-code-for/telegram",
+      destination: "/blog/how-to-make-telegram-qr-code",
+    },
   ];
 
 /** Blog posts that targeted the same primary query as an existing guide. */
