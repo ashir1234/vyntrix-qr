@@ -1,5 +1,6 @@
 import { siteConfig } from "@/lib/site";
 import { guides } from "@/lib/seo";
+import { platformIsConsolidated } from "@/lib/cannibalization-redirects";
 import { qrPlatforms } from "@/lib/qr-platforms";
 import { blogPosts } from "@/lib/blog";
 
@@ -20,7 +21,7 @@ export function GET() {
     .join("\n");
 
   const platformSample = qrPlatforms
-    .filter((p) => !p.relatedGuideSlug)
+    .filter((p) => !platformIsConsolidated(p.slug))
     .slice(0, 12)
     .map((p) => `- [${p.name}](${siteConfig.url}/qr-code-for/${p.slug})`)
     .join("\n");

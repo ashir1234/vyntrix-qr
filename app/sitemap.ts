@@ -3,6 +3,7 @@ import { siteConfig } from "@/lib/site";
 import { guides } from "@/lib/seo";
 import { qrPlatforms } from "@/lib/qr-platforms";
 import { blogPosts } from "@/lib/blog";
+import { platformIsConsolidated } from "@/lib/cannibalization-redirects";
 
 /** Stable lastmod for static/platform URLs (not build time). */
 const STATIC_LAST_MODIFIED = new Date("2026-07-16");
@@ -89,7 +90,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Guides lastModified bumped 2026-11-25 after folding competing blog content.
   const guideRoutes: MetadataRoute.Sitemap = guides.map((g) => ({
     url: `${siteConfig.url}/guides/${g.slug}`,
-    lastModified: GUIDE_LAST_MODIFIED,
+    lastModified:
+      g.slug === "qr-code-for-product-packaging" ||
+      g.slug === "qr-code-size-for-print"
+        ? new Date("2026-12-14")
+        : GUIDE_LAST_MODIFIED,
     changeFrequency: "monthly",
     priority: 0.8,
   }));
@@ -213,7 +218,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // Only index platform URLs that do not redirect to a deeper article.
   const platformRoutes: MetadataRoute.Sitemap = qrPlatforms
-    .filter((p) => !p.relatedGuideSlug && !p.redirectsToBlog)
+    .filter((p) => !platformIsConsolidated(p.slug))
     .map((p) => ({
       url: `${siteConfig.url}/qr-code-for/${p.slug}`,
       lastModified: STATIC_LAST_MODIFIED,

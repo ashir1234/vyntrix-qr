@@ -17,6 +17,70 @@ export type BlogPost = {
 /** Original editorial posts - keep these substantial and unique. */
 export const blogPosts: BlogPost[] = [
   {
+    slug: "gs1-sunrise-2027-requirements",
+    title: "GS1 Sunrise 2027 Requirements: A Brand Checklist",
+    description:
+      "What GS1 Sunrise 2027 actually requires: a licensed GTIN, a Digital Link URI, dual marking while 1D scanners remain, and a print proof. Not a logo, and not a date that deletes UPCs.",
+    date: "2026-12-14",
+    readingMinutes: 7,
+    topic: "Packaging",
+    relatedGuideSlug: "qr-code-for-product-packaging",
+    keywords: [
+      "gs1 sunrise 2027 requirements",
+      "gs1 sunrise 2027",
+      "gs1 digital link requirements",
+      "2d barcode packaging checklist",
+    ],
+  },
+  {
+    slug: "will-existing-scanners-read-2d-barcodes",
+    title: "Will Existing Scanners Read GS1 Sunrise 2027 2D Barcodes?",
+    description:
+      "Laser scanners that only read 1D bars cannot read a QR code. Imagers can. What that means for dual marking before you drop the UPC.",
+    date: "2026-12-14",
+    readingMinutes: 6,
+    topic: "Packaging",
+    relatedGuideSlug: "qr-code-for-product-packaging",
+    keywords: [
+      "will existing scanners read 2d barcodes",
+      "gs1 sunrise 2027 scanners",
+      "1d vs 2d barcode scanner",
+      "qr code checkout scanner",
+    ],
+  },
+  {
+    slug: "cost-to-switch-to-gs1-digital-link",
+    title: "What It Costs Per Product to Switch to a GS1 Digital Link QR Code",
+    description:
+      "GTIN fees, artwork, leftover packaging, and a resolver are separate costs. The QR file is the cheap part. How to budget a Sunrise 2027 switch without a made-up price.",
+    date: "2026-12-14",
+    readingMinutes: 7,
+    topic: "Packaging",
+    relatedGuideSlug: "qr-code-for-product-packaging",
+    keywords: [
+      "gs1 digital link cost",
+      "cost per product gs1 sunrise 2027",
+      "how much does a upc cost",
+      "gs1 qr code packaging cost",
+    ],
+  },
+  {
+    slug: "upc-vs-gs1-digital-link",
+    title: "UPC vs GS1 Digital Link QR Codes",
+    description:
+      "A UPC is the linear barcode. A GS1 Digital Link is a URL that carries the same GTIN in a 2D symbol. When to print both, and why a marketing QR does not replace the UPC.",
+    date: "2026-12-14",
+    readingMinutes: 6,
+    topic: "Packaging",
+    relatedGuideSlug: "qr-code-for-product-packaging",
+    keywords: [
+      "upc vs gs1 digital link",
+      "upc vs qr code",
+      "gs1 digital link qr code",
+      "2d barcode vs upc",
+    ],
+  },
+  {
     slug: "festival-qr-code",
     title: "Festival QR Codes: Set Times, Maps & Wristbands (How-To)",
     description:
@@ -146,24 +210,6 @@ export const blogPosts: BlogPost[] = [
     ],
   },
   {
-    slug: "qr-code-met-logo-maken",
-    title: "QR code met logo maken: stap voor stap (gratis)",
-    description:
-      "Leer hoe je gratis een QR code met logo maakt in Vyntrix QR Studio. Praktische handleiding voor Nederlandse en Belgische bedrijven: menukaarten, visitekaartjes, verpakkingen en meer.",
-    date: "2026-10-23",
-    readingMinutes: 7,
-    topic: "Handleiding",
-    relatedGuideSlug: "qr-code-with-logo",
-    keywords: [
-      "qr code met logo",
-      "qr code met logo maken",
-      "qr met logo",
-      "qr code maken met logo",
-      "gratis qr code generator",
-      "qr code generator met logo",
-    ],
-  },
-  {
     slug: "qr-codes-with-logo-more-scans",
     title: "Do QR Codes with a Logo Get More Scans? What 46.9 Million Scans Reveal",
     description:
@@ -268,10 +314,9 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "which-agency-issues-upc-codes-and-branded-qr-codes",
-    title:
-      "Which Agency Issues Both UPC Codes and Branded QR Codes? (2027 Guide)",
+    title: "Who Issues UPC Codes and Branded QR Codes? GS1 vs QR Generators",
     description:
-      "Which agency issues both UPC codes and branded QR codes? GS1 (GS1 US in the United States) is the official source of UPC barcodes and GTINs; branded QR design comes from a custom QR code generator. Learn GS1 Digital Link, Sunrise 2027, and how to put a GTIN into a QR code for product packaging.",
+      "GS1 issues UPC barcodes and GTINs. No agency issues branded QR codes — you design those in a QR generator. How the two fit together for Sunrise 2027.",
     date: "2026-11-24",
     readingMinutes: 11,
     topic: "Packaging",

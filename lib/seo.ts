@@ -1,3 +1,4 @@
+import { PLAN_LIMITS } from "./plans";
 import { siteConfig } from "./site";
 
 /** Guide pages used for SEO + Generative Engine Optimization (GEO). */
@@ -352,16 +353,18 @@ export const guides = [
   },
   {
     slug: "qr-code-for-product-packaging",
-    title: "How to Put a QR Code on Product Packaging",
+    title: "GS1 Digital Link QR Codes for Product Packaging",
     description:
-      "Add scannable QR codes to labels and packaging for manuals, warranties, and reorders. Print-size and quiet-zone tips included.",
+      "How brands put a GS1 Digital Link QR code on packaging for Sunrise 2027: GTINs, dual marking, print size, and what a QR generator can and cannot do.",
     keywords: [
+      "GS1 Digital Link QR code",
+      "GS1 Sunrise 2027",
       "QR code on packaging",
       "product packaging QR code",
-      "QR code for product label",
+      "2D barcode packaging",
     ],
-    h1: "How to Put a QR Code on Product Packaging",
-    short: "Packaging QR",
+    h1: "GS1 Digital Link QR Codes on Product Packaging",
+    short: "GS1 packaging",
   },
   {
     slug: "qr-code-for-resume",
@@ -465,14 +468,6 @@ export function websiteJsonLd() {
       name: siteConfig.name,
       url: siteConfig.url,
     },
-    potentialAction: {
-      "@type": "SearchAction",
-      target: {
-        "@type": "EntryPoint",
-        urlTemplate: absoluteUrl("/studio"),
-      },
-      "query-input": "required name=search_term_string",
-    },
   };
 }
 
@@ -490,7 +485,7 @@ export function softwareAppJsonLd() {
       {
         "@type": "Offer",
         name: "Free",
-        price: "0",
+        price: PLAN_LIMITS.free.price.replace("$", ""),
         priceCurrency: "USD",
         description:
           "Unlimited static QR codes; 1 dynamic QR code with 7-day analytics when signed in",
@@ -498,7 +493,7 @@ export function softwareAppJsonLd() {
       {
         "@type": "Offer",
         name: "Pro",
-        price: "9",
+        price: PLAN_LIMITS.pro.price.replace("$", ""),
         priceCurrency: "USD",
         description:
           "Unlimited dynamic QR codes, full analytics, custom slugs, WiFi landing pages, projects, bulk create, print pack, no ads",

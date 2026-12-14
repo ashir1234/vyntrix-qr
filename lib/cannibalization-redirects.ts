@@ -15,10 +15,6 @@ export const platformGuideRedirects: { source: string; destination: string }[] =
       destination: "/guides/qr-code-for-app-download",
     },
     {
-      source: "/qr-code-for/google-play",
-      destination: "/guides/qr-code-for-app-download",
-    },
-    {
       source: "/qr-code-for/email-signature",
       destination: "/guides/qr-code-for-email-signature",
     },
@@ -54,20 +50,12 @@ export const platformGuideRedirects: { source: string; destination: string }[] =
 export const platformBlogRedirects: { source: string; destination: string }[] =
   [
     {
-      source: "/qr-code-for/paypal",
-      destination: "/blog/how-to-make-paypal-qr-code",
-    },
-    {
       source: "/qr-code-for/google-maps",
       destination: "/blog/how-to-make-qr-code-for-google-maps-location",
     },
     {
       source: "/qr-code-for/zoom",
       destination: "/blog/how-to-make-zoom-meeting-qr-code",
-    },
-    {
-      source: "/qr-code-for/venmo",
-      destination: "/blog/how-to-make-venmo-qr-code",
     },
     {
       source: "/qr-code-for/telegram",
@@ -137,7 +125,27 @@ export const blogGuideRedirects: { source: string; destination: string }[] = [
     source: "/blog/how-to-make-qr-code-for-restaurant-menu",
     destination: "/guides/qr-code-for-restaurant-menu",
   },
+  {
+    source: "/blog/qr-code-met-logo-maken",
+    destination: "/guides/qr-code-with-logo",
+  },
 ];
+
+const consolidatedPlatformSources = new Map<string, string>(
+  [...platformGuideRedirects, ...platformBlogRedirects].map((r) => [
+    r.source,
+    r.destination,
+  ]),
+);
+
+/** True when /qr-code-for/[slug] 301s to a guide or blog post. */
+export function platformIsConsolidated(slug: string) {
+  return consolidatedPlatformSources.has(`/qr-code-for/${slug}`);
+}
+
+export function consolidatedDestination(slug: string) {
+  return consolidatedPlatformSources.get(`/qr-code-for/${slug}`);
+}
 
 const allRedirects = [
   ...platformGuideRedirects,

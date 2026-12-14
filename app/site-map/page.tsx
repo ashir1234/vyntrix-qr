@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Nav } from "@/components/site/Nav";
 import { Footer } from "@/components/site/Footer";
 import { blogPosts } from "@/lib/blog";
+import { platformIsConsolidated } from "@/lib/cannibalization-redirects";
 import { qrPlatforms } from "@/lib/qr-platforms";
 import { absoluteUrl, breadcrumbJsonLd, guides } from "@/lib/seo";
 
@@ -60,7 +61,7 @@ function LinkList({
 
 export default function SiteMapPage() {
   const posts = [...blogPosts].sort((a, b) => b.date.localeCompare(a.date));
-  const platforms = qrPlatforms.filter((p) => !p.relatedGuideSlug);
+  const platforms = qrPlatforms.filter((p) => !platformIsConsolidated(p.slug));
 
   return (
     <>

@@ -11,7 +11,6 @@ import {
   Gs1Sunrise2027Post,
   PrintQrChecklistPost,
   QrCodeLogoDesignPost,
-  QrCodeMetLogoMakenPost,
   QrCodesWithLogoMoreScansPost,
   QuishingFakeQrCodeScamsPost,
   SmallBusinessQrPlaybookPost,
@@ -29,6 +28,13 @@ import {
   VenmoQrCodeGuidePost,
   TelegramQrCodeGuidePost,
 } from "@/components/blog/posts";
+import {
+  Gs1RequirementsPost,
+  Gs1SwitchCostPost,
+  Scanners2dPost,
+  UpcVsDigitalLinkPost,
+} from "@/components/blog/gs1-posts";
+import { Gs1ClusterNav, isGs1ClusterPath } from "@/components/guides/Gs1ClusterNav";
 import { blogPosts, getBlogPost } from "@/lib/blog";
 import { siteConfig } from "@/lib/site";
 import {
@@ -49,8 +55,11 @@ const BODY: Record<string, () => ReactNode> = {
   "small-business-qr-playbook": () => <SmallBusinessQrPlaybookPost />,
   "finish-the-qr-workflow": () => <FinishTheQrWorkflowPost />,
   "qr-code-logo-design-best-practices": () => <QrCodeLogoDesignPost />,
-  "qr-code-met-logo-maken": () => <QrCodeMetLogoMakenPost />,
   "qr-codes-with-logo-more-scans": () => <QrCodesWithLogoMoreScansPost />,
+  "gs1-sunrise-2027-requirements": () => <Gs1RequirementsPost />,
+  "will-existing-scanners-read-2d-barcodes": () => <Scanners2dPost />,
+  "cost-to-switch-to-gs1-digital-link": () => <Gs1SwitchCostPost />,
+  "upc-vs-gs1-digital-link": () => <UpcVsDigitalLinkPost />,
   "gs1-sunrise-2027-qr-codes-packaging": () => <Gs1Sunrise2027Post />,
   "quishing-fake-qr-code-scams": () => <QuishingFakeQrCodeScamsPost />,
   "how-to-create-qr-code-for-website": () => <WebsiteUrlQrCodeGuidePost />,
@@ -163,6 +172,10 @@ export default async function BlogPostPage({ params }: Props) {
           {post.date} · {post.readingMinutes} min read · {siteConfig.name}
         </p>
         <p className="mt-4 text-lg text-[var(--muted)]">{post.description}</p>
+
+        {isGs1ClusterPath(`/blog/${post.slug}`) ? (
+          <Gs1ClusterNav current={`/blog/${post.slug}`} />
+        ) : null}
 
         <div className="mt-10">
           <Body />

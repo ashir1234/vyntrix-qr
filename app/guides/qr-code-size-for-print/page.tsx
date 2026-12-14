@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { QrSizeCalculator } from "@/components/guides/QrSizeCalculator";
 import { GuideCta, GuideLayout } from "@/components/guides/GuideLayout";
 import {
   articleJsonLd,
@@ -80,6 +81,8 @@ export default function PrintSizeGuidePage() {
         works every time; too small and even a perfect design fails. Use this
         guide before you send files to a printer.
       </p>
+
+      <QrSizeCalculator />
 
       <GuideCta label="Create a print-ready QR code" />
 

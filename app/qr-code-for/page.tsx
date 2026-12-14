@@ -5,6 +5,7 @@ import {
   absoluteUrl,
   breadcrumbJsonLd,
 } from "@/lib/seo";
+import { platformIsConsolidated } from "@/lib/cannibalization-redirects";
 import {
   qrPlatformCategoryLabels,
   qrPlatformsByCategory,
@@ -70,7 +71,7 @@ export default function QrCodeForHubPage() {
       <div className="mt-10 space-y-10">
         {categoryOrder.map((cat) => {
           const items = (byCategory.get(cat) ?? []).filter(
-            (p) => !p.relatedGuideSlug
+            (p) => !platformIsConsolidated(p.slug),
           );
           if (!items.length) return null;
           return (

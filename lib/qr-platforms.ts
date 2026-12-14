@@ -25,8 +25,10 @@ export type QrPlatform = {
   intro: string;
   tips: string[];
   faqs: { q: string; a: string }[];
-  /** Link to a deeper /guides article when one exists. */
+  /** Link to a deeper /guides article when one exists. Does not redirect. */
   relatedGuideSlug?: string;
+  /** Extra cross-links. Does not redirect. */
+  relatedLinks?: { href: string; label: string }[];
   /** Redirect target when this platform page redirects to a blog post. */
   redirectsToBlog?: string;
 };
@@ -646,7 +648,18 @@ export const qrPlatforms: QrPlatform[] = [
         a: "PayPal also generates native codes. A URL QR to paypal.me works universally with any camera.",
       },
     ],
-    redirectsToBlog: "how-to-make-paypal-qr-code",
+    relatedLinks: [
+      {
+        href: "/blog/how-to-make-paypal-qr-code",
+        label: "How to make a PayPal QR code",
+      },
+      { href: "/qr-code-for/venmo", label: "Venmo QR code" },
+      { href: "/qr-code-for/cash-app", label: "Cash App QR code" },
+      {
+        href: "/qr-code-for/stripe",
+        label: "Stripe payment link QR code",
+      },
+    ],
   },
   {
     slug: "venmo",
@@ -671,7 +684,160 @@ export const qrPlatforms: QrPlatform[] = [
         a: "The link opens Venmo when installed, or the web flow otherwise (availability varies by region).",
       },
     ],
-    redirectsToBlog: "how-to-make-venmo-qr-code",
+    relatedLinks: [
+      {
+        href: "/blog/how-to-make-venmo-qr-code",
+        label: "How to make a Venmo QR code",
+      },
+      { href: "/qr-code-for/paypal", label: "PayPal QR code" },
+      { href: "/qr-code-for/cash-app", label: "Cash App QR code" },
+    ],
+  },
+  {
+    slug: "cash-app",
+    name: "Cash App",
+    category: "business",
+    title: "Cash App QR Code Generator",
+    description:
+      "Create a free Cash App QR code from your $cashtag link. For tip jars, markets, and invoices. PNG and SVG, no watermark.",
+    h1: "Cash App QR Code Generator",
+    keywords: [
+      "Cash App QR code",
+      "Cash App QR code generator",
+      "cashtag QR code",
+    ],
+    urlHint: "Copy your https://cash.app/$cashtag link",
+    urlExample: "https://cash.app/$yourcashtag",
+    intro:
+      "A Cash App QR code opens your $cashtag so someone can pay without typing it. Use it on a tip jar, market stall, or invoice next to your name so the scan is obviously yours.",
+    tips: [
+      "Use the cash.app link Cash App gives you. A typed cashtag with the wrong letter sends money to someone else.",
+      "Put your display name and cashtag in text beside the code.",
+      "Test a $1 payment on your own phone before you print a stack of signs.",
+    ],
+    faqs: [
+      {
+        q: "Is this Cash App’s own QR?",
+        a: "Cash App can show a QR inside the app. A URL QR of your cash.app link works with any camera and can be printed with your logo.",
+      },
+      {
+        q: "Can I set an amount?",
+        a: "Only if the link you paste already includes an amount. Otherwise the scanner chooses what to send.",
+      },
+    ],
+    relatedLinks: [
+      { href: "/qr-code-for/paypal", label: "PayPal QR code" },
+      { href: "/qr-code-for/venmo", label: "Venmo QR code" },
+      {
+        href: "/blog/how-to-make-paypal-qr-code",
+        label: "How to make a PayPal QR code",
+      },
+    ],
+  },
+  {
+    slug: "stripe",
+    name: "Stripe",
+    category: "business",
+    title: "Stripe Payment Link QR Code Generator",
+    description:
+      "Turn a Stripe Payment Link into a free QR code for invoices, booths, and packaging. Download PNG or SVG.",
+    h1: "Stripe Payment Link QR Code",
+    keywords: [
+      "Stripe QR code",
+      "Stripe payment link QR code",
+      "QR code for Stripe checkout",
+    ],
+    urlHint: "Stripe Dashboard → Payment Links → copy the link",
+    urlExample: "https://buy.stripe.com/test_a1b2c3",
+    intro:
+      "A Stripe QR code sends someone to a Payment Link or Checkout page you already created in Stripe. The QR does not process the card. Stripe does.",
+    tips: [
+      "Paste the Payment Link, not your Stripe Dashboard URL.",
+      "Use a dynamic QR when the product or price will change after you print.",
+      "Show the business name and what the payment is for next to the code.",
+    ],
+    faqs: [
+      {
+        q: "Does this create a Stripe account or a charge?",
+        a: "No. You need a Stripe Payment Link first. The QR only opens that URL.",
+      },
+      {
+        q: "Can I track scans separately from Stripe payments?",
+        a: "Stripe records payments. A dynamic QR records scans. They measure different things.",
+      },
+    ],
+    relatedLinks: [
+      { href: "/qr-code-for/paypal", label: "PayPal QR code" },
+      { href: "/qr-code-for/venmo", label: "Venmo QR code" },
+      { href: "/qr-code-for/kofi", label: "Ko-fi QR code" },
+    ],
+  },
+  {
+    slug: "kofi",
+    name: "Ko-fi",
+    category: "business",
+    title: "Ko-fi QR Code Generator",
+    description:
+      "Make a free Ko-fi QR code that opens your tip page. For merch, livestreams, and market tables. PNG or SVG.",
+    h1: "Ko-fi QR Code Generator",
+    keywords: ["Ko-fi QR code", "Ko-fi tip QR code", "QR code for Ko-fi"],
+    urlHint: "Copy your ko-fi.com page link",
+    urlExample: "https://ko-fi.com/yourname",
+    intro:
+      "A Ko-fi QR code opens your tip page in one scan. Put it on a stream overlay printout, a zine, or a table sign where typing a URL is awkward.",
+    tips: [
+      "Link the public page, not a logged-in dashboard URL.",
+      "Say what the scan does: “Scan to tip” or “Scan to buy this print.”",
+      "If you also take PayPal or Venmo, print those as separate codes with labels.",
+    ],
+    faqs: [
+      {
+        q: "Will it open the Ko-fi app?",
+        a: "It opens your ko-fi.com page. The visitor pays through Ko-fi in the browser.",
+      },
+    ],
+    relatedLinks: [
+      { href: "/qr-code-for/paypal", label: "PayPal QR code" },
+      {
+        href: "/qr-code-for/buy-me-a-coffee",
+        label: "Buy Me a Coffee QR code",
+      },
+      { href: "/qr-code-for/venmo", label: "Venmo QR code" },
+    ],
+  },
+  {
+    slug: "buy-me-a-coffee",
+    name: "Buy Me a Coffee",
+    category: "business",
+    title: "Buy Me a Coffee QR Code Generator",
+    description:
+      "Create a free Buy Me a Coffee QR code from your page link. For creators, events, and print. PNG or SVG download.",
+    h1: "Buy Me a Coffee QR Code Generator",
+    keywords: [
+      "Buy Me a Coffee QR code",
+      "BMC QR code",
+      "QR code for Buy Me a Coffee",
+    ],
+    urlHint: "Copy your buymeacoffee.com page link",
+    urlExample: "https://www.buymeacoffee.com/yourname",
+    intro:
+      "A Buy Me a Coffee QR code opens your support page so people can tip without searching your name. Useful on talk slides, zines, and booth banners.",
+    tips: [
+      "Use the public page URL and open it in a private window before you encode it.",
+      "Caption the code. A bare QR on a slide does not say it is a tip jar.",
+      "Pair it with a PayPal or Venmo code only if you label each one.",
+    ],
+    faqs: [
+      {
+        q: "Can I brand the QR?",
+        a: "Yes. Add a logo and colors in the Studio, keep contrast high, and test a scan before printing.",
+      },
+    ],
+    relatedLinks: [
+      { href: "/qr-code-for/kofi", label: "Ko-fi QR code" },
+      { href: "/qr-code-for/paypal", label: "PayPal QR code" },
+      { href: "/qr-code-for/venmo", label: "Venmo QR code" },
+    ],
   },
   {
     slug: "real-estate",

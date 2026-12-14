@@ -130,6 +130,31 @@ export default function Home() {
             Free vs Pro
           </Link>
           {" · "}
+          <Link href="/studio" className="text-[var(--brand-2)] underline">
+            Studio
+          </Link>
+          {" · "}
+          <Link
+            href="/blog/how-to-make-phone-number-qr-code"
+            className="text-[var(--brand-2)] underline"
+          >
+            Phone number QR code
+          </Link>
+          {" · "}
+          <Link
+            href="/guides/qr-code-for-product-packaging"
+            className="text-[var(--brand-2)] underline"
+          >
+            GS1 packaging QR codes
+          </Link>
+          {" · "}
+          <Link
+            href="/blog/how-to-make-paypal-qr-code"
+            className="text-[var(--brand-2)] underline"
+          >
+            PayPal QR code
+          </Link>
+          {" · "}
           <Link
             href="/guides/best-free-qr-code-generator"
             className="text-[var(--brand-2)] underline"

@@ -3823,23 +3823,16 @@ export function WhichAgencyIssuesUpcAndBrandedQrPost() {
   return (
     <article className="space-y-6 text-[var(--muted)] leading-relaxed">
       <p>
-        People searching{" "}
         <strong className="text-[var(--foreground)]">
-          upc codes and qr codes
+          GS1 issues UPC codes. No agency issues branded QR codes.
         </strong>{" "}
-        often assume one office hands out both the linear{" "}
-        <strong className="text-[var(--foreground)]">product barcode</strong>{" "}
-        and a logo-styled square for packaging. The short answer is more precise
-        than that marketing question implies - and getting it wrong can block
-        listings on Amazon, Walmart, and other retailers that verify GS1 company
-        prefixes.
+        GS1 US (and the local GS1 body outside the United States) licenses the
+        company prefix and the GTIN behind a UPC. Logo, color, and frames come
+        from a QR generator. Mixing those up can block listings on Amazon,
+        Walmart, and other retailers that check the GS1 prefix.
       </p>
       <p>
-        This guide answers{" "}
-        <strong className="text-[var(--foreground)]">
-          which agency issues both upc codes and branded qr codes?
-        </strong>{" "}
-        covers{" "}
+        This page answers who issues both, then covers{" "}
         <strong className="text-[var(--foreground)]">upc vs qr code</strong>{" "}
         differences, explains what{" "}
         <strong className="text-[var(--foreground)]">GS1 US</strong> (and other
@@ -3863,7 +3856,7 @@ export function WhichAgencyIssuesUpcAndBrandedQrPost() {
       </p>
 
       <h2 className="text-2xl font-semibold text-[var(--foreground)]">
-        which agency issues both upc codes and branded qr codes?
+        Who issues UPC codes, and who does not issue branded QR codes
       </h2>
       <p>
         <strong className="text-[var(--foreground)]">GS1</strong> -{" "}

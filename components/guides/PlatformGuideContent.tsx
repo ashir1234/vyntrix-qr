@@ -207,6 +207,20 @@ export function PlatformGuideContent({ platform }: { platform: QrPlatform }) {
         </p>
       )}
 
+      {platform.relatedLinks && platform.relatedLinks.length > 0 && (
+        <p className="mt-4 text-sm text-[var(--muted)]">
+          Related:{" "}
+          {platform.relatedLinks.map((link, i) => (
+            <span key={link.href}>
+              {i > 0 ? " · " : null}
+              <Link href={link.href} className="text-[var(--brand-2)] underline">
+                {link.label}
+              </Link>
+            </span>
+          ))}
+        </p>
+      )}
+
       <h2 className="mt-10 text-2xl font-semibold">FAQ</h2>
       <div className="mt-4 space-y-3">
         {platform.faqs.map((f) => (
