@@ -1,3 +1,4 @@
+import { isRedirectedPath } from "./cannibalization-redirects";
 import { PLAN_LIMITS } from "./plans";
 import { siteConfig } from "./site";
 
@@ -425,6 +426,11 @@ export type GuideSlug = (typeof guides)[number]["slug"];
 
 export function getGuide(slug: string) {
   return guides.find((g) => g.slug === slug);
+}
+
+/** Guides that are still the canonical URL. Redirected duplicates stay out of nav and the sitemap. */
+export function indexableGuides() {
+  return guides.filter((g) => !isRedirectedPath(`/guides/${g.slug}`));
 }
 
 export function absoluteUrl(path = "") {

@@ -17,6 +17,44 @@ export type BlogPost = {
 /** Original editorial posts - keep these substantial and unique. */
 export const blogPosts: BlogPost[] = [
   {
+    slug: "how-to-make-qr-code-for-facebook-page",
+    title: "How to Create a Facebook Page QR Code",
+    description:
+      "Generate a free Facebook QR code for your Page or profile. Print it on flyers, storefronts, and business cards so people can follow you in one scan.",
+    date: "2026-12-16",
+    readingMinutes: 8,
+    topic: "How-to",
+    keywords: [
+      "Facebook QR code",
+      "QR code for Facebook page",
+      "Facebook page QR code",
+      "how to generate a qr code for facebook",
+      "facebook business page qr code",
+      "facebook page vanity url",
+      "scan to follow on facebook",
+      "facebook reviews qr code",
+    ],
+  },
+  {
+    slug: "how-to-make-qr-code-for-pdf",
+    title: "How to Create a QR Code for a PDF",
+    description:
+      "Turn any PDF into a scannable QR code. Host the file, link it, and update the document later with a dynamic QR code - no reprinting required.",
+    date: "2026-12-16",
+    readingMinutes: 8,
+    topic: "How-to",
+    keywords: [
+      "QR code for PDF",
+      "PDF QR code",
+      "QR code to PDF file",
+      "link PDF QR code",
+      "how to make a qr code for a pdf",
+      "free pdf qr code generator",
+      "google drive pdf qr code",
+      "qr code to pdf",
+    ],
+  },
+  {
     slug: "gs1-sunrise-2027-requirements",
     title: "GS1 Sunrise 2027 Requirements: A Brand Checklist",
     description:

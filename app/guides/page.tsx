@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { GuideLayout } from "@/components/guides/GuideLayout";
 import { siteConfig } from "@/lib/site";
-import { absoluteUrl, breadcrumbJsonLd, guides } from "@/lib/seo";
+import { absoluteUrl, breadcrumbJsonLd, indexableGuides } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "QR Code Guides - How to Create WiFi, Logo & Dynamic QR Codes",
@@ -56,7 +56,7 @@ export default function GuidesHubPage() {
       </p>
 
       <ul className="mt-10 space-y-4">
-        {guides.map((g) => (
+        {indexableGuides().map((g) => (
           <li key={g.slug}>
             <Link
               href={`/guides/${g.slug}`}

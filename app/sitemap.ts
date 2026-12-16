@@ -1,9 +1,9 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/lib/site";
-import { guides } from "@/lib/seo";
 import { qrPlatforms } from "@/lib/qr-platforms";
 import { blogPosts } from "@/lib/blog";
-import { platformIsConsolidated } from "@/lib/cannibalization-redirects";
+import { isRedirectedPath, platformIsConsolidated } from "@/lib/cannibalization-redirects";
+import { indexableGuides } from "@/lib/seo";
 
 /** Stable lastmod for static/platform URLs (not build time). */
 const STATIC_LAST_MODIFIED = new Date("2026-07-16");
@@ -33,13 +33,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${siteConfig.url}/guides`,
-      lastModified: GUIDE_LAST_MODIFIED,
+      lastModified: new Date("2026-12-16"), // facebook + pdf guides left this index
       changeFrequency: "weekly",
       priority: 0.85,
     },
     {
       url: `${siteConfig.url}/blog`,
-      lastModified: new Date("2026-12-11"), // telegram QR code how-to
+      lastModified: new Date("2026-12-16"), // facebook + pdf how-tos kept here
       changeFrequency: "weekly",
       priority: 0.85,
     },
@@ -81,14 +81,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${siteConfig.url}/site-map`,
-      lastModified: new Date("2026-11-25"),
+      lastModified: new Date("2026-12-16"),
       changeFrequency: "weekly",
       priority: 0.4,
     },
   ];
 
-  // Guides lastModified bumped 2026-11-25 after folding competing blog content.
-  const guideRoutes: MetadataRoute.Sitemap = guides.map((g) => ({
+  // Unchanged guides keep 2026-11-25. Only packaging and print size were edited later.
+  const guideRoutes: MetadataRoute.Sitemap = indexableGuides().map((g) => ({
     url: `${siteConfig.url}/guides/${g.slug}`,
     lastModified:
       g.slug === "qr-code-for-product-packaging" ||
@@ -109,7 +109,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // qr-codes-with-logo-more-scans, qr-code-met-logo-maken, qr-code-logo-design-best-practices,
   // error-correction-logos-pretty-qr-fail, print-qr-codes-that-scan, static-vs-dynamic-qr-cost,
   // static-qr-privacy-in-the-browser, small-business-qr-playbook, finish-the-qr-workflow.
-  const blogRoutes: MetadataRoute.Sitemap = blogPosts.map((p) => ({
+  const blogRoutes: MetadataRoute.Sitemap = blogPosts
+    .filter((p) => !isRedirectedPath(`/blog/${p.slug}`))
+    .map((p) => ({
     url: `${siteConfig.url}/blog/${p.slug}`,
     lastModified: new Date(p.date),
     changeFrequency: "monthly",

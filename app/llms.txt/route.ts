@@ -1,5 +1,5 @@
 import { siteConfig } from "@/lib/site";
-import { guides } from "@/lib/seo";
+import { indexableGuides } from "@/lib/seo";
 import { platformIsConsolidated } from "@/lib/cannibalization-redirects";
 import { qrPlatforms } from "@/lib/qr-platforms";
 import { blogPosts } from "@/lib/blog";
@@ -12,7 +12,7 @@ export const dynamic = "force-static";
  * Spec-inspired: https://llmstxt.org/
  */
 export function GET() {
-  const guideList = guides
+  const guideList = indexableGuides()
     .map((g) => `- [${g.title}](${siteConfig.url}/guides/${g.slug}): ${g.description}`)
     .join("\n");
 

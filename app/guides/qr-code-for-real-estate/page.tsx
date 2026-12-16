@@ -200,7 +200,7 @@ export default function RealEstateGuidePage() {
       <ul className="mt-4 list-disc space-y-2 pl-5 text-[var(--muted)]">
         <li>
           <Link
-            href="/guides/qr-code-for-pdf"
+            href="/blog/how-to-make-qr-code-for-pdf"
             className="text-[var(--brand-2)] underline"
           >
             PDF QR code

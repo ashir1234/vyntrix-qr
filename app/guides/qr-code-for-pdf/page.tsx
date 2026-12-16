@@ -1,12 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { GuideCta, GuideLayout } from "@/components/guides/GuideLayout";
-import {
-  articleJsonLd,
-  breadcrumbJsonLd,
-  faqJsonLd,
-  getGuide,
-} from "@/lib/seo";
+import { permanentRedirect } from "next/navigation";
+import { GuideCta } from "@/components/guides/GuideLayout";
+import { getGuide } from "@/lib/seo";
 
 const slug = "qr-code-for-pdf";
 const guide = getGuide(slug)!;
@@ -42,7 +38,7 @@ export const metadata: Metadata = {
   title: guide.title,
   description: guide.description,
   keywords: [...guide.keywords],
-  alternates: { canonical: `/guides/${slug}` },
+  alternates: { canonical: "/blog/how-to-make-qr-code-for-pdf" },
   openGraph: {
     title: guide.title,
     description: guide.description,
@@ -50,30 +46,10 @@ export const metadata: Metadata = {
   },
 };
 
-export default function PdfGuidePage() {
+export function PdfQrBody() {
   return (
-    <GuideLayout
-      breadcrumbs={[
-        { name: "Home", href: "/" },
-        { name: "Guides", href: "/guides" },
-        { name: "PDF QR", href: `/guides/${slug}` },
-      ]}
-      jsonLd={[
-        breadcrumbJsonLd([
-          { name: "Home", path: "/" },
-          { name: "Guides", path: "/guides" },
-          { name: guide.h1, path: `/guides/${slug}` },
-        ]),
-        articleJsonLd({
-          title: guide.title,
-          description: guide.description,
-          path: `/guides/${slug}`,
-        }),
-        faqJsonLd(FAQS),
-      ]}
-    >
-      <h1 className="text-4xl font-bold tracking-tight">{guide.h1}</h1>
-      <p className="mt-4 text-lg text-[var(--muted)]">
+    <>
+      <p className="text-lg text-[var(--muted)]">
         A <strong className="text-[var(--foreground)]">QR code for a PDF</strong>{" "}
         lets anyone open your brochure, manual, menu, or spec sheet with a scan
         - no email attachment, no “can you resend the file?” Hotels, manufacturers,
@@ -260,6 +236,10 @@ export default function PdfGuidePage() {
           </details>
         ))}
       </div>
-    </GuideLayout>
+    </>
   );
+}
+
+export default function PdfGuidePage() {
+  permanentRedirect("/blog/how-to-make-qr-code-for-pdf");
 }

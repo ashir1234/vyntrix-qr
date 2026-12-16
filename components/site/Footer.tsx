@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { LogoMark } from "./Logo";
 import { siteConfig } from "@/lib/site";
-import { guides } from "@/lib/seo";
+import { indexableGuides } from "@/lib/seo";
 
 // A curated subset of guides for the footer (the full list lives at /guides).
-const footerGuides = guides.slice(0, 6);
+const footerGuides = indexableGuides().slice(0, 6);
 
 export function Footer() {
   return (

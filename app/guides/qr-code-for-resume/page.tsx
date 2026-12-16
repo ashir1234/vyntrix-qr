@@ -169,7 +169,7 @@ export default function ResumeGuidePage() {
         <strong className="text-[var(--foreground)]">Hosted PDF:</strong> useful
         when you need a fixed snapshot - follow the{" "}
         <Link
-          href="/guides/qr-code-for-pdf"
+          href="/blog/how-to-make-qr-code-for-pdf"
           className="text-[var(--brand-2)] underline"
         >
           PDF QR guide
@@ -219,7 +219,7 @@ export default function ResumeGuidePage() {
         </li>
         <li>
           <Link
-            href="/guides/qr-code-for-pdf"
+            href="/blog/how-to-make-qr-code-for-pdf"
             className="text-[var(--brand-2)] underline"
           >
             PDF QR code

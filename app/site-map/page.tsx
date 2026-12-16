@@ -5,7 +5,7 @@ import { Footer } from "@/components/site/Footer";
 import { blogPosts } from "@/lib/blog";
 import { platformIsConsolidated } from "@/lib/cannibalization-redirects";
 import { qrPlatforms } from "@/lib/qr-platforms";
-import { absoluteUrl, breadcrumbJsonLd, guides } from "@/lib/seo";
+import { absoluteUrl, breadcrumbJsonLd, indexableGuides } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Sitemap",
@@ -86,7 +86,7 @@ export default function SiteMapPage() {
           <LinkList title="Pages" links={[...pages]} />
           <LinkList
             title="Guides"
-            links={guides.map((g) => ({
+            links={indexableGuides().map((g) => ({
               href: `/guides/${g.slug}`,
               label: g.short,
             }))}

@@ -6,7 +6,10 @@
 export const platformGuideRedirects: { source: string; destination: string }[] =
   [
     { source: "/qr-code-for/spotify", destination: "/guides/qr-code-for-spotify" },
-    { source: "/qr-code-for/facebook", destination: "/guides/qr-code-for-facebook" },
+    {
+      source: "/qr-code-for/facebook",
+      destination: "/blog/how-to-make-qr-code-for-facebook-page",
+    },
     { source: "/qr-code-for/linkedin", destination: "/guides/qr-code-for-linkedin" },
     { source: "/qr-code-for/tiktok", destination: "/guides/qr-code-for-tiktok" },
     { source: "/qr-code-for/google-form", destination: "/guides/qr-code-for-google-form" },
@@ -39,7 +42,10 @@ export const platformGuideRedirects: { source: string; destination: string }[] =
       source: "/qr-code-for/eventbrite",
       destination: "/guides/qr-code-for-event-tickets",
     },
-    { source: "/qr-code-for/pdf-menu", destination: "/guides/qr-code-for-pdf" },
+    {
+      source: "/qr-code-for/pdf-menu",
+      destination: "/blog/how-to-make-qr-code-for-pdf",
+    },
     { source: "/qr-code-for/wifi-guest", destination: "/guides/wifi-qr-code" },
   ];
 
@@ -79,11 +85,7 @@ export const blogGuideRedirects: { source: string; destination: string }[] = [
   },
   {
     source: "/blog/how-to-generate-qr-code-for-facebook",
-    destination: "/guides/qr-code-for-facebook",
-  },
-  {
-    source: "/blog/how-to-make-qr-code-for-facebook-page",
-    destination: "/guides/qr-code-for-facebook",
+    destination: "/blog/how-to-make-qr-code-for-facebook-page",
   },
   {
     source: "/blog/how-to-make-qr-code-for-instagram",
@@ -114,8 +116,12 @@ export const blogGuideRedirects: { source: string; destination: string }[] = [
     destination: "/guides/vcard-qr-code",
   },
   {
-    source: "/blog/how-to-make-qr-code-for-pdf",
-    destination: "/guides/qr-code-for-pdf",
+    source: "/guides/qr-code-for-facebook",
+    destination: "/blog/how-to-make-qr-code-for-facebook-page",
+  },
+  {
+    source: "/guides/qr-code-for-pdf",
+    destination: "/blog/how-to-make-qr-code-for-pdf",
   },
   {
     source: "/blog/how-to-make-qr-code-business-card",
@@ -152,6 +158,14 @@ const allRedirects = [
   ...platformBlogRedirects,
   ...blogGuideRedirects,
 ];
+
+const redirectSources = new Set(allRedirects.map((r) => r.source));
+
+/** True for a path that permanently redirects (no trailing slash). */
+export function isRedirectedPath(path: string) {
+  const normalized = path.length > 1 && path.endsWith("/") ? path.slice(0, -1) : path;
+  return redirectSources.has(normalized);
+}
 
 export const cannibalizationRedirects = allRedirects.flatMap((r) => [
   {

@@ -35,6 +35,8 @@ import {
   UpcVsDigitalLinkPost,
 } from "@/components/blog/gs1-posts";
 import { Gs1ClusterNav, isGs1ClusterPath } from "@/components/guides/Gs1ClusterNav";
+import { FacebookQrBody } from "@/app/guides/qr-code-for-facebook/page";
+import { PdfQrBody } from "@/app/guides/qr-code-for-pdf/page";
 import { blogPosts, getBlogPost } from "@/lib/blog";
 import { siteConfig } from "@/lib/site";
 import {
@@ -79,6 +81,8 @@ const BODY: Record<string, () => ReactNode> = {
   "how-to-make-zoom-meeting-qr-code": () => <ZoomMeetingQrCodeGuidePost />,
   "how-to-make-venmo-qr-code": () => <VenmoQrCodeGuidePost />,
   "how-to-make-telegram-qr-code": () => <TelegramQrCodeGuidePost />,
+  "how-to-make-qr-code-for-facebook-page": () => <FacebookQrBody />,
+  "how-to-make-qr-code-for-pdf": () => <PdfQrBody />,
 };
 
 export function generateStaticParams() {

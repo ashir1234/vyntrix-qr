@@ -1,12 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { GuideCta, GuideLayout } from "@/components/guides/GuideLayout";
-import {
-  articleJsonLd,
-  breadcrumbJsonLd,
-  faqJsonLd,
-  getGuide,
-} from "@/lib/seo";
+import { permanentRedirect } from "next/navigation";
+import { GuideCta } from "@/components/guides/GuideLayout";
+import { getGuide } from "@/lib/seo";
 
 const slug = "qr-code-for-facebook";
 const guide = getGuide(slug)!;
@@ -42,7 +38,7 @@ export const metadata: Metadata = {
   title: guide.title,
   description: guide.description,
   keywords: [...guide.keywords],
-  alternates: { canonical: `/guides/${slug}` },
+  alternates: { canonical: "/blog/how-to-make-qr-code-for-facebook-page" },
   openGraph: {
     title: guide.title,
     description: guide.description,
@@ -50,30 +46,10 @@ export const metadata: Metadata = {
   },
 };
 
-export default function FacebookGuidePage() {
+export function FacebookQrBody() {
   return (
-    <GuideLayout
-      breadcrumbs={[
-        { name: "Home", href: "/" },
-        { name: "Guides", href: "/guides" },
-        { name: "Facebook QR", href: `/guides/${slug}` },
-      ]}
-      jsonLd={[
-        breadcrumbJsonLd([
-          { name: "Home", path: "/" },
-          { name: "Guides", path: "/guides" },
-          { name: guide.h1, path: `/guides/${slug}` },
-        ]),
-        articleJsonLd({
-          title: guide.title,
-          description: guide.description,
-          path: `/guides/${slug}`,
-        }),
-        faqJsonLd(FAQS),
-      ]}
-    >
-      <h1 className="text-4xl font-bold tracking-tight">{guide.h1}</h1>
-      <p className="mt-4 text-lg text-[var(--muted)]">
+    <>
+      <p className="text-lg text-[var(--muted)]">
         A <strong className="text-[var(--foreground)]">Facebook QR code</strong>{" "}
         sends scanners straight to your Page, Group, or Event - one tap instead
         of searching a common business name and hoping they pick the right
@@ -270,6 +246,10 @@ export default function FacebookGuidePage() {
           </details>
         ))}
       </div>
-    </GuideLayout>
+    </>
   );
+}
+
+export default function FacebookGuidePage() {
+  permanentRedirect("/blog/how-to-make-qr-code-for-facebook-page");
 }

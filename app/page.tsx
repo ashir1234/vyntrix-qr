@@ -5,7 +5,7 @@ import { Footer } from "@/components/site/Footer";
 import { Studio } from "@/components/studio/Studio";
 import { PlanAwareAd } from "@/components/ads/PlanAwareAd";
 import { siteConfig } from "@/lib/site";
-import { faqJsonLd, guides, howToJsonLd } from "@/lib/seo";
+import { faqJsonLd, howToJsonLd, indexableGuides } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: `${siteConfig.name} - Free QR Code Generator with Logo & 3D Preview`,
@@ -240,7 +240,7 @@ export default function Home() {
             Step-by-step tutorials for the most searched QR use cases.
           </p>
           <div className="mt-8 grid gap-4 sm:grid-cols-2">
-            {guides.map((g) => (
+            {indexableGuides().map((g) => (
               <Link
                 key={g.slug}
                 href={`/guides/${g.slug}`}
