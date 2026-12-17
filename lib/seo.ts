@@ -18,7 +18,7 @@ const PAGE_DATES: Record<string, { datePublished: string; dateModified: string }
   "/authors/ashir": { datePublished: "2026-12-17", dateModified: "2026-12-17" },
   "/site-map": { datePublished: "2026-07-16", dateModified: "2026-12-17" },
   "/guides": { datePublished: "2026-11-25", dateModified: "2026-12-16" },
-  "/blog": { datePublished: "2026-07-16", dateModified: "2026-12-16" },
+  "/blog": { datePublished: "2026-07-16", dateModified: "2026-12-17" },
   "/qr-code-for": { datePublished: "2026-07-16", dateModified: "2026-11-25" },
 };
 
