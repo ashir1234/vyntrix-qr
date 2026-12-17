@@ -324,7 +324,7 @@ export function ErrorCorrectionLogosPost() {
         </li>
       </ul>
       <p>
-        Practical fix: keep logos modest (roughly 15–30% of the area), never
+        Practical fix: keep Logo size around 15–30%, never
         cover finder squares, and follow{" "}
         <Link
           href="/guides/qr-code-with-logo"
@@ -1045,7 +1045,7 @@ export function QrCodeLogoDesignPost() {
             </tr>
             <tr>
               <td className="p-3 font-medium text-[var(--foreground)]">Logo size</td>
-              <td className="p-3">15–30% of the code area; test if exceeding 30%</td>
+              <td className="p-3">Logo size 15–30%; test if the control goes past 30%</td>
             </tr>
             <tr>
               <td className="p-3 font-medium text-[var(--foreground)]">Placement</td>

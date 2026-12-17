@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ReactNode } from "react";
+import { Children, isValidElement, ReactNode } from "react";
 import { Nav } from "@/components/site/Nav";
 import { Footer } from "@/components/site/Footer";
 import { GuideAd } from "@/components/ads/GuideAd";
@@ -25,6 +25,13 @@ export function GuideLayout({
   const relatedArticles = guideSlug ? getBlogPostsForGuide(guideSlug) : [];
   const path = breadcrumbs[breadcrumbs.length - 1]?.href ?? "";
   const dates = datesForPath(path);
+  const isArticle =
+    /^\/guides\/[^/]+$/.test(path) || /^\/qr-code-for\/[^/]+$/.test(path);
+  const items = Children.toArray(children);
+  const first = items[0];
+  const heading =
+    isArticle && isValidElement(first) && first.type === "h1" ? first : null;
+  const body = heading ? items.slice(1) : items;
 
   return (
     <>
@@ -53,12 +60,15 @@ export function GuideLayout({
             ))}
           </ol>
         </nav>
-        <ArticleByline
-          published={dates.datePublished}
-          modified={dates.dateModified}
-          minutes={readingMinutes(children)}
-        />
-        {children}
+        {heading}
+        {isArticle ? (
+          <ArticleByline
+            published={dates.datePublished}
+            modified={dates.dateModified}
+            minutes={readingMinutes(children)}
+          />
+        ) : null}
+        {body}
         <GuideCta />
         {relatedArticles.length > 0 ? (
           <aside className="mt-12 border-t border-[var(--border)] pt-6">

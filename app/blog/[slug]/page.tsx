@@ -127,7 +127,7 @@ export default async function BlogPostPage({ params }: Props) {
     : undefined;
   const body = unwrap(Body());
   const dates = datesForPath(`/blog/${post.slug}`);
-  const keptGuide =
+  const bodyHasCta =
     slug === "how-to-make-qr-code-for-facebook-page" ||
     slug === "how-to-make-qr-code-for-pdf";
 
@@ -192,8 +192,9 @@ export default async function BlogPostPage({ params }: Props) {
           <Gs1ClusterNav current={`/blog/${post.slug}`} />
         ) : null}
 
+        {bodyHasCta ? null : <GuideCta />}
         <div className="mt-10">{body}</div>
-        {keptGuide ? <GuideCta /> : null}
+        <GuideCta />
 
         {relatedGuide && post.relatedGuideSlug ? (
           <p className="mt-10 text-sm text-[var(--muted)]">

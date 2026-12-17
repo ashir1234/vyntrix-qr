@@ -18,15 +18,11 @@ const FAQS = [
   },
   {
     q: "What logo size works best?",
-    a: "Keep the logo relatively small (roughly 15–30% of the QR area) and use a simple, high-contrast mark on a clean center pad.",
+    a: "Keep Logo size around 15–30%. That is the Logo size control in Studio, and the same control used in the steps above.",
   },
   {
     q: "PNG or SVG logo?",
     a: "A transparent PNG or SVG mark works best. Avoid low-resolution JPEGs with white boxes or busy photos.",
-  },
-  {
-    q: "Can I put the logo in a corner?",
-    a: "No - never cover the three large finder squares in the corners. Center logos are the safe default.",
   },
   {
     q: "Do branded colors hurt scanning?",

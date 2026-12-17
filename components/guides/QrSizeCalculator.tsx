@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-/** 10:1 rule, never under 2 cm (business-card floor in the print guide). */
+/** 10:1 rule. Width stays at 2 cm when one tenth of the distance is smaller. */
 export function minQrCm(distanceCm: number) {
   if (!Number.isFinite(distanceCm) || distanceCm <= 0) return null;
   const raw = distanceCm / 10;
@@ -11,8 +11,11 @@ export function minQrCm(distanceCm: number) {
 
 export function QrSizeCalculator() {
   const [distance, setDistance] = useState("30");
-  const size = minQrCm(Number(distance));
+  const distanceCm = Number(distance);
+  const size = minQrCm(distanceCm);
   const inches = size == null ? null : Math.round((size / 2.54) * 10) / 10;
+  const tenth = Number.isFinite(distanceCm) ? distanceCm / 10 : null;
+  const heldAtFloor = size != null && tenth != null && tenth < 2;
 
   return (
     <form
@@ -39,12 +42,14 @@ export function QrSizeCalculator() {
             <strong className="text-[var(--foreground)]">
               {size} cm ({inches} in)
             </strong>
-            . Rule of thumb only: width is about one tenth of the scan
-            distance, and never under 2 cm. On December 17, 2026 an iPhone and
-            an Android phone both read a printed code, and the scan distance
-            was not recorded, so this formula is unchanged. A logo, a long URL,
-            or a curved pack needs more. The quiet zone sits outside this
-            width.
+            .{" "}
+            {heldAtFloor
+              ? "One tenth of this distance is smaller than 2 cm, so the width stays at 2 cm."
+              : "That is one tenth of the scan distance."}{" "}
+            Rule of thumb only. On December 17, 2026 an iPhone and an Android
+            phone both read a printed code, and the scan distance was not
+            recorded, so this formula is unchanged. A logo, a long URL, or a
+            curved pack needs more. The quiet zone sits outside this width.
           </>
         )}
       </p>

@@ -4,18 +4,33 @@ import { isRedirectedPath } from "./cannibalization-redirects";
 import { PLAN_LIMITS } from "./plans";
 import { siteConfig } from "./site";
 
-/** Guides consolidated on this date. Edited again on 2026-12-17 (filler cut, bylines). */
+/** Guides consolidated on this date. Filler sections were removed on 2026-12-17. */
 export const GUIDE_PUBLISHED = "2026-11-25";
 export const GUIDE_MODIFIED = "2026-12-17";
 const PLATFORM_PUBLISHED = "2026-07-16";
+/** Common-mistakes lists were removed from platform pages on this date. */
 const PLATFORM_MODIFIED = "2026-12-17";
 
+/** Dates for URLs that are not a guide, blog post, or platform article. */
+const PAGE_DATES: Record<string, { datePublished: string; dateModified: string }> = {
+  "/about": { datePublished: "2026-07-16", dateModified: "2026-12-17" },
+  "/how-we-test": { datePublished: "2026-12-17", dateModified: "2026-12-17" },
+  "/authors/ashir": { datePublished: "2026-12-17", dateModified: "2026-12-17" },
+  "/site-map": { datePublished: "2026-07-16", dateModified: "2026-12-17" },
+  "/guides": { datePublished: "2026-11-25", dateModified: "2026-12-16" },
+  "/blog": { datePublished: "2026-07-16", dateModified: "2026-12-16" },
+  "/qr-code-for": { datePublished: "2026-07-16", dateModified: "2026-11-25" },
+};
+
 export function datesForPath(path: string) {
-  if (path.startsWith("/guides/")) {
+  const normalized = path.replace(/\/$/, "") || "/";
+  const standalone = PAGE_DATES[normalized];
+  if (standalone) return standalone;
+  if (normalized.startsWith("/guides/")) {
     return { datePublished: GUIDE_PUBLISHED, dateModified: GUIDE_MODIFIED };
   }
-  if (path.startsWith("/blog/")) {
-    const post = getBlogPost(path.slice("/blog/".length).replace(/\/$/, ""));
+  if (normalized.startsWith("/blog/")) {
+    const post = getBlogPost(normalized.slice("/blog/".length));
     if (post) {
       return {
         datePublished: post.date,
@@ -23,7 +38,7 @@ export function datesForPath(path: string) {
       };
     }
   }
-  if (path.startsWith("/qr-code-for/")) {
+  if (normalized.startsWith("/qr-code-for/")) {
     return { datePublished: PLATFORM_PUBLISHED, dateModified: PLATFORM_MODIFIED };
   }
   return { datePublished: PLATFORM_PUBLISHED, dateModified: PLATFORM_PUBLISHED };

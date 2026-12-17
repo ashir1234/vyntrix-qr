@@ -19,7 +19,7 @@ const FAQS = [
   },
   {
     q: "What's the minimum QR code size?",
-    a: "Around 2 x 2 cm (0.8 inch) for close-up scanning. Go larger if the code has a logo, heavy styling, or a long URL.",
+    a: "About one tenth of the scan distance. From 30 cm, that is a 3 cm code. The calculator on this page uses that rule.",
   },
   {
     q: "Should I export PNG or SVG for print?",
