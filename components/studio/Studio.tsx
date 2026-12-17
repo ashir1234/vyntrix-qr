@@ -170,6 +170,7 @@ export function Studio() {
   const [tab, setTab] = useState<"content" | "design">("content");
   const [view, setView] = useState<"3d" | "2d">("3d");
   const [scanning, setScanning] = useState(false);
+  const [scanNote, setScanNote] = useState<string | null>(null);
   const [flip, setFlip] = useState(false);
 
   useEffect(() => {
@@ -199,10 +200,25 @@ export function Studio() {
     }
   };
 
-  const testScan = () => {
+  const testScan = async () => {
     setScanning(true);
+    setScanNote(null);
     playChime(settings.soundEnabled);
-    setTimeout(() => setScanning(false), 1800);
+    try {
+      const { qrScans } = await import("@/lib/qr/scan");
+      const ok = await qrScans(data, style);
+      setScanNote(
+        ok === null
+          ? "This browser cannot test a scan. Download the PNG and try the phone camera."
+          : ok
+            ? "A camera can read this code."
+            : "A camera cannot read this design.",
+      );
+    } catch {
+      setScanNote("The scan test failed to run. Download the PNG and try the phone camera.");
+    } finally {
+      setScanning(false);
+    }
   };
 
   return (
@@ -373,12 +389,11 @@ export function Studio() {
                 )}
               </AnimatePresence>
               <AnimatePresence>
-                {scanning && (
+                {scanNote === "A camera can read this code." && (
                   <motion.div
                     initial={{ scale: 0, opacity: 0 }}
                     animate={{ scale: 1, opacity: 1 }}
                     exit={{ opacity: 0 }}
-                    transition={{ delay: 1.2 }}
                     className="absolute inset-0 grid place-items-center"
                   >
                     <span className="grid h-16 w-16 place-items-center rounded-full bg-emerald-500/90 text-3xl text-white shadow-lg">
@@ -477,6 +492,9 @@ export function Studio() {
           >
             📱 Test scan
           </button>
+          {scanNote ? (
+            <p className="w-full text-sm text-[var(--muted)]">{scanNote}</p>
+          ) : null}
           <div className="ml-auto flex gap-2">
             <button
               onClick={() => {

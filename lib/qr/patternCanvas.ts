@@ -1,4 +1,5 @@
 import qrcode from "qrcode-generator";
+import { scannableInk } from "./ink";
 import type { DotType, ErrorCorrection, QrStyle } from "./types";
 
 /** Dot styles drawn by our custom canvas/SVG renderer (not qr-code-styling). */
@@ -17,6 +18,18 @@ export type CustomDotType = (typeof CUSTOM_DOT_TYPES)[number];
 
 export function isCustomDotType(type: DotType): type is CustomDotType {
   return (CUSTOM_DOT_TYPES as readonly string[]).includes(type);
+}
+
+function eclFor(style: QrStyle): ErrorCorrection {
+  return style.logoDataUrl ? "H" : style.errorCorrection;
+}
+
+function inkStyle(style: QrStyle): QrStyle {
+  return {
+    ...style,
+    fgColor: scannableInk(style.fgColor, style.bgColor),
+    gradientColor: scannableInk(style.gradientColor, style.bgColor),
+  };
 }
 
 function makeQr(data: string, ecl: ErrorCorrection) {
@@ -113,8 +126,8 @@ function drawStar(
   cy: number,
   size: number,
 ) {
-  const outer = size * 0.46;
-  const inner = outer * 0.42;
+  const outer = size * 0.5;
+  const inner = outer * 0.62;
   ctx.beginPath();
   for (let i = 0; i < 10; i++) {
     const r = i % 2 === 0 ? outer : inner;
@@ -250,8 +263,8 @@ function moduleSvgPath(
       return `<polygon points="${cx},${cy - s} ${cx + s},${cy} ${cx},${cy + s} ${cx - s},${cy}" />`;
     }
     case "star": {
-      const outer = cell * 0.46;
-      const inner = outer * 0.42;
+      const outer = cell * 0.5;
+      const inner = outer * 0.62;
       const pts: string[] = [];
       for (let i = 0; i < 10; i++) {
         const r = i % 2 === 0 ? outer : inner;
@@ -308,6 +321,7 @@ function paintModules(
   size: number,
   pattern: CustomDotType,
 ) {
+  style = inkStyle(style);
   const count = qr.getModuleCount();
   ctx.fillStyle = style.bgColor;
   ctx.fillRect(0, 0, size, size);
@@ -394,7 +408,7 @@ export async function renderPatternQrToCanvas(
   size: number,
 ): Promise<HTMLCanvasElement> {
   const pattern = resolvePattern(style);
-  const qr = makeQr(data, style.errorCorrection);
+  const qr = makeQr(data, eclFor(style));
   const canvas = document.createElement("canvas");
   canvas.width = size;
   canvas.height = size;
@@ -439,7 +453,8 @@ export function renderPatternQrSvg(
   size: number,
 ): string {
   const pattern = resolvePattern(style);
-  const qr = makeQr(data, style.errorCorrection);
+  const painted = inkStyle(style);
+  const qr = makeQr(data, eclFor(style));
   const count = qr.getModuleCount();
   const margin = style.margin;
   const usable = size - margin * 2;
@@ -471,12 +486,12 @@ export function renderPatternQrSvg(
     }
   }
 
-  const fill = style.useGradient ? "url(#patternGrad)" : style.fgColor;
-  const gradDef = style.useGradient
+  const fill = painted.useGradient ? "url(#patternGrad)" : painted.fgColor;
+  const gradDef = painted.useGradient
     ? `<defs>
         <linearGradient id="patternGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="${style.fgColor}" />
-          <stop offset="100%" stop-color="${style.gradientColor}" />
+          <stop offset="0%" stop-color="${painted.fgColor}" />
+          <stop offset="100%" stop-color="${painted.gradientColor}" />
         </linearGradient>
       </defs>`
     : "";
@@ -490,6 +505,26 @@ export function renderPatternQrSvg(
     ${modules.join("\n    ")}
   </g>
 </svg>`;
+}
+
+type BarcodeDetectorLike = {
+  detect: (source: CanvasImageSource) => Promise<{ rawValue: string }[]>;
+};
+
+/** True if this browser can read the same PNG the download button saves. Null if it has no scanner. */
+export async function patternQrScans(
+  data: string,
+  style: QrStyle,
+): Promise<boolean | null> {
+  const Ctor = (
+    window as unknown as {
+      BarcodeDetector?: new (opts: { formats: string[] }) => BarcodeDetectorLike;
+    }
+  ).BarcodeDetector;
+  if (!Ctor) return null;
+  const canvas = await renderPatternQrToCanvas(data, style, 640);
+  const codes = await new Ctor({ formats: ["qr_code"] }).detect(canvas);
+  return codes.length > 0;
 }
 
 /* -- Back-compat aliases used by older imports -- */

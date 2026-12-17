@@ -1,4 +1,5 @@
 import type { Options } from "qr-code-styling";
+import { scannableInk } from "./ink";
 import { isCustomDotType } from "./patternCanvas";
 import type { QrStyle } from "./types";
 
@@ -16,14 +17,16 @@ export function buildQrOptions({
   size = 320,
   transparentBg = false,
 }: BuildOptionsArgs): Options {
-  const dotsColor = style.fgColor;
+  const fg = scannableInk(style.fgColor, style.bgColor);
+  const gradientEnd = scannableInk(style.gradientColor, style.bgColor);
+  const dotsColor = fg;
   const gradient = style.useGradient
     ? {
         type: style.gradientType,
         rotation: style.gradientType === "linear" ? Math.PI / 4 : 0,
         colorStops: [
-          { offset: 0, color: style.fgColor },
-          { offset: 1, color: style.gradientColor },
+          { offset: 0, color: fg },
+          { offset: 1, color: gradientEnd },
         ],
       }
     : undefined;
@@ -37,7 +40,7 @@ export function buildQrOptions({
     data: data || " ",
     margin: style.margin,
     qrOptions: {
-      errorCorrectionLevel: style.errorCorrection,
+      errorCorrectionLevel: style.logoDataUrl ? "H" : style.errorCorrection,
     },
     image: style.logoDataUrl ?? undefined,
     imageOptions: {
@@ -52,11 +55,11 @@ export function buildQrOptions({
       gradient,
     },
     cornersSquareOptions: {
-      color: style.fgColor,
+      color: fg,
       type: style.cornerSquareType,
     },
     cornersDotOptions: {
-      color: style.useGradient ? style.gradientColor : style.fgColor,
+      color: style.useGradient ? gradientEnd : fg,
       type: style.cornerDotType,
     },
     backgroundOptions: {
