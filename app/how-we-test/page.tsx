@@ -11,7 +11,7 @@ const path = "/how-we-test";
 const published = "2026-12-17";
 const title = "How Vyntrix QR tests QR codes";
 const description =
-  "The phone, print, and pass rules for Vyntrix QR scan tests. This page describes the method. It does not publish results until a test has been run.";
+  "The phone, print, and pass rules for Vyntrix QR scan tests. The first written result is a December 17, 2026 print read by one iPhone and one Android phone.";
 
 export const metadata: Metadata = {
   title,
@@ -52,8 +52,17 @@ export default function HowWeTestPage() {
         <ArticleByline published={published} modified={published} minutes={1} />
         <p className="mt-4 text-lg leading-relaxed text-[var(--muted)]">
           {author.name} runs these tests for {siteConfig.name}. This page is
-          the method. Scan rates, pass/fail photos, and phone model lists stay
-          off the site until a test has actually been run and written down.
+          the method. The first written result is on the{" "}
+          <Link
+            href="/guides/qr-code-size-for-print#phone-check-2026-12-17"
+            className="text-[var(--brand-2)] underline"
+          >
+            print size guide
+          </Link>
+          : on December 17, 2026, one iPhone and one Android phone both read a
+          printed cyan code with no logo. That round did not record phone
+          models, scan distance, or a separate pass or fail for the 2 cm print
+          and the 5 cm print.
         </p>
 
         <div className="mt-10 space-y-8 text-[var(--muted)] leading-relaxed">
@@ -103,9 +112,9 @@ export default function HowWeTestPage() {
               >
                 print size calculator
               </Link>{" "}
-              still uses a 10:1 rule of thumb. It will switch to measured
-              sizes after the first round is published. Until then, do not
-              treat any scan rate on this site as a Vyntrix test.
+              still uses a 10:1 rule of thumb. The December 17 check did not
+              record scan distance, so the formula stays as it is. A later
+              round that writes down distance can replace it.
             </p>
           </section>
         </div>

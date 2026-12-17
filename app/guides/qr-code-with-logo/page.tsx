@@ -97,6 +97,18 @@ export default function LogoGuidePage() {
         compensate. That is why generators raise EC when a logo is present -
         and why oversized logos still fail.
       </p>
+      <p className="mt-3 text-[var(--muted)]">
+        On December 17, 2026, an iPhone camera and an Android scanner both read
+        a printed cyan code with no logo. The logo versions of that file were
+        not in that check. The photos are on the{" "}
+        <Link
+          href="/guides/qr-code-size-for-print#phone-check-2026-12-17"
+          className="text-[var(--brand-2)] underline"
+        >
+          print size guide
+        </Link>
+        .
+      </p>
 
       <h2 className="mt-10 text-2xl font-semibold">How to add a logo</h2>
       <ol className="mt-4 list-decimal space-y-3 pl-5 text-[var(--muted)]">

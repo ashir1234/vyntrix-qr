@@ -158,6 +158,7 @@ export const blogPosts: BlogPost[] = [
     description:
       "A practical pre-press checklist for size, contrast, quiet zone, proofs, and when to use SVG vs PNG - based on how phones fail in the real world.",
     date: "2026-07-22",
+    updated: "2026-12-17",
     topic: "Print",
     relatedGuideSlug: "qr-code-size-for-print",
     keywords: [
@@ -226,6 +227,7 @@ export const blogPosts: BlogPost[] = [
     description:
       "Concrete design rules for putting a logo in a QR code - logo size vs error correction, center placement, padding, color contrast, module styling limits, file formats, and a pre-launch testing checklist.",
     date: "2026-10-20",
+    updated: "2026-12-17",
     topic: "Design",
     relatedGuideSlug: "qr-code-with-logo",
     keywords: [

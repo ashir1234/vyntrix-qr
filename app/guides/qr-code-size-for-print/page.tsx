@@ -98,6 +98,59 @@ export default function PrintSizeGuidePage() {
         not a maximum.
       </p>
 
+      <h2 id="phone-check-2026-12-17" className="mt-10 text-2xl font-semibold">
+        Phone check, December 17, 2026
+      </h2>
+      <p className="mt-3 text-[var(--muted)]">
+        Tested on December 17, 2026 by Ashir Haroon. He printed a cyan
+        rounded-module QR code with no logo. The sheet marks that code at 2 cm
+        and at 5 cm, next to a ruler. An iPhone camera and an Android scanner
+        both read the printed code. The Android result was{" "}
+        <a
+          href="https://www.linkedin.com/in/ashir-haroon-27790a121/"
+          className="text-[var(--brand-2)] underline"
+          rel="noopener noreferrer"
+        >
+          https://www.linkedin.com/in/ashir-haroon-27790a121/
+        </a>
+        . The iPhone camera also locked onto the same design while it was on a
+        monitor. Phone model names, scan distance, and a separate pass or fail
+        for the 2 cm print and the 5 cm print were not written down, so this
+        check does not replace the 10:1 rule above.
+      </p>
+      <div className="mt-4 grid gap-4 sm:grid-cols-3">
+        <figure>
+          <img
+            src="/scans/2026-12-17-print.jpg"
+            alt="Printed cyan QR codes marked 2 cm and 5 cm beside a centimeter ruler"
+            className="h-80 w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] object-contain"
+          />
+          <figcaption className="mt-2 text-sm text-[var(--muted)]">
+            The printed sheet, marked 2 cm and 5 cm.
+          </figcaption>
+        </figure>
+        <figure>
+          <img
+            src="/scans/2026-12-17-android.jpg"
+            alt="Android scanner result showing the LinkedIn profile URL"
+            className="h-80 w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] object-contain"
+          />
+          <figcaption className="mt-2 text-sm text-[var(--muted)]">
+            Android opened the LinkedIn profile.
+          </figcaption>
+        </figure>
+        <figure>
+          <img
+            src="/scans/2026-12-17-iphone.jpg"
+            alt="iPhone camera locked on a cyan QR code on a monitor"
+            className="h-80 w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] object-contain"
+          />
+          <figcaption className="mt-2 text-sm text-[var(--muted)]">
+            iPhone camera locked on the code on a monitor.
+          </figcaption>
+        </figure>
+      </div>
+
       <div className="mt-4 overflow-x-auto">
         <table className="w-full border-collapse text-sm">
           <thead>

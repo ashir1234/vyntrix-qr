@@ -40,9 +40,11 @@ export function QrSizeCalculator() {
               {size} cm ({inches} in)
             </strong>
             . Rule of thumb only: width is about one tenth of the scan
-            distance, and never under 2 cm. This is not a phone test. A logo,
-            a long URL, or a curved pack needs more. The quiet zone sits
-            outside this width.
+            distance, and never under 2 cm. On December 17, 2026 an iPhone and
+            an Android phone both read a printed code, and the scan distance
+            was not recorded, so this formula is unchanged. A logo, a long URL,
+            or a curved pack needs more. The quiet zone sits outside this
+            width.
           </>
         )}
       </p>

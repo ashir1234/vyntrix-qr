@@ -111,7 +111,10 @@ export function PrintQrChecklistPost() {
       </h2>
       <p>
         Use the ~10:1 rule (code width ≈ scan distance ÷ 10), then go larger if
-        you have a logo, dense URL, or poor lighting. Full table:{" "}
+        you have a logo, dense URL, or poor lighting. On December 17, 2026 an
+        iPhone and an Android phone both read a no-logo print of a cyan code.
+        Distance was not recorded, so the rule is unchanged. Full table and
+        photos:{" "}
         <Link
           href="/guides/qr-code-size-for-print"
           className="text-[var(--brand-2)] underline"
@@ -614,7 +617,16 @@ export function QrCodeLogoDesignPost() {
         for creating one in {siteConfig.name}, those guides have you covered.
         This post is the design reference: concrete rules for logo size,
         placement, contrast, styling, file formats, and a pre-launch testing
-        protocol that catches failures before they cost you a print run.
+        protocol that catches failures before they cost you a print run. The
+        December 17, 2026 phone check used a code with no logo. Those photos
+        are on the{" "}
+        <Link
+          href="/guides/qr-code-size-for-print#phone-check-2026-12-17"
+          className="text-[var(--brand-2)] underline"
+        >
+          print size guide
+        </Link>
+        .
       </p>
 
       <h2 className="text-2xl font-semibold text-[var(--foreground)]">
