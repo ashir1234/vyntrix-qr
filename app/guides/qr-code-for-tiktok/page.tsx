@@ -29,10 +29,6 @@ const FAQS = [
     a: "Dynamic QR codes report scan counts and basic device info. TikTok’s own analytics track views and follows separately after the app opens.",
   },
   {
-    q: "Is a static TikTok QR code free?",
-    a: "Yes. Static URL QR codes are free with no watermark. Dynamic codes add tracking and editable destinations for multi-month print runs.",
-  },
-  {
     q: "Does TikTok have its own QR format?",
     a: "TikTok shows profile QR codes inside the app for in-person follows. A standard URL QR is what you want for branded print - any camera can read it, and you control colors and logo placement.",
   },
@@ -191,14 +187,6 @@ export default function TikTokGuidePage() {
         </li>
       </ol>
 
-      <h2 className="mt-10 text-2xl font-semibold">Where it works well</h2>
-      <ul className="mt-4 list-disc space-y-2 pl-5 text-[var(--muted)]">
-        <li>Influencer mailers and PR seeding kits</li>
-        <li>Concert merch, festival wristband cards, and club flyers</li>
-        <li>Restaurant table tents showcasing behind-the-scenes content</li>
-        <li>Retail endcaps paired with “As seen on TikTok” displays</li>
-        <li>College club recruitment posters targeting mobile-first audiences</li>
-      </ul>
 
       <h2 className="mt-10 text-2xl font-semibold">Best practices</h2>
       <ul className="mt-4 list-disc space-y-2 pl-5 text-[var(--muted)]">
@@ -227,15 +215,6 @@ export default function TikTokGuidePage() {
         </li>
       </ul>
 
-      <h2 className="mt-10 text-2xl font-semibold">Common mistakes</h2>
-      <ul className="mt-4 list-disc space-y-2 pl-5 text-[var(--muted)]">
-        <li>Linking to a draft or friends-only video on public materials</li>
-        <li>Using a personal account URL when the brand account is the focus</li>
-        <li>Printing in-app QR screenshots that cannot be recolored or resized cleanly</li>
-        <li>Codes too small on cosmetics boxes scanned at arm’s length</li>
-        <li>Promoting a trending sound video after the trend ends - use dynamic links</li>
-        <li>Neon-on-neon design that looks on-brand but fails in dim club lighting</li>
-      </ul>
 
       <h2 className="mt-10 text-2xl font-semibold">FAQ</h2>
       <div className="mt-4 space-y-3">

@@ -3,7 +3,10 @@ import { ReactNode } from "react";
 import { Nav } from "@/components/site/Nav";
 import { Footer } from "@/components/site/Footer";
 import { GuideAd } from "@/components/ads/GuideAd";
+import { ArticleByline } from "@/components/content/ArticleByline";
 import { getBlogPostsForGuide } from "@/lib/blog";
+import { readingMinutes } from "@/lib/reading";
+import { datesForPath } from "@/lib/seo";
 
 export function GuideLayout({
   breadcrumbs,
@@ -20,6 +23,8 @@ export function GuideLayout({
   );
   const guideSlug = guideCrumb?.href.replace(/^\/guides\//, "");
   const relatedArticles = guideSlug ? getBlogPostsForGuide(guideSlug) : [];
+  const path = breadcrumbs[breadcrumbs.length - 1]?.href ?? "";
+  const dates = datesForPath(path);
 
   return (
     <>
@@ -48,7 +53,13 @@ export function GuideLayout({
             ))}
           </ol>
         </nav>
+        <ArticleByline
+          published={dates.datePublished}
+          modified={dates.dateModified}
+          minutes={readingMinutes(children)}
+        />
         {children}
+        <GuideCta />
         {relatedArticles.length > 0 ? (
           <aside className="mt-12 border-t border-[var(--border)] pt-6">
             <h2 className="text-lg font-semibold">Related articles</h2>

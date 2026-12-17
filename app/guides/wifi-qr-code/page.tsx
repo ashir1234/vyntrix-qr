@@ -244,14 +244,6 @@ export default function WifiGuidePage() {
         </li>
       </ul>
 
-      <h2 className="mt-10 text-2xl font-semibold">Common mistakes</h2>
-      <ul className="mt-4 list-disc space-y-2 pl-5 text-[var(--muted)]">
-        <li>Wrong SSID spelling or hidden network names guests cannot see</li>
-        <li>Printing too small for the viewing distance</li>
-        <li>Low-contrast designs (light gray on white, neon on busy photos)</li>
-        <li>Laminating with heavy glare under bright lights</li>
-        <li>Sharing a primary staff network instead of a guest VLAN/SSID</li>
-      </ul>
 
       <h2 className="mt-10 text-2xl font-semibold">FAQ</h2>
       <div className="mt-4 space-y-3">

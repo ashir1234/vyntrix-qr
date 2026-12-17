@@ -231,15 +231,6 @@ export default function GoogleFormGuidePage() {
         </li>
       </ul>
 
-      <h2 className="mt-10 text-2xl font-semibold">Common mistakes</h2>
-      <ul className="mt-4 list-disc space-y-2 pl-5 text-[var(--muted)]">
-        <li>Encoding the edit URL - scanners see “request access”</li>
-        <li>Requiring Google login when guests use personal Gmail inconsistently</li>
-        <li>20-minute surveys on a exit poster - completion rates collapse</li>
-        <li>Static QR on a template poster - forgot to change form link</li>
-        <li>QR hidden in a slide corner too small for the back row</li>
-        <li>Closing the form while posters still hang in the building</li>
-      </ul>
 
       <h2 className="mt-10 text-2xl font-semibold">Related guides</h2>
       <ul className="mt-4 list-disc space-y-2 pl-5 text-[var(--muted)]">

@@ -25,10 +25,6 @@ const FAQS = [
     a: "Yes. Create a dynamic QR that redirects to your Facebook URL. Scan counts appear in your dashboard; Facebook itself does not report QR scans back to you.",
   },
   {
-    q: "Is a static Facebook QR code free?",
-    a: "Yes. Static URL QR codes are free with no watermark. Dynamic codes add analytics and editable destinations for long-running print campaigns.",
-  },
-  {
     q: "What if I rename my Page later?",
     a: "Facebook usually redirects old Page URLs, but do not rely on temporary share links. Use the canonical Page URL from Page settings, and consider dynamic QR if you expect rebrands.",
   },
@@ -222,20 +218,21 @@ export function FacebookQrBody() {
           feedback on.
         </li>
         <li>
-          Pair physical QR with a Meta pixel or Page insights separately - QR
-          scan stats only appear if you use dynamic tracking.
+          A Meta pixel on a website counts visits, not scans of a printed code.
+          Use a dynamic QR for scan counts, or add UTM tags to the Page URL.
+          Facebook explains Page usernames in{" "}
+          <a
+            href="https://www.facebook.com/help/329992603752372"
+            className="text-[var(--brand-2)] underline"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            its help center
+          </a>
+          .
         </li>
       </ul>
 
-      <h2 className="mt-10 text-2xl font-semibold">Common mistakes</h2>
-      <ul className="mt-4 list-disc space-y-2 pl-5 text-[var(--muted)]">
-        <li>Linking to an unpublished or restricted Page</li>
-        <li>Using a personal profile when customers expect a business Page</li>
-        <li>Encoding Group links that require admin approval without saying so</li>
-        <li>Printing Event QR codes long after the date passes</li>
-        <li>Glare-heavy lamination on outdoor signage under direct sun</li>
-        <li>Assuming Facebook’s in-app QR can be downloaded for print layouts</li>
-      </ul>
 
       <h2 className="mt-10 text-2xl font-semibold">FAQ</h2>
       <div className="mt-4 space-y-3">

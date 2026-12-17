@@ -233,15 +233,6 @@ export default function BusinessCardGuidePage() {
         </li>
       </ul>
 
-      <h2 className="mt-10 text-2xl font-semibold">Common mistakes</h2>
-      <ul className="mt-4 list-disc space-y-2 pl-5 text-[var(--muted)]">
-        <li>Codes smaller than 1.5 cm that fail on slightly older phones</li>
-        <li>Low-contrast brand colors (navy on black, yellow on white)</li>
-        <li>Static vCard with a personal number you plan to retire</li>
-        <li>Linking to a homepage with no clear next step for new contacts</li>
-        <li>Heavy logo overlay that breaks scan reliability</li>
-        <li>Forgetting to update a dynamic destination after a job change</li>
-      </ul>
 
       <h2 className="mt-10 text-2xl font-semibold">Related guides</h2>
       <ul className="mt-4 list-disc space-y-2 pl-5 text-[var(--muted)]">

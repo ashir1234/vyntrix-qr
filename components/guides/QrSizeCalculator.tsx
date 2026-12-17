@@ -39,9 +39,10 @@ export function QrSizeCalculator() {
             <strong className="text-[var(--foreground)]">
               {size} cm ({inches} in)
             </strong>
-            . That is the 10:1 rule, and never under 2 cm. A logo, a long URL,
-            or a curved pack needs more. The quiet zone sits outside this
-            width.
+            . Rule of thumb only: width is about one tenth of the scan
+            distance, and never under 2 cm. This is not a phone test. A logo,
+            a long URL, or a curved pack needs more. The quiet zone sits
+            outside this width.
           </>
         )}
       </p>

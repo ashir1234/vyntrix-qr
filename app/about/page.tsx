@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Nav } from "@/components/site/Nav";
 import { Footer } from "@/components/site/Footer";
 import { siteConfig } from "@/lib/site";
+import { author } from "@/lib/author";
 import { absoluteUrl, breadcrumbJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -108,7 +109,10 @@ export default function AboutPage() {
               Who we are
             </h2>
             <p className="mt-3">
-              {siteConfig.name} is a product of{" "}
+              <Link href={author.path} className="text-[var(--brand-2)] underline">
+                {author.name}
+              </Link>{" "}
+              runs {siteConfig.name}. {author.bio}{" "}
               <a
                 href={siteConfig.parentCompany.url}
                 target="_blank"
@@ -116,12 +120,27 @@ export default function AboutPage() {
                 className="text-[var(--brand-2)] underline"
               >
                 {siteConfig.parentCompany.name}
+              </a>{" "}
+              is the company. Reach him at{" "}
+              <a
+                href={`mailto:${siteConfig.emails.hello}`}
+                className="text-[var(--brand-2)] underline"
+              >
+                {siteConfig.emails.hello}
+              </a>{" "}
+              or on{" "}
+              <a
+                href={author.linkedin}
+                className="text-[var(--brand-2)] underline"
+                rel="noopener noreferrer"
+              >
+                LinkedIn
               </a>
-              , an AI engineering company focused on automation for SMEs, AI
-              agents, RAG knowledge systems, custom software, and Generative
-              Engine Optimization (GEO). We ship tools we would use ourselves:
-              practical, transparent about Free vs Pro, and respectful of user
-              data.
+              . The scan method, with no results until a test exists, is on{" "}
+              <Link href="/how-we-test" className="text-[var(--brand-2)] underline">
+                How we test
+              </Link>
+              .
             </p>
           </section>
 

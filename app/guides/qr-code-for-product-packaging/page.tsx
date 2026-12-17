@@ -14,10 +14,6 @@ const guide = getGuide(slug)!;
 
 const FAQS = [
   {
-    q: "Does Vyntrix QR create a GS1 Digital Link?",
-    a: "It encodes a Digital Link URL you already have into a print-ready QR. It does not issue GTINs and it does not host a GS1 resolver.",
-  },
-  {
     q: "Can I drop the UPC in 2027?",
     a: "Not until the retailers who scan that product confirm their lanes read 2D. Until then, print the UPC and the 2D symbol together.",
   },
@@ -73,8 +69,26 @@ export default function PackagingGuidePage() {
         </strong>{" "}
         puts the product’s GTIN in a web URL, then prints that URL as a 2D
         symbol. Retailers are moving checkout scanners toward those symbols
-        under GS1 Sunrise 2027. A QR that only opens your homepage is a
-        different thing: useful for a manual, useless as a barcode.
+        under{" "}
+        <a
+          href="https://www.gs1us.org/industries-and-insights/by-topic/sunrise-2027"
+          className="text-[var(--brand-2)] underline"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          GS1 US Sunrise 2027
+        </a>
+        . The URL format is{" "}
+        <a
+          href="https://www.gs1.org/standards/gs1-digital-link"
+          className="text-[var(--brand-2)] underline"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          GS1 Digital Link
+        </a>
+        . A QR that only opens your homepage is a different thing: useful for a
+        manual, useless as a barcode.
       </p>
 
       <Gs1ClusterNav current={`/guides/${slug}`} />
@@ -98,8 +112,7 @@ export default function PackagingGuidePage() {
         <Link href="/studio" className="text-[var(--brand-2)] underline">
           Studio
         </Link>{" "}
-        and export SVG for the printer. Vyntrix does not sell the GTIN and
-        does not host the resolver. If the code is only a manual or a reorder
+        and export SVG for the printer. If the code is only a manual or a reorder
         page, a normal URL is enough and it is not a checkout identifier.
       </p>
 

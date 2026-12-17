@@ -195,21 +195,7 @@ export default function WhatsappGuidePage() {
         <li>Staff the inbox - a QR that opens chat creates expectation of reply.</li>
       </ul>
 
-      <h2 className="mt-10 text-2xl font-semibold">Where it works well</h2>
-      <ul className="mt-4 list-disc space-y-2 pl-5 text-[var(--muted)]">
-        <li>Storefront posters and counter tents</li>
-        <li>Product inserts and packaging</li>
-        <li>Event badges and booth banners</li>
-        <li>Invoice footers and delivery notes</li>
-      </ul>
 
-      <h2 className="mt-10 text-2xl font-semibold">Common mistakes</h2>
-      <ul className="mt-4 list-disc space-y-2 pl-5 text-[var(--muted)]">
-        <li>Including “+” or spaces inside the wa.me path</li>
-        <li>Encoding a personal number you do not monitor for leads</li>
-        <li>Overlong pre-filled text that looks spammy</li>
-        <li>Printing static codes for a number you plan to retire next quarter</li>
-      </ul>
 
       <h2 className="mt-10 text-2xl font-semibold">FAQ</h2>
       <div className="mt-4 space-y-3">

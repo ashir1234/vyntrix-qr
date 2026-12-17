@@ -186,15 +186,6 @@ export default function RealEstateGuidePage() {
         </li>
       </ul>
 
-      <h2 className="mt-10 text-2xl font-semibold">Common mistakes</h2>
-      <ul className="mt-4 list-disc space-y-2 pl-5 text-[var(--muted)]">
-        <li>Static QR still pointing at a sold listing in spring</li>
-        <li>Code too small on a sign meant to be read from the car</li>
-        <li>Glossy laminate glare at sunset - scan failures spike</li>
-        <li>Portal page with login prompts before photos load</li>
-        <li>One agent QR on every sign - cannot tell which property scanned</li>
-        <li>Low-resolution art from a screenshot instead of SVG export</li>
-      </ul>
 
       <h2 className="mt-10 text-2xl font-semibold">Related guides</h2>
       <ul className="mt-4 list-disc space-y-2 pl-5 text-[var(--muted)]">

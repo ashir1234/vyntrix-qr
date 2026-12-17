@@ -32,10 +32,6 @@ const FAQS = [
     q: "Can I change the song without reprinting?",
     a: "Link to a playlist you control, or use a dynamic QR and update the destination when you rotate featured tracks.",
   },
-  {
-    q: "Is a static Spotify QR code free?",
-    a: "Yes. Static URL QR codes are free with no watermark. Dynamic codes add analytics and editable links for venues that update music monthly.",
-  },
 ];
 
 export const metadata: Metadata = {
@@ -191,14 +187,6 @@ export default function SpotifyGuidePage() {
         </li>
       </ol>
 
-      <h2 className="mt-10 text-2xl font-semibold">Where it works well</h2>
-      <ul className="mt-4 list-disc space-y-2 pl-5 text-[var(--muted)]">
-        <li>Concert posters and ticket stubs linking to the headliner’s latest EP</li>
-        <li>Vinyl and CD packaging for digital-era bonus tracks</li>
-        <li>Restaurant and bar menus (“Tonight’s playlist”)</li>
-        <li>Gym class schedules paired with workout mixes</li>
-        <li>Podcast sponsor booths and conference swag bags</li>
-      </ul>
 
       <h2 className="mt-10 text-2xl font-semibold">Best practices</h2>
       <ul className="mt-4 list-disc space-y-2 pl-5 text-[var(--muted)]">
@@ -226,15 +214,6 @@ export default function SpotifyGuidePage() {
         </li>
       </ul>
 
-      <h2 className="mt-10 text-2xl font-semibold">Common mistakes</h2>
-      <ul className="mt-4 list-disc space-y-2 pl-5 text-[var(--muted)]">
-        <li>Using spotify: URI schemes instead of https links cameras recognize</li>
-        <li>Linking to a private or collaborative playlist guests cannot open</li>
-        <li>Encoding a track removed from Spotify - playlists fail softer</li>
-        <li>Confusing Spotify Codes with standard QR in design templates</li>
-        <li>Printing too small on cup sleeves scanned at awkward angles</li>
-        <li>Region-locked releases that fail for international tourists</li>
-      </ul>
 
       <h2 className="mt-10 text-2xl font-semibold">FAQ</h2>
       <div className="mt-4 space-y-3">

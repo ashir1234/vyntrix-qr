@@ -6,7 +6,8 @@ export type BlogPost = {
   description: string;
   /** ISO date YYYY-MM-DD */
   date: string;
-  readingMinutes: number;
+  /** Set when the body changes after `date`. Sitemap lastmod uses this. */
+  updated?: string;
   keywords: string[];
   /** Short eyebrow label for cards */
   topic: string;
@@ -22,7 +23,7 @@ export const blogPosts: BlogPost[] = [
     description:
       "Generate a free Facebook QR code for your Page or profile. Print it on flyers, storefronts, and business cards so people can follow you in one scan.",
     date: "2026-12-16",
-    readingMinutes: 8,
+    updated: "2026-12-17",
     topic: "How-to",
     keywords: [
       "Facebook QR code",
@@ -41,7 +42,7 @@ export const blogPosts: BlogPost[] = [
     description:
       "Turn any PDF into a scannable QR code. Host the file, link it, and update the document later with a dynamic QR code - no reprinting required.",
     date: "2026-12-16",
-    readingMinutes: 8,
+    updated: "2026-12-17",
     topic: "How-to",
     keywords: [
       "QR code for PDF",
@@ -60,7 +61,7 @@ export const blogPosts: BlogPost[] = [
     description:
       "What GS1 Sunrise 2027 actually requires: a licensed GTIN, a Digital Link URI, dual marking while 1D scanners remain, and a print proof. Not a logo, and not a date that deletes UPCs.",
     date: "2026-12-14",
-    readingMinutes: 7,
+    updated: "2026-12-17",
     topic: "Packaging",
     relatedGuideSlug: "qr-code-for-product-packaging",
     keywords: [
@@ -76,7 +77,6 @@ export const blogPosts: BlogPost[] = [
     description:
       "Laser scanners that only read 1D bars cannot read a QR code. Imagers can. What that means for dual marking before you drop the UPC.",
     date: "2026-12-14",
-    readingMinutes: 6,
     topic: "Packaging",
     relatedGuideSlug: "qr-code-for-product-packaging",
     keywords: [
@@ -92,7 +92,7 @@ export const blogPosts: BlogPost[] = [
     description:
       "GTIN fees, artwork, leftover packaging, and a resolver are separate costs. The QR file is the cheap part. How to budget a Sunrise 2027 switch without a made-up price.",
     date: "2026-12-14",
-    readingMinutes: 7,
+    updated: "2026-12-17",
     topic: "Packaging",
     relatedGuideSlug: "qr-code-for-product-packaging",
     keywords: [
@@ -108,7 +108,6 @@ export const blogPosts: BlogPost[] = [
     description:
       "A UPC is the linear barcode. A GS1 Digital Link is a URL that carries the same GTIN in a 2D symbol. When to print both, and why a marketing QR does not replace the UPC.",
     date: "2026-12-14",
-    readingMinutes: 6,
     topic: "Packaging",
     relatedGuideSlug: "qr-code-for-product-packaging",
     keywords: [
@@ -124,7 +123,6 @@ export const blogPosts: BlogPost[] = [
     description:
       "How to use QR codes at music festivals, food festivals, and arts events - for lineup schedules, stage maps, vendor lists, lost and found, and more. Create one shared dynamic code for wristbands and posters that you can update after print.",
     date: "2026-11-30",
-    readingMinutes: 9,
     topic: "Events",
     relatedGuideSlug: "qr-code-for-event-tickets",
     keywords: [
@@ -147,7 +145,6 @@ export const blogPosts: BlogPost[] = [
     description:
       "What “client-side QR generation” actually means, what we store for dynamic codes, and how to choose a privacy-friendly workflow.",
     date: "2026-07-20",
-    readingMinutes: 8,
     topic: "Privacy",
     keywords: [
       "QR code privacy",
@@ -161,7 +158,6 @@ export const blogPosts: BlogPost[] = [
     description:
       "A practical pre-press checklist for size, contrast, quiet zone, proofs, and when to use SVG vs PNG - based on how phones fail in the real world.",
     date: "2026-07-22",
-    readingMinutes: 9,
     topic: "Print",
     relatedGuideSlug: "qr-code-size-for-print",
     keywords: [
@@ -176,7 +172,6 @@ export const blogPosts: BlogPost[] = [
     description:
       "Why reprinting static codes costs more than a Pro plan, and a simple decision framework for marketing, menus, and packaging.",
     date: "2026-07-25",
-    readingMinutes: 7,
     topic: "Strategy",
     relatedGuideSlug: "static-vs-dynamic-qr-code",
     keywords: [
@@ -191,7 +186,6 @@ export const blogPosts: BlogPost[] = [
     description:
       "How QR error correction works, why logos and low contrast burn that budget, and a simple decision tree for branded print.",
     date: "2026-08-05",
-    readingMinutes: 8,
     topic: "Design",
     relatedGuideSlug: "qr-code-with-logo",
     keywords: [
@@ -206,7 +200,6 @@ export const blogPosts: BlogPost[] = [
     description:
       "Reviews, menus, WiFi, WhatsApp, and one social profile - where to place them, when to use dynamic, and a one-afternoon rollout.",
     date: "2026-08-07",
-    readingMinutes: 9,
     topic: "Playbook",
     keywords: [
       "QR code for small business",
@@ -220,7 +213,6 @@ export const blogPosts: BlogPost[] = [
     description:
       "Where generators lose users between design and print - and how we designed Vyntrix QR around watermarks, SVG, and editable dynamics.",
     date: "2026-08-10",
-    readingMinutes: 7,
     topic: "Product",
     keywords: [
       "QR code generator workflow",
@@ -234,7 +226,6 @@ export const blogPosts: BlogPost[] = [
     description:
       "Concrete design rules for putting a logo in a QR code - logo size vs error correction, center placement, padding, color contrast, module styling limits, file formats, and a pre-launch testing checklist.",
     date: "2026-10-20",
-    readingMinutes: 10,
     topic: "Design",
     relatedGuideSlug: "qr-code-with-logo",
     keywords: [
@@ -253,7 +244,7 @@ export const blogPosts: BlogPost[] = [
     description:
       "New research from Scanova's 2026 QR Code Benchmarks shows customized QR codes get 2.4× more scans than plain black-and-white ones. Here's what the data says about logo QR codes - and what else drives scans.",
     date: "2026-10-27",
-    readingMinutes: 8,
+    updated: "2026-12-17",
     topic: "Research",
     relatedGuideSlug: "qr-code-with-logo",
     keywords: [
@@ -272,7 +263,7 @@ export const blogPosts: BlogPost[] = [
     description:
       "Retailers are adopting 2D barcodes by end of 2027. Learn what GS1 Digital Link is, how to dual-code packaging, and why the QR on your product needs to deliver value - not just scan at checkout.",
     date: "2026-10-30",
-    readingMinutes: 11,
+    updated: "2026-12-17",
     topic: "Packaging",
     relatedGuideSlug: "qr-code-for-product-packaging",
     keywords: [
@@ -291,7 +282,6 @@ export const blogPosts: BlogPost[] = [
     description:
       "QR code phishing (quishing) surges every holiday season. Learn how to spot tampered QR codes, avoid fake payment scams, and make your business's printed codes harder to spoof.",
     date: "2026-11-03",
-    readingMinutes: 9,
     topic: "Security",
     keywords: [
       "quishing",
@@ -308,7 +298,6 @@ export const blogPosts: BlogPost[] = [
     description:
       "A practical guide to creating a free QR code for a website URL - clean https links, optional UTM tags, static vs dynamic, size and contrast, testing on iPhone and Android, print tips, and common mistakes.",
     date: "2026-11-18",
-    readingMinutes: 10,
     topic: "Guide",
     keywords: [
       "how to create a qr code for a website",
@@ -330,7 +319,6 @@ export const blogPosts: BlogPost[] = [
     description:
       "How to make a QR code for a Google Maps location - copy the share link on desktop, Android, or iPhone (maps.app.goo.gl), choose a Business Profile listing or dropped pin, use GPS coordinates for trailheads and venues, then create a free location QR code in Vyntrix QR Studio.",
     date: "2026-11-20",
-    readingMinutes: 10,
     topic: "Guide",
     keywords: [
       "google maps qr code",
@@ -356,7 +344,6 @@ export const blogPosts: BlogPost[] = [
     description:
       "GS1 issues UPC barcodes and GTINs. No agency issues branded QR codes — you design those in a QR generator. How the two fit together for Sunrise 2027.",
     date: "2026-11-24",
-    readingMinutes: 11,
     topic: "Packaging",
     relatedGuideSlug: "qr-code-for-product-packaging",
     keywords: [
@@ -382,7 +369,6 @@ export const blogPosts: BlogPost[] = [
     description:
       "How to make a QR code for a Waze location - copy a Waze share drive link from Live Map, or build a waze.com/ul deep link with ll=lat,lon&navigate=yes, then create a free Waze location QR code in Vyntrix QR Studio for events, storefronts, and directions.",
     date: "2026-11-25",
-    readingMinutes: 10,
     topic: "Guide",
     relatedGuideSlug: "qr-code-for-real-estate",
     keywords: [
@@ -408,7 +394,6 @@ export const blogPosts: BlogPost[] = [
     description:
       "How to make a QR code for PayPal payments - use PayPal's business app QR or turn your PayPal.Me link into a branded, print-ready static QR code in Vyntrix QR Studio. Covers market stalls, tip jars, invoices, testing, and anti-quishing tips.",
     date: "2026-11-26",
-    readingMinutes: 10,
     topic: "Guide",
     relatedGuideSlug: "static-vs-dynamic-qr-code",
     keywords: [
@@ -430,7 +415,6 @@ export const blogPosts: BlogPost[] = [
     description:
       "How to make an email QR code that opens a pre-filled email draft when scanned. Create a free mailto QR code with address, subject, and body in Vyntrix QR Studio - works on iPhone and Android for feedback forms, support requests, RSVPs, and more.",
     date: "2026-11-27",
-    readingMinutes: 8,
     topic: "How-to",
     relatedGuideSlug: "qr-code-for-email-signature",
     keywords: [
@@ -452,7 +436,6 @@ export const blogPosts: BlogPost[] = [
     description:
       "How to make a QR code that sends a text: create a free SMS QR code (SMSTO format) with a pre-filled text message in Vyntrix QR Studio. Covers text to join, support, feedback, iPhone and Android scanning, and static vs dynamic SMS QR codes.",
     date: "2026-12-03",
-    readingMinutes: 9,
     topic: "How-to",
     relatedGuideSlug: "vcard-qr-code",
     keywords: [
@@ -476,7 +459,6 @@ export const blogPosts: BlogPost[] = [
     description:
       "How to make a phone number QR code that dials when scanned: create a free call QR code (tel: format) in Vyntrix QR Studio. Covers international phone number format, click to call use cases, phone vs SMS vs vCard, and static vs dynamic phone QR codes.",
     date: "2026-12-04",
-    readingMinutes: 9,
     topic: "How-to",
     relatedGuideSlug: "vcard-qr-code",
     keywords: [
@@ -501,7 +483,6 @@ export const blogPosts: BlogPost[] = [
     description:
       "How to make a QR code for a Zoom meeting: copy the Zoom invite join link (meeting ID and passcode embedded), then create a free zoom meeting link QR code in Vyntrix QR Studio. Covers webinars, registration links, recurring meetings, static vs dynamic, and scan to join on phone.",
     date: "2026-12-07",
-    readingMinutes: 9,
     topic: "How-to",
     relatedGuideSlug: "qr-code-for-event-tickets",
     keywords: [
@@ -526,7 +507,6 @@ export const blogPosts: BlogPost[] = [
     description:
       "How to make a Venmo QR code: copy your venmo.com/u username link, then create a free Venmo payment link QR code in Vyntrix QR Studio. Covers Venmo QR code for business, print Venmo QR code signs, logos, testing, and Venmo vs PayPal QR codes.",
     date: "2026-12-09",
-    readingMinutes: 9,
     topic: "How-to",
     relatedGuideSlug: "static-vs-dynamic-qr-code",
     keywords: [
@@ -553,7 +533,6 @@ export const blogPosts: BlogPost[] = [
     description:
       "How to make a QR code for Telegram: copy a t.me link for a profile, group, channel, or bot, then create a free telegram QR code in Vyntrix QR Studio. Covers invite links, Telegram's own QR, logos, and print.",
     date: "2026-12-11",
-    readingMinutes: 9,
     topic: "How-to",
     relatedGuideSlug: "qr-code-for-whatsapp",
     keywords: [

@@ -188,13 +188,6 @@ export function PlatformGuideContent({ platform }: { platform: QrPlatform }) {
         ))}
       </ul>
 
-      <h2 className="mt-10 text-2xl font-semibold">Common mistakes</h2>
-      <ul className="mt-4 list-disc space-y-2 pl-5 text-[var(--muted)]">
-        {extras.mistakes.map((item) => (
-          <li key={item}>{item}</li>
-        ))}
-      </ul>
-
       {platform.relatedGuideSlug && (
         <p className="mt-8 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 text-sm text-[var(--muted)]">
           Want more detail? Read the full guide:{" "}

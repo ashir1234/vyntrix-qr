@@ -179,15 +179,6 @@ export default function EventTicketsGuidePage() {
         <li>Run a dry-run scan with volunteers the day before.</li>
       </ul>
 
-      <h2 className="mt-10 text-2xl font-semibold">Common mistakes</h2>
-      <ul className="mt-4 list-disc space-y-2 pl-5 text-[var(--muted)]">
-        <li>Same static QR on every ticket - no way to stop pass-back entry</li>
-        <li>Codes too small on wristbands or crumpled paper stubs</li>
-        <li>Linking to a generic homepage instead of a check-in token</li>
-        <li>No backup list when WiFi drops at the venue</li>
-        <li>Inverted colors or low-contrast brand palettes on badges</li>
-        <li>Forgetting time-zone and date in the ticket email - guests arrive wrong day</li>
-      </ul>
 
       <h2 className="mt-10 text-2xl font-semibold">Related guides</h2>
       <ul className="mt-4 list-disc space-y-2 pl-5 text-[var(--muted)]">

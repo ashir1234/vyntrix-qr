@@ -199,15 +199,6 @@ export default function AppDownloadGuidePage() {
         </li>
       </ul>
 
-      <h2 className="mt-10 text-2xl font-semibold">Common mistakes</h2>
-      <ul className="mt-4 list-disc space-y-2 pl-5 text-[var(--muted)]">
-        <li>Single App Store QR on global packaging - Android users bounce</li>
-        <li>Short links that break when the marketing domain expires</li>
-        <li>Linking to a developer beta TestFlight URL on retail boxes</li>
-        <li>Tiny codes on curved bottle labels</li>
-        <li>No fallback buttons when auto-redirect fails on tablets</li>
-        <li>Counting QR scans as installs - they measure different funnel steps</li>
-      </ul>
 
       <h2 className="mt-10 text-2xl font-semibold">Related guides</h2>
       <ul className="mt-4 list-disc space-y-2 pl-5 text-[var(--muted)]">

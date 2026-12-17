@@ -65,7 +65,7 @@ export default function BlogIndexPage() {
                   {post.description}
                 </p>
                 <p className="mt-3 text-xs text-[var(--muted)]">
-                  {post.date} · {post.readingMinutes} min read
+                  {post.date}
                 </p>
               </Link>
             </li>

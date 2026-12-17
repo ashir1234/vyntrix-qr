@@ -1557,9 +1557,10 @@ export function QrCodesWithLogoMoreScansPost() {
     <article className="space-y-6 text-[var(--muted)] leading-relaxed">
       <p>
         &quot;Does adding a logo actually help?&quot; is one of the most common questions
-        small businesses ask before investing time in branded QR codes. Until
-        recently, the answer was mostly anecdote. Now there&apos;s data - and the
-        short answer is{" "}
+        small businesses ask before investing time in branded QR codes. The
+        numbers in this post are Scanova&apos;s 2026 QR Code Benchmarks, as reported
+        by Retail Brew. They are not Vyntrix QR scan totals. The short answer
+        in that study is{" "}
         <strong className="text-[var(--foreground)]">yes, but the logo alone isn&apos;t the whole story</strong>.
       </p>
 
@@ -1855,7 +1856,25 @@ export function Gs1Sunrise2027Post() {
         GS1 - the organization that issues UPC barcodes - has set an industry
         goal: by the end of 2027, retail POS scanners should be capable of
         reading 2D barcodes (QR codes and Data Matrix) at checkout, not just
-        the traditional 1D UPC stripes.
+        the traditional 1D UPC stripes. GS1 US describes the goal on its{" "}
+        <a
+          href="https://www.gs1us.org/industries-and-insights/by-topic/sunrise-2027"
+          className="text-[var(--brand-2)] underline"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Sunrise 2027 page
+        </a>
+        . The address format is{" "}
+        <a
+          href="https://www.gs1.org/standards/gs1-digital-link"
+          className="text-[var(--brand-2)] underline"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          GS1 Digital Link
+        </a>
+        .
       </p>
       <p>
         According to{" "}
@@ -2025,11 +2044,7 @@ export function Gs1Sunrise2027Post() {
         GS1 Digital Link QR codes require a GS1-licensed GTIN - the same
         number in your UPC barcode. If you&apos;re already selling at retail, you
         have this. If not, you&apos;ll need to join GS1 and obtain GTINs for your
-        products.{" "}
-        <strong className="text-[var(--foreground)]">
-          {siteConfig.name} does not issue GTINs
-        </strong>{" "}
-        - you get those directly from GS1.
+        products. You get those directly from GS1.
       </p>
 
       <h3 className="text-xl font-semibold text-[var(--foreground)] mt-4">
@@ -2039,13 +2054,8 @@ export function Gs1Sunrise2027Post() {
         A GS1 Digital Link URL must be hosted on a resolver that can parse the
         GTIN and route requests appropriately - one response for a retail
         scanner, another for a consumer&apos;s browser. GS1 itself provides resolver
-        services, and there are third-party options.{" "}
-        <strong className="text-[var(--foreground)]">
-          {siteConfig.name} is a static, in-browser QR generator
-        </strong>{" "}
-        - it does not host Digital Link resolvers. We can generate the QR
-        code image once you have the Digital Link URL, but the URL itself
-        comes from your resolver.
+        services, and there are third-party options. Studio can draw the QR
+        once you have that URL. The URL itself comes from the resolver.
       </p>
 
       <h3 className="text-xl font-semibold text-[var(--foreground)] mt-4">

@@ -187,15 +187,6 @@ export default function ResumeGuidePage() {
         <li>Match tone: minimal code on a minimal resume; bold roles can brand it.</li>
       </ul>
 
-      <h2 className="mt-10 text-2xl font-semibold">Common mistakes</h2>
-      <ul className="mt-4 list-disc space-y-2 pl-5 text-[var(--muted)]">
-        <li>Oversized QR that pushes experience off page one</li>
-        <li>Link to a generic homepage with no portfolio section</li>
-        <li>Password-protected portfolio on a student hosting plan</li>
-        <li>Low-contrast colored modules that fail on office printers</li>
-        <li>QR only - recruiters on desktop cannot scan a PDF attachment</li>
-        <li>Forgetting to update content for six months during an active search</li>
-      </ul>
 
       <h2 className="mt-10 text-2xl font-semibold">Related guides</h2>
       <ul className="mt-4 list-disc space-y-2 pl-5 text-[var(--muted)]">

@@ -28,6 +28,8 @@ const pages = [
   { href: "/qr-code-for", label: "Use cases" },
   { href: "/pricing", label: "Pricing" },
   { href: "/about", label: "About" },
+  { href: "/authors/ashir", label: "Ashir Haroon" },
+  { href: "/how-we-test", label: "How we test" },
   { href: "/contact", label: "Contact" },
   { href: "/privacy", label: "Privacy Policy" },
   { href: "/terms", label: "Terms of Use" },

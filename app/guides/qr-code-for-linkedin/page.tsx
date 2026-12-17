@@ -32,10 +32,6 @@ const FAQS = [
     q: "Can I track scans?",
     a: "Dynamic QR codes show scan analytics. LinkedIn does not report QR scans natively; profile views may increase but are not tied to individual scans.",
   },
-  {
-    q: "Is a static LinkedIn QR free?",
-    a: "Yes. Static URL QR codes are free with no watermark. Dynamic codes help when the same badge is reused across multiple events or roles.",
-  },
 ];
 
 export const metadata: Metadata = {
@@ -238,15 +234,6 @@ export default function LinkedInGuidePage() {
         </li>
       </ul>
 
-      <h2 className="mt-10 text-2xl font-semibold">Common mistakes</h2>
-      <ul className="mt-4 list-disc space-y-2 pl-5 text-[var(--muted)]">
-        <li>Encoding a profile that is restricted to connections only</li>
-        <li>Outdated job title on the profile after a recent role change</li>
-        <li>Printing LinkedIn app QR screenshots at low resolution</li>
-        <li>Codes too small on standard US business cards (test at final size)</li>
-        <li>Linking to search results instead of a direct profile URL</li>
-        <li>Forgetting dynamic updates when rebranding to a new company page</li>
-      </ul>
 
       <h2 className="mt-10 text-2xl font-semibold">FAQ</h2>
       <div className="mt-4 space-y-3">

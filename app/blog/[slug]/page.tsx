@@ -38,11 +38,14 @@ import { Gs1ClusterNav, isGs1ClusterPath } from "@/components/guides/Gs1ClusterN
 import { FacebookQrBody } from "@/app/guides/qr-code-for-facebook/page";
 import { PdfQrBody } from "@/app/guides/qr-code-for-pdf/page";
 import { blogPosts, getBlogPost } from "@/lib/blog";
-import { siteConfig } from "@/lib/site";
+import { ArticleByline } from "@/components/content/ArticleByline";
+import { GuideCta } from "@/components/guides/GuideLayout";
+import { readingMinutes, unwrap } from "@/lib/reading";
 import {
   absoluteUrl,
   articleJsonLd,
   breadcrumbJsonLd,
+  datesForPath,
   getGuide,
 } from "@/lib/seo";
 
@@ -122,6 +125,11 @@ export default async function BlogPostPage({ params }: Props) {
   const relatedGuide = post.relatedGuideSlug
     ? getGuide(post.relatedGuideSlug)
     : undefined;
+  const body = unwrap(Body());
+  const dates = datesForPath(`/blog/${post.slug}`);
+  const keptGuide =
+    slug === "how-to-make-qr-code-for-facebook-page" ||
+    slug === "how-to-make-qr-code-for-pdf";
 
   return (
     <>
@@ -138,7 +146,8 @@ export default async function BlogPostPage({ params }: Props) {
               title: post.title,
               description: post.description,
               path: `/blog/${post.slug}`,
-              datePublished: post.date,
+              datePublished: dates.datePublished,
+              dateModified: dates.dateModified,
             }),
           ]),
         }}
@@ -172,18 +181,19 @@ export default async function BlogPostPage({ params }: Props) {
         <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
           {post.title}
         </h1>
-        <p className="mt-3 text-sm text-[var(--muted)]">
-          {post.date} · {post.readingMinutes} min read · {siteConfig.name}
-        </p>
+        <ArticleByline
+          published={dates.datePublished}
+          modified={dates.dateModified}
+          minutes={readingMinutes(body)}
+        />
         <p className="mt-4 text-lg text-[var(--muted)]">{post.description}</p>
 
         {isGs1ClusterPath(`/blog/${post.slug}`) ? (
           <Gs1ClusterNav current={`/blog/${post.slug}`} />
         ) : null}
 
-        <div className="mt-10">
-          <Body />
-        </div>
+        <div className="mt-10">{body}</div>
+        {keptGuide ? <GuideCta /> : null}
 
         {relatedGuide && post.relatedGuideSlug ? (
           <p className="mt-10 text-sm text-[var(--muted)]">

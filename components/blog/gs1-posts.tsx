@@ -8,8 +8,26 @@ export function Gs1RequirementsPost() {
           GS1 Sunrise 2027 requirements
         </strong>{" "}
         are an industry target, not a single law that flips on 1 January 2027.
-        GS1&apos;s published goal is that retail point-of-sale can scan a 2D
-        barcode (QR or Data Matrix) that carries a GTIN by the end of 2027.
+        GS1&apos;s published goal, described on{" "}
+        <a
+          href="https://www.gs1us.org/industries-and-insights/by-topic/sunrise-2027"
+          className="text-[var(--brand-2)] underline"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          GS1 US Sunrise 2027
+        </a>
+        , is that retail point-of-sale can scan a 2D barcode (QR or Data
+        Matrix) that carries a GTIN by the end of 2027. The URL syntax is the{" "}
+        <a
+          href="https://www.gs1.org/standards/gs1-digital-link"
+          className="text-[var(--brand-2)] underline"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          GS1 Digital Link standard
+        </a>
+        .
         Brands still need a licensed GTIN, a symbol that meets print rules, and
         a plan for stores whose scanners only read the old UPC stripes.
       </p>
@@ -195,8 +213,7 @@ export function Gs1SwitchCostPost() {
       <p>
         Once the Digital Link URL exists, drawing the QR is the inexpensive
         step. Vyntrix QR exports PNG and SVG of that URL, including a logo if
-        you want one. It does not sell GTINs and it does not run the resolver.
-        Per-product cost is dominated by GS1 and by print, not by the symbol
+        you want one. Per-product cost is dominated by GS1 and by print, not by the symbol
         file.
       </p>
       <p>

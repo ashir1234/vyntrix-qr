@@ -186,15 +186,6 @@ export function PdfQrBody() {
         </li>
       </ul>
 
-      <h2 className="mt-10 text-2xl font-semibold">Common mistakes</h2>
-      <ul className="mt-4 list-disc space-y-2 pl-5 text-[var(--muted)]">
-        <li>Sharing a Drive link that opens an editor instead of the file</li>
-        <li>Static QR on a document you revise every month</li>
-        <li>50 MB files that timeout on hotel WiFi</li>
-        <li>No call-to-action text - people scan without knowing what they get</li>
-        <li>Password-protected PDFs that mobile viewers cannot open</li>
-        <li>Printing before testing with a real phone camera</li>
-      </ul>
 
       <h2 className="mt-10 text-2xl font-semibold">Related guides</h2>
       <ul className="mt-4 list-disc space-y-2 pl-5 text-[var(--muted)]">

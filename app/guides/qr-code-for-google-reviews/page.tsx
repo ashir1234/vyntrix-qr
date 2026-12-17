@@ -153,13 +153,6 @@ export default function GoogleReviewsGuidePage() {
         not a loophole. Keep the ask honest and optional.
       </p>
 
-      <h2 className="mt-10 text-2xl font-semibold">Common mistakes</h2>
-      <ul className="mt-4 list-disc space-y-2 pl-5 text-[var(--muted)]">
-        <li>Linking to a Maps search instead of the review form URL</li>
-        <li>Printing static codes for a business that might transfer ownership</li>
-        <li>Hiding the code on busy receipts without a caption</li>
-        <li>Expecting every scan to become a five-star review</li>
-      </ul>
 
       <h2 className="mt-10 text-2xl font-semibold">FAQ</h2>
       <div className="mt-4 space-y-3">

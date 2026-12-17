@@ -29,10 +29,6 @@ const FAQS = [
     a: "Yes. Dynamic QR codes show scan counts and device types. YouTube Analytics still tracks views separately once someone lands on the video.",
   },
   {
-    q: "Is a static YouTube QR free?",
-    a: "Yes. Static URL QR codes are free with no watermark. Use them when the video or channel URL will not change.",
-  },
-  {
     q: "Will it open the YouTube app?",
     a: "On phones with YouTube installed, links usually deep-link into the app. Otherwise the mobile site or desktop player opens in the browser.",
   },
@@ -133,12 +129,9 @@ export default function YoutubeGuidePage() {
         </li>
         <li>
           <strong className="text-[var(--foreground)]">Channel (@handle):</strong>{" "}
-          business cards, banner stands - best when you publish regularly. For
-          subscribe-focused print, append{" "}
-          <span className="font-mono text-sm text-[var(--foreground)]">
-            ?sub_confirmation=1
-          </span>{" "}
-          (prompts Subscribe; does not auto-subscribe)
+          business cards, banner stands - best when you publish regularly. Copy
+          the channel URL from YouTube’s Share button. A subscribe prompt on
+          that link has not been tested here.
         </li>
         <li>
           <strong className="text-[var(--foreground)]">Playlist:</strong> course
@@ -154,11 +147,9 @@ export default function YoutubeGuidePage() {
       <ol className="mt-4 list-decimal space-y-3 pl-5 text-[var(--muted)]">
         <li>
           In YouTube, open the video, channel, or playlist → Share → Copy link.
-          Prefer short{" "}
-          <span className="font-mono text-sm text-[var(--foreground)]">
-            youtu.be
-          </span>{" "}
-          URLs for slightly simpler QR patterns, though both formats work.
+          Short youtu.be links and full youtube.com links both open the video.
+          Use the link YouTube gives you. This page does not claim one format
+          uses fewer modules.
         </li>
         <li>
           Paste into the{" "}
@@ -195,14 +186,6 @@ export default function YoutubeGuidePage() {
         </li>
       </ol>
 
-      <h2 className="mt-10 text-2xl font-semibold">Where it works well</h2>
-      <ul className="mt-4 list-disc space-y-2 pl-5 text-[var(--muted)]">
-        <li>Product boxes linking to unboxing or assembly videos</li>
-        <li>Museum and exhibit labels for extended interviews</li>
-        <li>Music merch, vinyl sleeves, and tour posters</li>
-        <li>Real-estate signage for property walkthroughs</li>
-        <li>Classroom posters and textbook companion pages</li>
-      </ul>
 
       <h2 className="mt-10 text-2xl font-semibold">Best practices</h2>
       <ul className="mt-4 list-disc space-y-2 pl-5 text-[var(--muted)]">
@@ -228,15 +211,6 @@ export default function YoutubeGuidePage() {
         </li>
       </ul>
 
-      <h2 className="mt-10 text-2xl font-semibold">Common mistakes</h2>
-      <ul className="mt-4 list-disc space-y-2 pl-5 text-[var(--muted)]">
-        <li>Encoding studio preview or unlisted links that stop working later</li>
-        <li>Linking to a video you plan to delete after a short promo window</li>
-        <li>Printing on glossy stock with glare under retail lighting</li>
-        <li>Using channel /c/ legacy URLs when @handle URLs are cleaner</li>
-        <li>Forgetting timestamp parameters on handouts meant for one segment</li>
-        <li>Codes too small on TV-show slide decks viewed from the back row</li>
-      </ul>
 
       <h2 className="mt-10 text-2xl font-semibold">FAQ</h2>
       <div className="mt-4 space-y-3">

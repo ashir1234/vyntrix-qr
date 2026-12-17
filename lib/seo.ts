@@ -1,6 +1,33 @@
+import { author } from "./author";
+import { getBlogPost } from "./blog";
 import { isRedirectedPath } from "./cannibalization-redirects";
 import { PLAN_LIMITS } from "./plans";
 import { siteConfig } from "./site";
+
+/** Guides consolidated on this date. Edited again on 2026-12-17 (filler cut, bylines). */
+export const GUIDE_PUBLISHED = "2026-11-25";
+export const GUIDE_MODIFIED = "2026-12-17";
+const PLATFORM_PUBLISHED = "2026-07-16";
+const PLATFORM_MODIFIED = "2026-12-17";
+
+export function datesForPath(path: string) {
+  if (path.startsWith("/guides/")) {
+    return { datePublished: GUIDE_PUBLISHED, dateModified: GUIDE_MODIFIED };
+  }
+  if (path.startsWith("/blog/")) {
+    const post = getBlogPost(path.slice("/blog/".length).replace(/\/$/, ""));
+    if (post) {
+      return {
+        datePublished: post.date,
+        dateModified: post.updated ?? post.date,
+      };
+    }
+  }
+  if (path.startsWith("/qr-code-for/")) {
+    return { datePublished: PLATFORM_PUBLISHED, dateModified: PLATFORM_MODIFIED };
+  }
+  return { datePublished: PLATFORM_PUBLISHED, dateModified: PLATFORM_PUBLISHED };
+}
 
 /** Guide pages used for SEO + Generative Engine Optimization (GEO). */
 export const guides = [
@@ -178,7 +205,7 @@ export const guides = [
     slug: "qr-code-size-for-print",
     title: "QR Code Size for Print: The Complete Guide",
     description:
-      "Learn the right QR code size for print - from business cards to billboards. Use the 10:1 distance rule, quiet zone, and DPI tips for reliable scans.",
+      "Learn the right QR code size for print - from business cards to billboards. The 10:1 distance rule is a rule of thumb until phone tests replace it.",
     keywords: [
       "QR code size",
       "QR code size for print",
@@ -580,24 +607,45 @@ export function faqJsonLd(faqs: { q: string; a: string }[]) {
   };
 }
 
+export function personJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: author.name,
+    jobTitle: author.jobTitle,
+    description: author.bio,
+    url: absoluteUrl(author.path),
+    image: absoluteUrl(author.image),
+    sameAs: [author.linkedin],
+    worksFor: {
+      "@type": "Organization",
+      name: siteConfig.parentCompany.name,
+      url: siteConfig.parentCompany.url,
+    },
+  };
+}
+
 export function articleJsonLd(input: {
   title: string;
   description: string;
   path: string;
   datePublished?: string;
+  dateModified?: string;
 }) {
+  const fallback = datesForPath(input.path);
   return {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: input.title,
     description: input.description,
     url: absoluteUrl(input.path),
-    datePublished: input.datePublished ?? "2026-07-16",
-    dateModified: new Date().toISOString().slice(0, 10),
+    datePublished: input.datePublished ?? fallback.datePublished,
+    dateModified: input.dateModified ?? fallback.dateModified,
     author: {
-      "@type": "Organization",
-      name: siteConfig.name,
-      url: siteConfig.url,
+      "@type": "Person",
+      name: author.name,
+      url: absoluteUrl(author.path),
+      jobTitle: author.jobTitle,
     },
     publisher: {
       "@type": "Organization",

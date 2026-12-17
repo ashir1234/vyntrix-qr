@@ -13,10 +13,6 @@ const guide = getGuide(slug)!;
 
 const FAQS = [
   {
-    q: "Is a QR code menu free to make?",
-    a: "Yes. Static menu QRs are free with no watermark. For a link you can edit after printing, use a dynamic QR (Free: 1 code; Pro: unlimited) and update the destination anytime.",
-  },
-  {
     q: "How do I update the menu without reprinting the code?",
     a: "Use a dynamic QR code. It points to a short link you can re-target anytime, so you can change prices or dishes without printing a new code.",
   },
@@ -162,13 +158,6 @@ export default function RestaurantMenuGuidePage() {
         <li>Offer paper menus as a backup for guests who prefer them.</li>
       </ul>
 
-      <h2 className="mt-10 text-2xl font-semibold">Common mistakes</h2>
-      <ul className="mt-4 list-disc space-y-2 pl-5 text-[var(--muted)]">
-        <li>Static codes on long-lived table tents when prices change weekly</li>
-        <li>Multi-megabyte PDF menus that time out on cellular</li>
-        <li>Tiny codes next to salt shakers with no caption</li>
-        <li>Forgetting to update allergen info on the linked page</li>
-      </ul>
 
       <h2 className="mt-10 text-2xl font-semibold">FAQ</h2>
       <div className="mt-4 space-y-3">

@@ -173,13 +173,6 @@ export default function VcardGuidePage() {
         </li>
       </ul>
 
-      <h2 className="mt-10 text-2xl font-semibold">Common mistakes</h2>
-      <ul className="mt-4 list-disc space-y-2 pl-5 text-[var(--muted)]">
-        <li>Printing too small in a busy card corner</li>
-        <li>Leaving out the country code for international contacts</li>
-        <li>Encoding a personal email you no longer check</li>
-        <li>Skipping the real-device test before a 500-card order</li>
-      </ul>
 
       <h2 className="mt-10 text-2xl font-semibold">FAQ</h2>
       <div className="mt-4 space-y-3">

@@ -73,6 +73,16 @@ export function Footer() {
               </Link>
             </li>
             <li>
+              <Link href="/authors/ashir" className="transition hover:text-[var(--foreground)]">
+                Ashir Haroon
+              </Link>
+            </li>
+            <li>
+              <Link href="/how-we-test" className="transition hover:text-[var(--foreground)]">
+                How we test
+              </Link>
+            </li>
+            <li>
               <Link href="/contact" className="transition hover:text-[var(--foreground)]">
                 Contact
               </Link>

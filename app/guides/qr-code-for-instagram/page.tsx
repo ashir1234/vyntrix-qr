@@ -29,10 +29,6 @@ const FAQS = [
     a: "On phones with Instagram installed, the profile or post usually opens in the app. Without the app, the link opens in the mobile browser where viewers can still follow or view content.",
   },
   {
-    q: "Is a static Instagram QR code free?",
-    a: "Yes. Static URL QR codes on Vyntrix QR are free with no watermark. Pro adds dynamic redirect links and scan analytics if you want to measure offline campaigns.",
-  },
-  {
     q: "Can I link to a private account?",
     a: "The QR will open the profile, but viewers who are not approved followers will see a restricted view. For marketing materials, use a public business or creator account.",
   },
@@ -199,14 +195,6 @@ export default function InstagramGuidePage() {
         from each placement - useful when the same poster runs for months.
       </p>
 
-      <h2 className="mt-10 text-2xl font-semibold">Where it works well</h2>
-      <ul className="mt-4 list-disc space-y-2 pl-5 text-[var(--muted)]">
-        <li>Product hang tags and unboxing inserts (“See it styled on IG”)</li>
-        <li>Retail window decals and fitting-room mirrors</li>
-        <li>Food trucks, cafés, and restaurant table cards</li>
-        <li>Conference badges, booth backdrops, and speaker slides</li>
-        <li>Printed lookbooks and mailers for fashion and beauty brands</li>
-      </ul>
 
       <h2 className="mt-10 text-2xl font-semibold">Best practices</h2>
       <ul className="mt-4 list-disc space-y-2 pl-5 text-[var(--muted)]">
@@ -236,15 +224,6 @@ export default function InstagramGuidePage() {
         </li>
       </ul>
 
-      <h2 className="mt-10 text-2xl font-semibold">Common mistakes</h2>
-      <ul className="mt-4 list-disc space-y-2 pl-5 text-[var(--muted)]">
-        <li>Encoding a private account URL on public marketing materials</li>
-        <li>Typos in the username - Instagram handles are not forgiving</li>
-        <li>Linking to an expired story or deleted post on long-lived print</li>
-        <li>Printing too small on narrow packaging (see size guide above)</li>
-        <li>Assuming Nametag screenshots work outside the Instagram app</li>
-        <li>Low-contrast “aesthetic” codes that look good but scan poorly</li>
-      </ul>
 
       <h2 className="mt-10 text-2xl font-semibold">FAQ</h2>
       <div className="mt-4 space-y-3">

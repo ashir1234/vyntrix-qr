@@ -192,15 +192,6 @@ export default function EmailSignatureGuidePage() {
         <li>Test with images blocked and with images shown.</li>
       </ul>
 
-      <h2 className="mt-10 text-2xl font-semibold">Common mistakes</h2>
-      <ul className="mt-4 list-disc space-y-2 pl-5 text-[var(--muted)]">
-        <li>QR so small that modules blur on retina displays</li>
-        <li>Linking to a page that requires login before booking</li>
-        <li>Using a personal Calendly on a shared support@ address</li>
-        <li>Heavy logo inside the code at signature dimensions</li>
-        <li>Forgetting alt text - recipients see a broken-image box</li>
-        <li>Static QR to a campaign URL that expires after the promo</li>
-      </ul>
 
       <h2 className="mt-10 text-2xl font-semibold">Related guides</h2>
       <ul className="mt-4 list-disc space-y-2 pl-5 text-[var(--muted)]">
