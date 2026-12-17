@@ -8,6 +8,16 @@ import { datesForPath, indexableGuides } from "@/lib/seo";
 /** Stable lastmod for static/platform URLs (not build time). */
 const STATIC_LAST_MODIFIED = new Date("2026-07-16");
 
+/** Post-audit content refresh (UPC agency, GS1 cost title, scanners CTAs). */
+const AUDIT_LAST_MODIFIED = new Date("2026-12-17");
+
+/** Blog posts updated in the 2026-12-17 post-audit pass. */
+const AUDIT_BLOG_SLUGS = new Set([
+  "which-agency-issues-upc-codes-and-branded-qr-codes",
+  "cost-to-switch-to-gs1-digital-link",
+  "will-existing-scanners-read-2d-barcodes",
+]);
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes: MetadataRoute.Sitemap = [
     {
@@ -36,7 +46,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${siteConfig.url}/blog`,
-      lastModified: new Date(datesForPath("/blog").dateModified),
+      lastModified: AUDIT_LAST_MODIFIED,
       changeFrequency: "weekly",
       priority: 0.85,
     },
@@ -108,7 +118,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     .filter((p) => !isRedirectedPath(`/blog/${p.slug}`))
     .map((p) => ({
       url: `${siteConfig.url}/blog/${p.slug}`,
-      lastModified: new Date(datesForPath(`/blog/${p.slug}`).dateModified),
+      lastModified: AUDIT_BLOG_SLUGS.has(p.slug)
+        ? AUDIT_LAST_MODIFIED
+        : new Date(datesForPath(`/blog/${p.slug}`).dateModified),
       changeFrequency: "monthly",
       priority: 0.75,
     }));

@@ -103,7 +103,15 @@ export function Scanners2dPost() {
         </strong>{" "}
         An imager (a camera scanner) can read both the linear UPC and a 2D
         symbol. That split is why GS1 Sunrise 2027 is a hardware question for
-        retailers and a dual-marking question for brands.
+        retailers and a dual-marking question for brands. For the packaging
+        workflow that sits next to this hardware check, start at the{" "}
+        <Link
+          href="/guides/qr-code-for-product-packaging"
+          className="text-[var(--brand-2)] underline"
+        >
+          QR code for product packaging guide
+        </Link>
+        .
       </p>
 
       <h2 className="text-2xl font-semibold text-[var(--foreground)]">
@@ -132,7 +140,15 @@ export function Scanners2dPost() {
         Ask the retailers who scan your products whether their lanes are on
         imagers yet. Until they are, leave the UPC in place and add the 2D
         symbol beside it. A phone scan of a marketing QR does not tell you the
-        checkout lane can identify the GTIN.
+        checkout lane can identify the GTIN. How UPC stripes and a Digital Link
+        QR share a pack is covered in{" "}
+        <Link
+          href="/blog/upc-vs-gs1-digital-link"
+          className="text-[var(--brand-2)] underline"
+        >
+          UPC vs GS1 Digital Link QR codes
+        </Link>
+        .
       </p>
       <p>
         GS1&apos;s goal is capability at retail POS by the end of 2027. It is
@@ -150,6 +166,27 @@ export function Scanners2dPost() {
         </Link>{" "}
         and proof the real pack. A code a phone reads in the office can fail
         under store lighting on a curved jar.
+      </p>
+      <p>
+        When you already have the Digital Link URL,{" "}
+        <Link href="/studio" className="text-[var(--brand-2)] underline">
+          open the Studio
+        </Link>{" "}
+        to export a print-ready PNG or SVG. Vyntrix QR draws the symbol for the
+        URL you supply. It does not issue GTINs and it does not host a GS1
+        resolver.
+      </p>
+
+      <h2 className="text-2xl font-semibold text-[var(--foreground)]">
+        Build the 2D symbol once the lane plan is clear
+      </h2>
+      <p>
+        Keep dual marking until your retailers confirm imagers at checkout, then
+        encode the Digital Link URL in the{" "}
+        <Link href="/studio" className="text-[var(--brand-2)] underline">
+          Studio
+        </Link>{" "}
+        and proof it on the real pack.
       </p>
     </article>
   );
