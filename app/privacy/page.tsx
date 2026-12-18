@@ -52,8 +52,10 @@ export default function PrivacyPage() {
               records. For dynamic QR codes we store destinations, optional
               titles, design snapshots, WiFi landing credentials (when you use
               that feature), scan analytics, and project membership. We may also
-              collect anonymous, aggregated usage analytics (such as page views)
-              to improve the product. Logos for static-only generation stay in
+              collect anonymous, aggregated usage analytics (such as page views
+              and page speed: how fast the main content loads, how fast the
+              page responds to a tap, and whether the layout shifts) to improve
+              the product. Logos for static-only generation stay in
               your browser unless you save them with a dynamic design or cloud
               sync.
             </p>

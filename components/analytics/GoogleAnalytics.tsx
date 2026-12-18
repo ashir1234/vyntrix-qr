@@ -1,4 +1,5 @@
 import Script from "next/script";
+import { WebVitals } from "@/components/analytics/WebVitals";
 import { siteConfig } from "@/lib/site";
 
 /**
@@ -26,6 +27,7 @@ export function GoogleAnalytics() {
           gtag('config', '${id}', { anonymize_ip: true });
         `}
       </Script>
+      <WebVitals />
     </>
   );
 }

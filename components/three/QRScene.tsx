@@ -1471,13 +1471,52 @@ function SceneContent({ mode }: { mode: SceneMode }) {
 
 export default function QRScene() {
   const sceneMode = useQrStore((s) => s.sceneMode);
+  const reducedMotion = useQrStore((s) => s.settings.reducedMotion);
   const enableOrbit = sceneMode !== "runaway" && sceneMode !== "sticky";
+  const host = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(true);
+  const [mobile, setMobile] = useState(false);
+  const [osReduced, setOsReduced] = useState(false);
+
+  useEffect(() => {
+    const mobileMq = window.matchMedia("(max-width: 768px)");
+    const motionMq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const syncPrefs = () => {
+      setMobile(mobileMq.matches);
+      setOsReduced(motionMq.matches);
+    };
+    syncPrefs();
+    mobileMq.addEventListener("change", syncPrefs);
+    motionMq.addEventListener("change", syncPrefs);
+
+    const el = host.current;
+    let onScreen = true;
+    const syncActive = () => {
+      setActive(onScreen && document.visibilityState === "visible");
+    };
+    const io = new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting;
+      syncActive();
+    });
+    if (el) io.observe(el);
+    document.addEventListener("visibilitychange", syncActive);
+    return () => {
+      mobileMq.removeEventListener("change", syncPrefs);
+      motionMq.removeEventListener("change", syncPrefs);
+      io.disconnect();
+      document.removeEventListener("visibilitychange", syncActive);
+    };
+  }, []);
+
+  const still = reducedMotion || osReduced;
 
   return (
+    <div ref={host} className="h-full w-full">
     <Canvas
       camera={{ position: [0, 0.4, 6], fov: 42 }}
-      dpr={[1, 2]}
-      gl={{ antialias: true, alpha: true }}
+      dpr={mobile ? [1, 1.5] : [1, 2]}
+      frameloop={!active ? "never" : still ? "demand" : "always"}
+      gl={{ antialias: !mobile, alpha: true }}
     >
       <ambientLight intensity={0.6} />
       <directionalLight position={[4, 6, 5]} intensity={1.3} />
@@ -1520,5 +1559,6 @@ export default function QRScene() {
         />
       )}
     </Canvas>
+    </div>
   );
 }

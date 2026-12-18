@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import dynamic from "next/dynamic";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { CONTENT_TYPE_META } from "@/lib/qr/content";
 import type { MaterialKind, QrContentType, SceneMode, View2dMode } from "@/lib/qr/types";
 import { selectEncodedData, useQrStore } from "@/lib/store";
@@ -168,14 +168,21 @@ export function Studio() {
   const bumpGeneration = useQrStore((s) => s.bumpGeneration);
 
   const [tab, setTab] = useState<"content" | "design">("content");
-  const [view, setView] = useState<"3d" | "2d">("3d");
+  const [view, setView] = useState<"3d" | "2d">("2d");
   const [scanning, setScanning] = useState(false);
   const [scanNote, setScanNote] = useState<string | null>(null);
   const [flip, setFlip] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
+  const reduceMotion = settings.reducedMotion || Boolean(prefersReducedMotion);
 
   useEffect(() => {
     trackEvent("studio_start");
   }, []);
+
+  useEffect(() => {
+    document.documentElement.toggleAttribute("data-reduce-motion", reduceMotion);
+    return () => document.documentElement.removeAttribute("data-reduce-motion");
+  }, [reduceMotion]);
 
   const dismissHint = () => {
     try {
@@ -194,7 +201,7 @@ export function Studio() {
   const reveal = () => {
     bumpGeneration();
     playChime(settings.soundEnabled);
-    if (!settings.reducedMotion) {
+    if (!reduceMotion) {
       setFlip(true);
       setTimeout(() => setFlip(false), 900);
     }
@@ -287,10 +294,10 @@ export function Studio() {
         <AnimatePresence mode="wait">
           <motion.div
             key={tab}
-            initial={{ opacity: 0, y: 6 }}
+            initial={reduceMotion ? false : { opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.18 }}
+            exit={reduceMotion ? undefined : { opacity: 0, y: -6 }}
+            transition={{ duration: reduceMotion ? 0 : 0.18 }}
           >
             {tab === "content" ? (
               <div className="space-y-4">
@@ -375,17 +382,20 @@ export function Studio() {
               <AnimatePresence>
                 {scanning && (
                   <motion.div
-                    initial={{ top: "0%" }}
-                    animate={{ top: ["0%", "100%", "0%"] }}
+                    initial={{ y: "0%" }}
+                    animate={reduceMotion ? { opacity: 1 } : { y: ["0%", "100%", "0%"] }}
                     exit={{ opacity: 0 }}
-                    transition={{ duration: 1.6, ease: "easeInOut" }}
-                    className="pointer-events-none absolute left-0 right-0 h-1 rounded-full"
-                    style={{
-                      background:
-                        "linear-gradient(90deg,transparent,#10b981,transparent)",
-                      boxShadow: "0 0 18px 4px rgba(33,212,253,0.8)",
-                    }}
-                  />
+                    transition={{ duration: reduceMotion ? 0 : 1.6, ease: "easeInOut" }}
+                    className="pointer-events-none absolute inset-x-0 top-0 h-full"
+                  >
+                    <div
+                      className="h-1 rounded-full"
+                      style={{
+                        background:
+                          "linear-gradient(90deg,transparent,#10b981,transparent)",
+                      }}
+                    />
+                  </motion.div>
                 )}
               </AnimatePresence>
               <AnimatePresence>
