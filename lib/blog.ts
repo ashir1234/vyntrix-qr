@@ -77,6 +77,7 @@ export const blogPosts: BlogPost[] = [
     description:
       "Laser scanners that only read 1D bars cannot read a QR code. Imagers can. What that means for dual marking before you drop the UPC.",
     date: "2026-12-14",
+    updated: "2026-12-17",
     topic: "Packaging",
     relatedGuideSlug: "qr-code-for-product-packaging",
     keywords: [
@@ -88,7 +89,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "cost-to-switch-to-gs1-digital-link",
-    title: "What It Costs Per Product to Switch to a GS1 Digital Link QR Code",
+    title: "Cost to Switch to a GS1 Digital Link QR Code",
     description:
       "GTIN fees, artwork, leftover packaging, and a resolver are separate costs. The QR file is the cheap part. How to budget a Sunrise 2027 switch without a made-up price.",
     date: "2026-12-14",
@@ -342,10 +343,11 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "which-agency-issues-upc-codes-and-branded-qr-codes",
-    title: "Who Issues UPC Codes and Branded QR Codes? GS1 vs QR Generators",
+    title: "Which Agency Issues UPC and Branded QR Codes?",
     description:
-      "GS1 issues UPC barcodes and GTINs. No agency issues branded QR codes — you design those in a QR generator. How the two fit together for Sunrise 2027.",
+      "Which agency issues both UPC codes and branded QR codes? GS1 issues UPCs and GTINs. Branded QR codes come from a QR generator, not an agency.",
     date: "2026-11-24",
+    updated: "2026-12-17",
     topic: "Packaging",
     relatedGuideSlug: "qr-code-for-product-packaging",
     keywords: [
@@ -363,6 +365,7 @@ export const blogPosts: BlogPost[] = [
       "how to get a upc code",
       "qr code for product packaging",
       "custom qr code generator",
+      "which agency issues both upc codes and branded qr codes",
     ],
   },
   {
